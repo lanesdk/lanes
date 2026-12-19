@@ -92,15 +92,31 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Vores priser er komplicerede. Kan de stadig skrives som regler?",
+          "name": "Hvordan automatiserer man tilbud?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Det er det, de to dage skal afklare. Vi finder ud af, hvor meget der kan skrives ned, og undtagelserne bliver hos den, der kender dem."
+            "text": "Man samler priser, rabatter og undtagelser som nedskrevne regler ét sted. Så kan et udkast til tilbud laves ud fra opkaldsnoter, mails eller tegninger, og en sælger tjekker det samme dag."
           }
         },
         {
           "@type": "Question",
-          "name": "Går tilbud ud automatisk?",
+          "name": "Kan komplicerede priser automatiseres?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det er det, procesanalysen skal afklare. Vi finder ud af, hvor meget der kan skrives ned, og undtagelserne bliver hos den, der kender dem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan tilbud laves ud fra priserne i Business Central eller e-conomic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Ligger jeres priser og varer i Business Central, e-conomic, Uniconta eller et andet ERP-system, henter løsningen dem derfra, så hvert tilbud bruger de gældende priser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Går automatiske tilbud direkte til kunden?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Nej. En sælger tjekker hvert tilbud, før det går ud til kunden."
@@ -108,26 +124,10 @@
         },
         {
           "@type": "Question",
-          "name": "Hvad koster det?",
+          "name": "Hvad koster automatisering af tilbud?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Det starter med procesanalysen, som tager op til to dage og har en fast pris, der er beskrevet på metodesiden. Omfang og pris for udviklingen fastlægges ud fra tidsestimatet i to-be, så I ved, hvad I får tilbage, før I beslutter jer."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Hvem holder det kørende, når det er sat i drift?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Det gør vi. Jeres team bliver oplært, og vi holder øje med problemer, retter det, der går i stykker, og tilpasser løsningen, når der sker ændringer i jeres produkter, priser eller bemanding. I behøver ikke en it-afdeling for at holde den kørende."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Hvad med vores data?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Vi underskriver en databehandleraftale, før vi rører ved jeres systemer. Læs i vores privatlivspolitik, hvad vi indsamler og hvorfor."
+            "text": "Det afhænger af omfanget. Vi starter med en procesanalyse til fast pris, der er beskrevet på metodesiden, og fastlægger derefter pris og omfang for automatiseringen af tilbud ud fra tidsestimatet, så I kender gevinsten, før I beslutter jer."
           }
         }
       ]
@@ -242,7 +242,7 @@
         </section>
         <section id="systems">
           <h2><span class="h-num">6</span> Hvilke systemer arbejder det med?</h2>
-          <p>Vi arbejder med de mest udbredte CRM-systemer (HubSpot, Salesforce, Pipedrive, Microsoft Dynamics), Microsoft 365 og Google Workspace, Slack og Teams. Bruger I noget andet, siger vi ærligt, om vi er de rette.</p>
+          <p>Vi arbejder med de systemer, danske virksomheder typisk bruger: ERP- og økonomisystemer som Microsoft Dynamics 365 Business Central (og Navision), e-conomic, Uniconta og C5, CRM-systemer som SuperOffice, Dynamics 365 Sales, Salesforce og HubSpot samt Microsoft 365, Outlook og Teams. Bruger I noget andet, siger vi ærligt, om vi er de rette.</p>
           <p>Fortæl os, hvilket ERP-system I bruger til tilbud og ordrer. Vi siger tidligt, om det passer.</p>
         </section>
         <section id="start">
@@ -256,24 +256,24 @@
           <h2><span class="h-num">8</span> Spørgsmål</h2>
           <div class="faq">
             <details>
-              <summary>Vores priser er komplicerede. Kan de stadig skrives som regler?</summary>
-              <p>Det er det, de to dage skal afklare. Vi finder ud af, hvor meget der kan skrives ned, og undtagelserne bliver hos den, der kender dem.</p>
+              <summary>Hvordan automatiserer man tilbud?</summary>
+              <p>Man samler priser, rabatter og undtagelser som nedskrevne regler ét sted. Så kan et udkast til tilbud laves ud fra opkaldsnoter, mails eller tegninger, og en sælger tjekker det samme dag.</p>
             </details>
             <details>
-              <summary>Går tilbud ud automatisk?</summary>
+              <summary>Kan komplicerede priser automatiseres?</summary>
+              <p>Det er det, procesanalysen skal afklare. Vi finder ud af, hvor meget der kan skrives ned, og undtagelserne bliver hos den, der kender dem.</p>
+            </details>
+            <details>
+              <summary>Kan tilbud laves ud fra priserne i Business Central eller e-conomic?</summary>
+              <p>Ja. Ligger jeres priser og varer i Business Central, e-conomic, Uniconta eller et andet ERP-system, henter løsningen dem derfra, så hvert tilbud bruger de gældende priser.</p>
+            </details>
+            <details>
+              <summary>Går automatiske tilbud direkte til kunden?</summary>
               <p>Nej. En sælger tjekker hvert tilbud, før det går ud til kunden.</p>
             </details>
             <details>
-              <summary>Hvad koster det?</summary>
-              <p>Det starter med procesanalysen, som tager op til to dage og har en fast pris, der er beskrevet på <a href="method">metodesiden</a>. Omfang og pris for udviklingen fastlægges ud fra tidsestimatet i to-be, så I ved, hvad I får tilbage, før I beslutter jer.</p>
-            </details>
-            <details>
-              <summary>Hvem holder det kørende, når det er sat i drift?</summary>
-              <p>Det gør vi. Jeres team bliver oplært, og vi holder øje med problemer, retter det, der går i stykker, og tilpasser løsningen, når der sker ændringer i jeres produkter, priser eller bemanding. I behøver ikke en it-afdeling for at holde den kørende.</p>
-            </details>
-            <details>
-              <summary>Hvad med vores data?</summary>
-              <p>Vi underskriver en databehandleraftale, før vi rører ved jeres systemer. Læs i vores <a href="privacy">privatlivspolitik</a>, hvad vi indsamler og hvorfor.</p>
+              <summary>Hvad koster automatisering af tilbud?</summary>
+              <p>Det afhænger af omfanget. Vi starter med en procesanalyse til fast pris, der er beskrevet på <a href="method">metodesiden</a>, og fastlægger derefter pris og omfang for automatiseringen af tilbud ud fra tidsestimatet, så I kender gevinsten, før I beslutter jer.</p>
             </details>
           </div>
         </section>

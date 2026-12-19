@@ -92,15 +92,23 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Vores ERP-system er ikke på jeres liste. Kan I stadig hjælpe?",
+          "name": "Hvordan integrerer man CRM og ERP?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Fortæl os, hvilket I bruger. Er vi ikke de rette, siger vi det tidligt i stedet for at opdage det halvvejs inde i projektet."
+            "text": "Man forbinder systemerne via deres API'er, så kunder, ordrer og fakturaer flyder mellem dem i stedet for at blive tastet ind to gange. Typisk læses ordrer fra mail eller PDF og foreslås i ERP-systemet til godkendelse, og CRM-systemet udfyldes automatisk."
           }
         },
         {
           "@type": "Question",
-          "name": "Udskifter I vores systemer?",
+          "name": "Kan I integrere e-conomic, Uniconta eller Business Central med vores CRM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Vi forbinder de mest udbredte danske ERP- og økonomisystemer, som Business Central, e-conomic, Uniconta og C5, med CRM-systemer som SuperOffice, Dynamics 365 Sales og Salesforce. Bruger I noget andet, siger vi tidligt, om vi er de rette."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Skal vi udskifte vores systemer?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Nej. Vi forbinder de systemer, I allerede har, så oplysningerne flyder mellem dem i stedet for at blive tastet ind to gange."
@@ -108,26 +116,18 @@
         },
         {
           "@type": "Question",
-          "name": "Hvad koster det?",
+          "name": "Hvad koster en integration mellem CRM og ERP?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Det starter med procesanalysen, som tager op til to dage og har en fast pris, der er beskrevet på metodesiden. Omfang og pris for udviklingen fastlægges ud fra tidsestimatet i to-be, så I ved, hvad I får tilbage, før I beslutter jer."
+            "text": "Det afhænger af omfanget. Vi starter med en procesanalyse til fast pris, der er beskrevet på metodesiden, og fastlægger derefter pris og omfang for integrationen ud fra tidsestimatet, så I kender gevinsten, før I beslutter jer."
           }
         },
         {
           "@type": "Question",
-          "name": "Hvem holder det kørende, når det er sat i drift?",
+          "name": "Hvem vedligeholder integrationen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Det gør vi. Jeres team bliver oplært, og vi holder øje med problemer, retter det, der går i stykker, og tilpasser løsningen, når der sker ændringer i jeres produkter, priser eller bemanding. I behøver ikke en it-afdeling for at holde den kørende."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Hvad med vores data?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Vi underskriver en databehandleraftale, før vi rører ved jeres systemer. Læs i vores privatlivspolitik, hvad vi indsamler og hvorfor."
+            "text": "Det gør vi. Jeres team bliver oplært i integrationen, og vi holder øje med problemer, retter det, der går i stykker, og tilpasser løsningen, når jeres produkter, priser eller bemanding ændrer sig. I behøver ikke en it-afdeling."
           }
         }
       ]
@@ -238,7 +238,7 @@
         </section>
         <section id="systems">
           <h2><span class="h-num">5</span> Hvilke systemer arbejder I med?</h2>
-          <p>Vi arbejder med de mest udbredte CRM-systemer (HubSpot, Salesforce, Pipedrive, Microsoft Dynamics), Microsoft 365 og Google Workspace, Slack og Teams. Bruger I noget andet, siger vi ærligt, om vi er de rette.</p>
+          <p>Vi arbejder med de systemer, danske virksomheder typisk bruger: ERP- og økonomisystemer som Microsoft Dynamics 365 Business Central (og Navision), e-conomic, Uniconta og C5, CRM-systemer som SuperOffice, Dynamics 365 Sales, Salesforce og HubSpot samt Microsoft 365, Outlook og Teams. Bruger I noget andet, siger vi ærligt, om vi er de rette.</p>
           <p>Vi forbinder de systemer, I allerede har, og lader jeres CRM- og ERP-system blive stående.</p>
         </section>
         <section id="start">
@@ -252,24 +252,24 @@
           <h2><span class="h-num">7</span> Spørgsmål</h2>
           <div class="faq">
             <details>
-              <summary>Vores ERP-system er ikke på jeres liste. Kan I stadig hjælpe?</summary>
-              <p>Fortæl os, hvilket I bruger. Er vi ikke de rette, siger vi det tidligt i stedet for at opdage det halvvejs inde i projektet.</p>
+              <summary>Hvordan integrerer man CRM og ERP?</summary>
+              <p>Man forbinder systemerne via deres API'er, så kunder, ordrer og fakturaer flyder mellem dem i stedet for at blive tastet ind to gange. Typisk læses ordrer fra mail eller PDF og foreslås i ERP-systemet til godkendelse, og CRM-systemet udfyldes automatisk.</p>
             </details>
             <details>
-              <summary>Udskifter I vores systemer?</summary>
+              <summary>Kan I integrere e-conomic, Uniconta eller Business Central med vores CRM?</summary>
+              <p>Ja. Vi forbinder de mest udbredte danske ERP- og økonomisystemer, som Business Central, e-conomic, Uniconta og C5, med CRM-systemer som SuperOffice, Dynamics 365 Sales og Salesforce. Bruger I noget andet, siger vi tidligt, om vi er de rette.</p>
+            </details>
+            <details>
+              <summary>Skal vi udskifte vores systemer?</summary>
               <p>Nej. Vi forbinder de systemer, I allerede har, så oplysningerne flyder mellem dem i stedet for at blive tastet ind to gange.</p>
             </details>
             <details>
-              <summary>Hvad koster det?</summary>
-              <p>Det starter med procesanalysen, som tager op til to dage og har en fast pris, der er beskrevet på <a href="method">metodesiden</a>. Omfang og pris for udviklingen fastlægges ud fra tidsestimatet i to-be, så I ved, hvad I får tilbage, før I beslutter jer.</p>
+              <summary>Hvad koster en integration mellem CRM og ERP?</summary>
+              <p>Det afhænger af omfanget. Vi starter med en procesanalyse til fast pris, der er beskrevet på <a href="method">metodesiden</a>, og fastlægger derefter pris og omfang for integrationen ud fra tidsestimatet, så I kender gevinsten, før I beslutter jer.</p>
             </details>
             <details>
-              <summary>Hvem holder det kørende, når det er sat i drift?</summary>
-              <p>Det gør vi. Jeres team bliver oplært, og vi holder øje med problemer, retter det, der går i stykker, og tilpasser løsningen, når der sker ændringer i jeres produkter, priser eller bemanding. I behøver ikke en it-afdeling for at holde den kørende.</p>
-            </details>
-            <details>
-              <summary>Hvad med vores data?</summary>
-              <p>Vi underskriver en databehandleraftale, før vi rører ved jeres systemer. Læs i vores <a href="privacy">privatlivspolitik</a>, hvad vi indsamler og hvorfor.</p>
+              <summary>Hvem vedligeholder integrationen?</summary>
+              <p>Det gør vi. Jeres team bliver oplært i integrationen, og vi holder øje med problemer, retter det, der går i stykker, og tilpasser løsningen, når jeres produkter, priser eller bemanding ændrer sig. I behøver ikke en it-afdeling.</p>
             </details>
           </div>
         </section>
