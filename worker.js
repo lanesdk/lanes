@@ -22,7 +22,18 @@ export default {
     }
 
     if (url.pathname === "/api/contact") return handleContact(request, env);
-    return env.ASSETS.fetch(request);
+
+    // Cloudflare's asset handling redirects /page.html -> /page and /page/ -> /page
+    // with a temporary 307. These are permanent, so tell search engines that.
+    const res = await env.ASSETS.fetch(request);
+    if (res.status === 307 || res.status === 308) {
+      const location = res.headers.get("Location");
+      if (location) {
+        const target = new URL(location, url);
+        if (target.origin === url.origin) return Response.redirect(target.toString(), 301);
+      }
+    }
+    return res;
   },
 };
 
