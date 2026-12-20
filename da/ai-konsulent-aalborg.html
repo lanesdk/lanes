@@ -126,6 +126,22 @@
         },
         {
           "@type": "Question",
+          "name": "Hvor lang tid tager et AI-projekt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En vurdering af en idé tager få dage. Et afgrænset projekt fra afklaring til en løsning i drift tager typisk fire til otte uger, afhængigt af data og integration. I får et overslag, før vi går i gang."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvad skal vi have klar, før vi går i gang?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En beskrivelse af problemet, adgang til de data, det handler om, og en kontaktperson i teamet. Vi hjælper med at afgøre, om data er gode nok, i den første uge."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Kan I arbejde i vores kode og systemer?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -226,14 +242,14 @@
           <span>til jeres AI-projekt</span>
         </h1>
         <nav class="toc toc-hero" aria-label="Indhold">
-          <ol><li><a href="#hvornaar"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">Hvornår har I brug for en AI-konsulent?</span></a></li><li><a href="#opgaver"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad kan en AI-konsulent hjælpe med?</span></a></li><li><a href="#samarbejde"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Hvordan arbejder vi sammen?</span></a></li><li><a href="#lokalt"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Kommer I ud til os?</span></a></li><li><a href="#hvem"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Hvem er konsulenten?</span></a></li><li><a href="#andet"><span class="n">6</span><span class="leader" aria-hidden="true"></span><span class="t">Har I ikke selv udviklere?</span></a></li><li><a href="#faq"><span class="n">7</span><span class="leader" aria-hidden="true"></span><span class="t">Spørgsmål</span></a></li></ol>
+          <ol><li><a href="#hvornaar"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">Hvornår har I brug for en AI-konsulent?</span></a></li><li><a href="#opgaver"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad kan en AI-konsulent hjælpe med?</span></a></li><li><a href="#projekter"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Hvilke AI-projekter hjælper vi typisk med?</span></a></li><li><a href="#samarbejde"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Hvordan arbejder vi sammen?</span></a></li><li><a href="#forloeb"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Hvordan ser et typisk AI-projekt ud?</span></a></li><li><a href="#leverancer"><span class="n">6</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad får I ud af samarbejdet?</span></a></li><li><a href="#teknologi"><span class="n">7</span><span class="leader" aria-hidden="true"></span><span class="t">Hvilke teknologier arbejder vi med?</span></a></li><li><a href="#lokalt"><span class="n">8</span><span class="leader" aria-hidden="true"></span><span class="t">Kommer I ud til os?</span></a></li><li><a href="#hvem"><span class="n">9</span><span class="leader" aria-hidden="true"></span><span class="t">Hvem er konsulenten?</span></a></li><li><a href="#andet"><span class="n">10</span><span class="leader" aria-hidden="true"></span><span class="t">Har I ikke selv udviklere?</span></a></li><li><a href="#faq"><span class="n">11</span><span class="leader" aria-hidden="true"></span><span class="t">Spørgsmål</span></a></li></ol>
         </nav>
       </div>
     </section>
 
     <div class="wrap article-grid">
       <aside class="article-side">
-        <nav class="side-toc" aria-label="På denne side"><a href="#hvornaar">Hvornår har I brug for en AI-konsulent?</a><a href="#opgaver">Hvad kan en AI-konsulent hjælpe med?</a><a href="#samarbejde">Hvordan arbejder vi sammen?</a><a href="#lokalt">Kommer I ud til os?</a><a href="#hvem">Hvem er konsulenten?</a><a href="#andet">Har I ikke selv udviklere?</a><a href="#faq">Spørgsmål</a></nav>
+        <nav class="side-toc" aria-label="På denne side"><a href="#hvornaar">Hvornår har I brug for en AI-konsulent?</a><a href="#opgaver">Hvad kan en AI-konsulent hjælpe med?</a><a href="#projekter">Hvilke AI-projekter hjælper vi typisk med?</a><a href="#samarbejde">Hvordan arbejder vi sammen?</a><a href="#forloeb">Hvordan ser et typisk AI-projekt ud?</a><a href="#leverancer">Hvad får I ud af samarbejdet?</a><a href="#teknologi">Hvilke teknologier arbejder vi med?</a><a href="#lokalt">Kommer I ud til os?</a><a href="#hvem">Hvem er konsulenten?</a><a href="#andet">Har I ikke selv udviklere?</a><a href="#faq">Spørgsmål</a></nav>
       </aside>
       <article class="prose">
         <section id="hvornaar">
@@ -247,25 +263,45 @@
           <ul class="checks"><li><strong>Vurdering af idéen.</strong> Kan og bør opgaven løses med AI eller maskinlæring, eller er faste regler et bedre valg?</li><li><strong>Valg af tilgang.</strong> Sprogmodel, klassisk maskinlæring eller en kombination, og hvilke data det kræver.</li><li><strong>Udvikling sammen med jeres team.</strong> Prototyper og integration i jeres systemer, med kode, som I selv kan vedligeholde.</li><li><strong>Evaluering.</strong> Målbare kriterier for, hvornår en model er god nok, og test af kvalitet og fejl, før den går i drift.</li><li><strong>Drift og forklarlighed.</strong> Overvågning og sporbarhed, så I kan forklare, hvad løsningen gør, over for brugere og ledelse.</li><li><strong>Videndeling.</strong> Sparring og overlevering, så jeres udviklere kan arbejde videre på egen hånd.</li></ul>
           <p>Læs mere om, <a href="maskinlaering">hvordan vi arbejder med maskinlæring</a>.</p>
         </section>
+        <section id="projekter">
+          <h2><span class="h-num">3</span> Hvilke AI-projekter hjælper vi typisk med?</h2>
+          <p>Opgaverne er forskellige, men de fleste ligner en af disse:</p>
+          <ul class="checks"><li><strong>En funktion bygget på en sprogmodel.</strong> For eksempel svar på kundehenvendelser, opsummering af sager eller søgning i jeres egne dokumenter. Vi bygger et testsæt med rigtige eksempler, måler kvaliteten og sætter grænser for, hvad modellen må svare på, før den går i drift.</li><li><strong>Udtræk fra dokumenter.</strong> Ordrer, fakturaer, kontrakter eller tegninger i PDF, der skal blive til data i jeres systemer. En sprogmodel læser, faste regler kontrollerer, og en medarbejder godkender det, modellen er usikker på.</li><li><strong>Prognoser.</strong> Ordreindgang, efterspørgsel, lager eller bemanding. Vi starter med en simpel model som sammenligningsgrundlag og tester på historiske perioder, så I kan se, hvor meget bedre en mere avanceret model faktisk er.</li><li><strong>Klassificering og fordeling.</strong> Henvendelser, fejlmeldinger eller sager, der skal havne hos den rigtige person eller afdeling, med en sikkerhed, I kan måle og justere.</li><li><strong>Matchning af data.</strong> Kunder, produkter eller adresser, der findes flere gange på tværs af systemer, og som skal kobles sammen uden at miste noget.</li></ul>
+        </section>
         <section id="samarbejde">
-          <h2><span class="h-num">3</span> Hvordan arbejder vi sammen?</h2>
+          <h2><span class="h-num">4</span> Hvordan arbejder vi sammen?</h2>
           <div class="callout"><ol class="deliverables"><li><span class="n">01</span><div><strong>Et kort opkald</strong><span>Vi taler om projektet, hvor I står, og hvad I mangler.</span></div></li><li><span class="n">02</span><div><strong>Et overslag</strong><span>Som regel på timebasis, 1.000–1.500 kr. i timen ekskl. moms, eller til fast pris for en afgrænset opgave. I får overslaget, før vi går i gang.</span></div></li><li><span class="n">03</span><div><strong>Arbejdet i jeres team</strong><span>Som freelance AI-ingeniør i jeres team, hos jer eller remote, i jeres repositories, værktøjer og arbejdsgange.</span></div></li><li><span class="n">04</span><div><strong>Overlevering</strong><span>Dokumentation og gennemgang, så løsningen og viden bliver i teamet, når opgaven er færdig.</span></div></li></ol></div>
         </section>
+        <section id="forloeb">
+          <h2><span class="h-num">5</span> Hvordan ser et typisk AI-projekt ud?</h2>
+          <p>Det afhænger af opgaven, men et afgrænset projekt følger som regel dette forløb:</p>
+          <div class="callout"><ol class="deliverables"><li><span class="n">01</span><div><strong>Uge 1: Afklaring og data</strong><span>Vi bliver enige om, hvad løsningen skal afgøre, hvad en fejl koster, og hvordan vi måler, om den er god nok. Vi gennemgår jeres data og finder huller tidligt.</span></div></li><li><span class="n">02</span><div><strong>Uge 2–3: Første version</strong><span>En simpel løsning, der virker fra ende til anden, så vi har noget at måle på og forbedre i stedet for en plan på papir.</span></div></li><li><span class="n">03</span><div><strong>Uge 4–6: Evaluering og integration</strong><span>Vi forbedrer modellen ud fra målingerne, tester den på data, den ikke har set, og bygger den ind i jeres systemer sammen med jeres udviklere.</span></div></li><li><span class="n">04</span><div><strong>Derefter: Drift og overlevering</strong><span>Overvågning, dokumentation og en gennemgang med teamet. Vil I have hjælp til drift og videreudvikling, fortsætter vi på timebasis.</span></div></li></ol></div>
+          <p>Mindre opgaver, som en vurdering af en idé eller en gennemgang af en eksisterende model, kan klares på få dage.</p>
+        </section>
+        <section id="leverancer">
+          <h2><span class="h-num">6</span> Hvad får I ud af samarbejdet?</h2>
+          <ul class="checks"><li><strong>Kode i jeres eget repository</strong>, skrevet efter jeres retningslinjer, så jeres udviklere kan arbejde videre med den.</li><li><strong>Et testsæt og målbare kriterier</strong>, så I også fremover kan se, om løsningen er god nok, når data eller modeller ændrer sig.</li><li><strong>Dokumentation</strong> af valg, data og begrænsninger, så I kan forklare løsningen over for brugere og ledelse.</li><li><strong>Overvågning i drift</strong>, der viser, hvis kvaliteten falder.</li><li><strong>Viden i teamet</strong> gennem løbende sparring og en afsluttende gennemgang.</li></ul>
+        </section>
+        <section id="teknologi">
+          <h2><span class="h-num">7</span> Hvilke teknologier arbejder vi med?</h2>
+          <p>Python og de almindelige biblioteker til maskinlæring, sprogmodeller fra de store udbydere via erhvervsaftaler, der ikke træner på jeres data, og open source-modeller, der kan køre lokalt, når data ikke må forlade jeres miljø. Vi bygger i jeres eksisterende cloud eller infrastruktur, for eksempel Azure, og i de systemer, I allerede har, også danske ERP-systemer som Business Central og e-conomic.</p>
+        </section>
         <section id="lokalt">
-          <h2><span class="h-num">4</span> Kommer I ud til os?</h2>
+          <h2><span class="h-num">8</span> Kommer I ud til os?</h2>
           <p>Ja. Vi holder til i Aalborg og arbejder hos virksomheder i hele Nordjylland, fra Hjørring og Frederikshavn til Thisted og Hobro, og i resten af Danmark. Meget kan også klares remote.</p>
+          <p>En lokal AI-konsulent betyder, at opstart, workshops og overlevering kan foregå ved samme bord som jeres team, og at vi kender de danske systemer og regler, jeres data lever i, fra GDPR til danske ERP-systemer.</p>
           <p>Inden for 50 km køreafstand fra Aalborg er rejsen inkluderet. Længere væk afregnes rejsen efter vores <a href="../terms">generelle vilkår</a>.</p>
         </section>
         <section id="hvem">
-          <h2><span class="h-num">5</span> Hvem er konsulenten?</h2>
+          <h2><span class="h-num">9</span> Hvem er konsulenten?</h2>
           <p>Danni Dahl, AI-ingeniør og stifter af lanes. Uddannet i Design og anvendelse af kunstig intelligens på Aalborg Universitet og med to års erfaring som AI-konsulent. <a href="about">Læs mere om lanes</a>.</p>
         </section>
         <section id="andet">
-          <h2><span class="h-num">6</span> Har I ikke selv udviklere?</h2>
+          <h2><span class="h-num">10</span> Har I ikke selv udviklere?</h2>
           <p>Så er det ofte en anden opgave: at få tid tilbage i salg og administration. Her starter vi med <a href="method">en procesanalyse</a> og bygger løsningen for jer. Se <a href="services">alle ydelser</a>.</p>
         </section>
         <section id="faq">
-          <h2><span class="h-num">7</span> Spørgsmål</h2>
+          <h2><span class="h-num">11</span> Spørgsmål</h2>
           <div class="faq">
             <details>
               <summary>Kan vi hyre jer som freelance AI-ingeniør?</summary>
@@ -274,6 +310,14 @@
             <details>
               <summary>Hvad koster en AI-konsulent i Aalborg?</summary>
               <p>Timeprisen er 1.000–1.500 kr. ekskl. moms, afhængigt af opgaven. En afgrænset opgave kan også laves til fast pris, og I får et overslag, når vi har set projektet, og før arbejdet går i gang.</p>
+            </details>
+            <details>
+              <summary>Hvor lang tid tager et AI-projekt?</summary>
+              <p>En vurdering af en idé tager få dage. Et afgrænset projekt fra afklaring til en løsning i drift tager typisk fire til otte uger, afhængigt af data og integration. I får et overslag, før vi går i gang.</p>
+            </details>
+            <details>
+              <summary>Hvad skal vi have klar, før vi går i gang?</summary>
+              <p>En beskrivelse af problemet, adgang til de data, det handler om, og en kontaktperson i teamet. Vi hjælper med at afgøre, om data er gode nok, i den første uge.</p>
             </details>
             <details>
               <summary>Kan I arbejde i vores kode og systemer?</summary>
