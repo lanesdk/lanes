@@ -743,4 +743,19 @@
     }, { rootMargin: "-25% 0px -65% 0px" });
     $$(".prose section[id]").forEach((s) => io.observe(s));
   }
+
+  /* ---------- Videos: load YouTube only when someone presses play ---------- */
+  $$(".video-play").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.youtube)}?autoplay=1&rel=0&hl=da&cc_lang_pref=da`;
+      f.title = btn.dataset.title || "Video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      const frame = btn.closest(".video-frame");
+      frame.replaceChildren(f);
+      f.focus();
+    });
+  });
 })();
