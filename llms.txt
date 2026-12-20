@@ -36,6 +36,10 @@ Contact: hello@lanes.dk, +45 91 74 05 80. CVR 42945722.
 - [Ask the questions before you quote](https://lanes.dk/ask-the-questions-first): why a fixed automatic first reply with your standard questions saves days on every quote, with an example reply
 - [When AI is the wrong tool](https://lanes.dk/when-ai-is-the-wrong-tool): where rules win, where AI earns its place, and a four-question test
 
+## Videos
+
+- [Videoer](https://lanes.dk/da/videoer) (Danish): 19 short explainer videos (about one minute each) on automation and AI in B2B sales: lead response time, quotes, CRM and ERP integration, data cleaning, machine learning, language models, AI agents and when AI is the wrong tool. Each video is also embedded on the matching Danish page and published on YouTube.
+
 ## Legal
 
 - [General terms (in Danish)](https://lanes.dk/terms): the terms behind every offer and agreement, with a plain-language summary of each section

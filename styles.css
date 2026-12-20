@@ -1155,6 +1155,9 @@ svg { display: block; }
    ========================================================================== */
 
 .articles-head { padding-top: clamp(40px, 5vw, 72px); padding-bottom: 8px; }
+.articles-alt { margin: 20px 0 0; font-size: 17px; color: var(--gray-700); }
+.articles-alt a { color: var(--gray-950); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gray-400); }
+.articles-alt a:hover { color: var(--clay-ink); border-color: var(--clay-ink); }
 .articles-section { padding-top: clamp(40px, 5vw, 64px); }
 .article-list li { border-bottom: 1px solid var(--gray-200); }
 .article-row {
