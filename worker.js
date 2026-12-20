@@ -23,6 +23,23 @@ export default {
 
     if (url.pathname === "/api/contact") return handleContact(request, env);
 
+    // The front page follows the browser's language: Danish browsers go to /da/.
+    // Only the front page, only for visitors arriving from outside (clicking "EN"
+    // on a lanes.dk page keeps you on English), and never for crawlers without a
+    // language preference, so search engines still see the English page.
+    if (url.pathname === "/" && (request.method === "GET" || request.method === "HEAD")) {
+      if (prefersDanish(request) && !fromOwnSite(request, url)) {
+        return new Response(null, {
+          status: 302,
+          headers: { Location: "/da/" + url.search, Vary: "Accept-Language", "Cache-Control": "private, no-store" },
+        });
+      }
+      const home = await env.ASSETS.fetch(request);
+      const out = new Response(home.body, home);
+      out.headers.append("Vary", "Accept-Language");
+      return out;
+    }
+
     // Cloudflare's asset handling redirects /page.html -> /page and /page/ -> /page
     // with a temporary 307. These are permanent, so tell search engines that.
     const res = await env.ASSETS.fetch(request);
@@ -100,6 +117,27 @@ async function handleContact(request, env) {
   });
   if (!res.ok) return json({ ok: false, error: "Teams returned " + res.status }, 502);
   return json({ ok: true });
+}
+
+// True when the browser ranks Danish above English (e.g. "da,en;q=0.8").
+function prefersDanish(request) {
+  const header = request.headers.get("Accept-Language") || "";
+  let da = 0, en = 0;
+  for (const part of header.split(",")) {
+    const [tag, ...params] = part.trim().toLowerCase().split(";");
+    const qp = params.find((p) => p.trim().startsWith("q="));
+    const q = qp ? parseFloat(qp.trim().slice(2)) || 0 : 1;
+    const base = tag.split("-")[0];
+    if (base === "da") da = Math.max(da, q);
+    if (base === "en") en = Math.max(en, q);
+  }
+  return da > 0 && da > en;
+}
+
+function fromOwnSite(request, url) {
+  const ref = request.headers.get("Referer");
+  if (!ref) return false;
+  try { return new URL(ref).hostname.endsWith("lanes.dk") || new URL(ref).host === url.host; } catch { return false; }
 }
 
 function json(body, status = 200) {
