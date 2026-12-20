@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>When planning the weekend takes the whole week · lanes</title>
+  <meta name="description" content="A company running events all over Denmark spent 1.5 people most of the week planning each weekend. With an optimisation algorithm it takes about two hours." />
+  <meta property="og:title" content="When planning the weekend takes the whole week" />
+  <meta property="og:image" content="https://lanes.dk/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:description" content="10 vehicles, 30 staff and many events in one weekend, planned on a whiteboard." />
+  <meta name="theme-color" content="#141413" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://lanes.dk/weekend-planning" />
+  <link rel="alternate" hreflang="en" href="https://lanes.dk/weekend-planning" />
+  <link rel="alternate" hreflang="da" href="https://lanes.dk/da/weekend-planning" />
+  <link rel="alternate" hreflang="x-default" href="https://lanes.dk/weekend-planning" />
+  <meta property="og:url" content="https://lanes.dk/weekend-planning" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="da_DK" />
+  <meta property="article:published_time" content="2026-12-20" />
+  <meta property="article:modified_time" content="2026-12-20" />
+  <meta property="article:author" content="https://lanes.dk/about" />
+  <meta property="og:site_name" content="lanes" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://lanes.dk/weekend-planning#article",
+  "headline": "When planning the weekend takes the whole week",
+  "description": "A company running events all over Denmark spent 1.5 people most of the week planning each weekend. With an optimisation algorithm it takes about two hours.",
+  "url": "https://lanes.dk/weekend-planning",
+  "mainEntityOfPage": "https://lanes.dk/weekend-planning",
+  "image": "https://lanes.dk/og.png",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://lanes.dk/#danni-dahl",
+    "name": "Danni Dahl",
+    "url": "https://lanes.dk/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://lanes.dk/#organization",
+    "name": "lanes",
+    "url": "https://lanes.dk/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://lanes.dk/#website"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://lanes.dk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Articles",
+      "item": "https://lanes.dk/articles"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "When planning the weekend takes the whole week",
+      "item": "https://lanes.dk/weekend-planning"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=38" />
+</head>
+<body class="page-article">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header on-dark" id="top">
+    <div class="wrap header-inner">
+      <nav class="nav-left" aria-label="Main">
+        <a class="pill" href="services">Services</a>
+        <a class="pill" href="about">About</a>
+        <a class="pill" href="method">Method</a>
+      </nav>
+
+      <a class="brand" href="./" aria-label="lanes, home">
+        <svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><rect class="mark-bar" x="0" y=".25" width="22" height="4.5" rx="2.25"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect class="mark-bar" x="0" y="15.25" width="15" height="4.5" rx="2.25"/></svg>
+        <span class="brand-text" aria-hidden="true">lanes</span>
+      </a>
+
+      <div class="nav-right">
+        <a class="pill pill-lang" href="da/weekend-planning" lang="da" hreflang="da" aria-label="Dansk version">DA</a>
+        <a class="pill" href="articles">Articles</a>
+        <a class="pill pill-dark" href="#contact">Book a call</a>
+        <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="wrap">
+        <a href="services">Services</a>
+        <a href="about">About</a>
+        <a href="method">Method</a>
+        <a href="articles">Articles</a>
+        <a href="#contact">Book a call</a>
+        <a href="da/weekend-planning" lang="da" hreflang="da">Dansk</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="print-head" aria-hidden="true"><span class="print-brand"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="0" y=".25" width="22" height="4.5" rx="2.25" fill="#141413"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect x="0" y="15.25" width="15" height="4.5" rx="2.25" fill="#141413"/></svg>lanes</span><span>lanes.dk/weekend-planning</span></div>
+    
+
+    <!-- ============ ARTICLE HERO ============ -->
+    <section class="article-hero grain" data-header-dark>
+      <svg class="two-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="wp-glow" cx="50%" cy="105%" r="70%">
+            <stop offset="0" stop-color="#D97757" stop-opacity=".26" />
+            <stop offset=".6" stop-color="#D97757" stop-opacity=".05" />
+            <stop offset="1" stop-color="#D97757" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#wp-glow)" />
+        <g fill="none" stroke="#FAF9F5" stroke-opacity=".16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M960 200L1080 150L1230 230L1330 170" />
+          <path d="M960 200L1050 320L1200 360L1330 300" />
+          <path d="M1080 150L1050 320" />
+        </g>
+        <g fill="#FAF9F5" fill-opacity=".22">
+          <circle cx="960" cy="200" r="7" /><circle cx="1080" cy="150" r="7" /><circle cx="1230" cy="230" r="7" />
+          <circle cx="1330" cy="170" r="7" /><circle cx="1050" cy="320" r="7" /><circle cx="1200" cy="360" r="7" /><circle cx="1330" cy="300" r="7" />
+        </g>
+        <path class="tl-straight" pathLength="1" d="M700 470H1300" />
+      </svg>
+
+      <div class="article-hero-inner wrap">
+        <p class="kicker">Case · Danni Dahl</p>
+        <h1 class="stagger">
+          <span>When planning the weekend</span>
+          <span>takes the whole week.</span>
+        </h1>
+
+        <nav class="toc toc-hero" aria-label="Contents">
+          <ol>
+            <li><a href="#introduction"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">Introduction</span></a></li>
+            <li><a href="#how-it-ran"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">How it worked</span></a></li>
+            <li><a href="#where-time-went"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">What it cost</span></a></li>
+            <li><a href="#with-an-app"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">What the web app did</span></a></li>
+            <li><a href="#changes"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">When the plan changes</span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ ARTICLE ============ -->
+    <div class="wrap article-grid">
+      <aside class="article-side">
+        <dl class="article-meta">
+          <div><dt>Written by</dt><dd>Danni Dahl</dd></div>
+          <div><dt>Category</dt><dd>Case</dd></div>
+          <div><dt>Updated</dt><dd><time datetime="2026-12-20">20 December 2026</time></dd></div>
+          <div><dt>Reading time</dt><dd>4 min</dd></div>
+        </dl>
+        <nav class="side-toc" aria-label="On this page">
+          <a href="#introduction">Introduction</a>
+          <a href="#how-it-ran">How it worked</a>
+          <a href="#where-time-went">What it cost</a>
+          <a href="#with-an-app">What the web app did</a>
+          <a href="#changes">When the plan changes</a>
+        </nav>
+      </aside>
+
+      <article class="prose">
+        <section id="introduction">
+          <h2 class="sr-only">Why did planning a weekend take a whole week?</h2>
+          <p class="prose-lede">A company runs events all over Denmark, many of them on the same weekend. An ordinary weekend could mean 10 vehicles and 30 staff on the road.</p>
+          <p>Each event needs the right equipment, and the right people have to be in the right vehicles. The plan has to allow for how long it takes to drive there and to set up, and it has to follow a set of fixed rules.</p>
+          <figure class="prose-figure">
+            <div class="figure-art grain">
+              <svg viewBox="0 0 860 560" role="img" aria-label="Infographic: a map of Denmark with a depot and routes for 10 vehicles to events all over the country, next to the figures 10 vehicles, 30 staff and 16 hours on the road when the plan didn't add up. A bar shows planning going from 1.5 people most of the week to about 2 hours."><rect width="860" height="560" fill="#BCD1CA"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.5" stroke-linejoin="round"><path d="M269.7 39.0 C272.3 43.5 264.2 73.7 263.0 84.0 C261.7 94.2 265.2 89.5 262.1 100.5 C259.1 111.5 247.7 133.7 244.5 150.0 C241.3 166.2 243.1 188.0 242.9 198.0 C242.6 208.0 239.4 206.7 242.9 210.0 C246.3 213.2 257.5 216.2 263.8 217.5 C270.1 218.8 275.4 214.0 280.6 217.5 C285.8 221.0 293.4 231.0 294.8 238.5 C296.2 246.0 292.3 257.2 289.0 262.5 C285.6 267.7 280.3 270.7 274.7 270.0 C269.1 269.2 261.9 256.7 255.4 258.0 C249.0 259.2 238.9 268.5 236.1 277.5 C233.4 286.5 243.6 304.7 238.7 312.0 C233.8 319.2 210.0 315.7 206.8 321.0 C203.6 326.2 223.8 339.5 219.4 343.5 C214.9 347.5 183.7 341.2 180.0 345.0 C176.2 348.7 197.6 360.7 196.7 366.0 C195.9 371.2 177.0 371.5 174.9 376.5 C172.8 381.5 183.3 390.0 184.2 396.0 C185.0 402.0 182.3 404.5 180.0 412.5 C177.6 420.5 166.7 439.2 169.9 444.0 C173.1 448.7 191.6 439.5 199.3 441.0 C206.9 442.5 215.9 449.2 216.0 453.0 C216.2 456.8 207.9 460.0 200.1 463.5 C192.3 467.0 185.0 474.0 169.1 474.0 C153.1 474.0 115.7 471.2 104.5 463.5 C93.3 455.8 102.4 438.0 102.0 427.5 C101.6 417.0 104.5 408.5 102.0 400.5 C99.5 392.5 94.4 385.2 86.9 379.5 C79.3 373.7 60.2 374.5 56.7 366.0 C53.2 357.5 65.4 339.5 65.9 328.5 C66.5 317.5 61.2 314.0 60.1 300.0 C58.9 286.0 59.2 257.2 59.2 244.5 C59.2 231.8 59.1 229.7 60.1 223.5 C61.0 217.2 63.8 211.8 65.1 207.0 C66.4 202.2 67.0 198.7 67.6 195.0 C68.2 191.2 64.4 193.0 68.4 184.5 C72.5 176.0 86.3 152.7 91.9 144.0 C97.5 135.2 92.2 134.3 102.0 132.0 C111.8 129.7 137.2 133.7 150.6 130.5 C164.0 127.2 175.5 118.5 182.5 112.5 C189.5 106.5 187.2 103.0 192.5 94.5 C197.9 86.0 205.3 67.7 214.3 61.5 C223.4 55.2 237.8 60.7 247.0 57.0 C256.3 53.2 267.0 34.5 269.7 39.0Z"/><path d="M195.1 373.5 C198.0 366.0 215.9 364.2 225.2 364.5 C234.6 364.7 243.8 376.2 251.2 375.0 C258.6 373.7 266.1 355.8 269.7 357.0 C273.3 358.2 270.5 374.7 273.0 382.5 C275.6 390.2 283.1 395.7 284.8 403.5 C286.5 411.2 285.8 422.5 283.1 429.0 C280.4 435.5 276.4 441.3 268.8 442.5 C261.3 443.7 246.3 438.5 237.8 436.5 C229.3 434.5 222.7 435.0 217.7 430.5 C212.7 426.0 211.4 419.0 207.6 409.5 C203.9 400.0 192.1 381.0 195.1 373.5Z"/><path d="M437.4 294.0 C433.8 287.2 422.2 278.7 411.4 280.5 C400.6 282.2 379.3 297.5 372.8 304.5 C366.4 311.5 374.2 316.2 372.8 322.5 C371.4 328.7 367.7 341.2 364.4 342.0 C361.2 342.7 356.3 332.2 353.5 327.0 C350.7 321.7 352.1 314.2 347.7 310.5 C343.2 306.7 328.8 301.2 326.7 304.5 C324.6 307.7 338.2 322.8 335.1 330.0 C332.0 337.2 311.1 340.5 308.3 348.0 C305.5 355.5 317.5 366.2 318.3 375.0 C319.2 383.7 312.0 394.2 313.3 400.5 C314.5 406.7 319.4 407.2 325.9 412.5 C332.3 417.7 343.3 425.7 351.9 432.0 C360.4 438.2 370.7 450.0 377.0 450.0 C383.3 450.0 381.9 439.0 389.6 432.0 C397.3 425.0 421.2 416.5 423.1 408.0 C425.1 399.5 402.0 388.5 401.3 381.0 C400.6 373.5 413.2 368.5 418.9 363.0 C424.7 357.5 433.3 355.0 435.7 348.0 C438.1 341.0 432.9 330.0 433.2 321.0 C433.5 312.0 441.0 300.7 437.4 294.0Z"/><path d="M299.9 472.5 C301.3 467.5 311.1 462.0 318.3 462.0 C325.6 462.0 335.8 471.5 343.5 472.5 C351.2 473.5 358.1 471.0 364.4 468.0 C370.7 465.0 377.2 454.7 381.2 454.5 C385.3 454.2 389.0 456.5 388.8 466.5 C388.5 476.5 383.6 508.5 379.5 514.5 C375.5 520.5 372.0 504.7 364.4 502.5 C356.9 500.2 343.3 502.8 334.3 501.0 C325.2 499.3 315.7 496.7 309.9 492.0 C304.2 487.2 298.5 477.5 299.9 472.5Z"/></g><path d="M244.5 150.0 C238.9 148.7 222.5 142.0 211.0 142.5 C199.5 143.0 185.8 149.8 175.8 153.0 C165.7 156.2 157.6 157.5 150.6 162.0 C143.6 166.5 142.2 176.5 133.9 180.0 C125.5 183.5 111.2 181.0 100.3 183.0 C89.4 185.0 73.8 190.5 68.4 192.0" fill="none" stroke="#BCD1CA" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M180 292 Q222 224 211 144 Q157 132 109 157" stroke="#C6613F" stroke-opacity="1" stroke-dasharray="1 5"/><path d="M180 292 Q184 260 167 232" stroke="#141413" stroke-opacity=".55" stroke-dasharray="1 5"/><path d="M180 292 Q210 294 234 276" stroke="#141413" stroke-opacity=".55" stroke-dasharray="1 5"/><path d="M180 292 Q159 277 132 279" stroke="#C6613F" stroke-opacity="1" stroke-dasharray="1 5"/><path d="M180 292 Q120 318 90 375" stroke="#141413" stroke-opacity=".55" stroke-dasharray="1 5"/><path d="M180 292 Q144 360 159 435" stroke="#141413" stroke-opacity=".55" stroke-dasharray="1 5"/><path d="M180 292 Q198 356 251 393 Q251 415 264 432" stroke="#C6613F" stroke-opacity="1" stroke-dasharray="1 5"/><path d="M180 292 Q275 361 392 354 Q378 344 360 345" stroke="#141413" stroke-opacity=".55" stroke-dasharray="1 5"/><path d="M180 292 Q294 363 427 345" stroke="#141413" stroke-opacity=".55" stroke-dasharray="1 5"/><path d="M180 292 Q251 386 364 412 Q345 448 352 487" stroke="#C6613F" stroke-opacity="1" stroke-dasharray="1 5"/></g><g fill="#FAF9F5" stroke="#141413" stroke-width="1.6"><circle cx="211" cy="144" r="6"/><circle cx="109" cy="157" r="6"/><circle cx="167" cy="232" r="6"/><circle cx="234" cy="276" r="6"/><circle cx="132" cy="279" r="6"/><circle cx="90" cy="375" r="6"/><circle cx="159" cy="435" r="6"/><circle cx="251" cy="393" r="6"/><circle cx="264" cy="432" r="6"/><circle cx="392" cy="354" r="6"/><circle cx="427" cy="345" r="6"/><circle cx="364" cy="412" r="6"/><circle cx="360" cy="345" r="6"/><circle cx="352" cy="487" r="6"/></g><rect x="169" y="282" width="22" height="22" rx="4" fill="#C6613F" stroke="#141413" stroke-width="1.6"/><text x="164" y="296" text-anchor="end" font-family="Figtree, sans-serif" font-size="13" font-weight="600" fill="#141413">Depot</text><text x="500" y="95" font-family="Figtree, sans-serif" font-size="54" font-weight="600" fill="#141413">10</text><text x="578" y="89" font-family="Figtree, sans-serif" font-size="17" fill="#3D3D3A">vehicles</text><path d="M500 117H820" stroke="#141413" stroke-opacity=".25"/><text x="500" y="187" font-family="Figtree, sans-serif" font-size="54" font-weight="600" fill="#141413">30</text><text x="578" y="181" font-family="Figtree, sans-serif" font-size="17" fill="#3D3D3A">staff</text><path d="M500 209H820" stroke="#141413" stroke-opacity=".25"/><text x="500" y="279" font-family="Figtree, sans-serif" font-size="54" font-weight="600" fill="#141413">16</text><text x="578" y="255" font-family="Figtree, sans-serif" font-size="17" fill="#3D3D3A">hours on the road when</text><text x="578" y="276" font-family="Figtree, sans-serif" font-size="17" fill="#3D3D3A">the plan didn’t add up</text><path d="M500 301H820" stroke="#141413" stroke-opacity=".25"/><text x="500" y="380" font-family="Figtree, sans-serif" font-size="13" font-weight="600" letter-spacing=".08em" fill="#3D3D3A">TIME TO PLAN ONE WEEKEND</text><rect x="500" y="396" width="320" height="26" rx="3" fill="#141413"/><text x="500" y="442" font-family="Figtree, sans-serif" font-size="14" fill="#141413">Before: 1.5 people most of the week</text><rect x="500" y="462" width="12" height="26" rx="3" fill="#C6613F"/><text x="500" y="508" font-family="Figtree, sans-serif" font-size="14" fill="#141413">After: about 2 hours</text></svg>
+            </div>
+            <figcaption>An ordinary weekend: 10 vehicles and 30 staff out at events all over the country. The map is an illustration.</figcaption>
+          </figure>
+        </section>
+
+
+        <dl class="case-facts" aria-label="The case at a glance"><div><dt>Company</dt><dd>Events all over Denmark</dd></div><div><dt>Task</dt><dd>10 vehicles and 30 staff a weekend</dd></div><div><dt>Before</dt><dd>1.5 people most of the week</dd></div><div><dt>After</dt><dd>About 2 hours</dd></div><div><dt>Solution</dt><dd>Web app that works out the plan</dd></div></dl>
+
+        <section id="how-it-ran">
+          <h2><span class="h-num">2</span> How did it work?</h2>
+          <p>The events were in the company’s system, but the plan was made on a whiteboard. All the tasks went up, and the planners tried to make it add up as well as they could.</p>
+          <p>It was hard to keep track. When someone got ill, or an event changed, a large part of the assignment had to be done again.</p>
+          <figure class="prose-figure">
+            <div class="figure-art grain">
+              <svg viewBox="0 0 860 298" role="img" aria-label="Swimlane of the process before: the weekend's events are in the booking system. The planners write the tasks on a whiteboard, assign people and vehicles, work out driving and set-up times and assign equipment. Every change starts the assignment over. The staff get the plan late in the week, pack the vehicles and drive.">
+                <defs>
+                <pattern id="weekend-planning-grid-3" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#C7BDAB" stroke-width=".8"/></pattern>
+                <marker id="weekend-planning-arr" viewBox="0 0 8 8" refX="8" refY="4" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" fill="#141413"/></marker>
+                <marker id="weekend-planning-arc" viewBox="0 0 8 8" refX="8" refY="4" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" fill="#C6613F"/></marker>
+                </defs>
+                <rect width="860" height="298" fill="#E3DACC"/>
+                <rect width="860" height="228" fill="url(#weekend-planning-grid-3)"/>
+                <path d="M0 76H860M0 152H860M0 228H860M110 0V228" stroke="#141413" stroke-opacity=".28"/>
+                <g font-family="Figtree, sans-serif" font-size="13" fill="#3D3D3A">
+                <text x="14" y="42">Booking system</text>
+                <text x="14" y="118">Planners</text>
+                <text x="14" y="194">Staff</text>
+                </g>
+                <g fill="none" stroke="#141413" stroke-width="1.5" marker-end="url(#weekend-planning-arr)">
+                <path d="M210 38H215V114H230"/>
+                <path d="M316 114H336"/>
+                <path d="M422 114H442"/>
+                <path d="M528 114H548"/>
+                <path d="M634 114H639V190H654"/>
+                <path d="M740 190H760"/>
+                </g>
+                <path d="M581 134V246H379V134" fill="none" stroke="#C6613F" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#weekend-planning-arc)"/>
+                <text x="389" y="261" font-family="Figtree, sans-serif" font-size="12.5" fill="#C6613F" font-weight="600">on every change, e.g. someone off sick</text>
+                <g font-family="Figtree, sans-serif" font-size="11.5" text-anchor="middle" fill="#141413">
+                <g><rect x="124" y="18" width="86" height="40" rx="4" fill="#FAF9F5" stroke="#141413"/><text x="167" y="35">The weekend’s</text><text x="167" y="49">events</text></g>
+                <g><rect x="230" y="94" width="86" height="40" rx="4" fill="#FAF9F5" stroke="#141413"/><text x="273" y="111">Write the tasks</text><text x="273" y="125">on the board</text></g>
+                <g><rect x="336" y="94" width="86" height="40" rx="4" fill="#FAF9F5" stroke="#141413"/><text x="379" y="111">Assign people</text><text x="379" y="125">and vehicles</text></g>
+                <g><rect x="442" y="94" width="86" height="40" rx="4" fill="#FAF9F5" stroke="#141413"/><text x="485" y="111">Work out drive</text><text x="485" y="125">and set-up</text></g>
+                <g><rect x="548" y="94" width="86" height="40" rx="4" fill="#FAF9F5" stroke="#141413"/><text x="591" y="111">Assign</text><text x="591" y="125">equipment</text></g>
+                <g><rect x="654" y="170" width="86" height="40" rx="4" fill="#FAF9F5" stroke="#141413"/><text x="697" y="187">Get the plan</text><text x="697" y="201">late in the week</text></g>
+                <g><rect x="760" y="170" width="86" height="40" rx="4" fill="#FAF9F5" stroke="#141413"/><text x="803" y="187">Pack the</text><text x="803" y="201">vehicles, drive</text></g>
+                </g></svg>
+            </div>
+            <figcaption>Before. The plan was made on a whiteboard. Every change meant going through the assignment of people, vehicles and equipment again.</figcaption>
+          </figure>
+        </section>
+
+        <section id="where-time-went">
+          <h2><span class="h-num">3</span> What did it cost?</h2>
+          <p>Planning took one and a half people most of the week. That was time that could otherwise have gone into selling and preparing the events.</p>
+          <p>The plan didn’t always hold either. Things were forgotten, and vehicles were packed wrong. Some weekends had one vehicle more on the road than needed, and some staff ended up out for 16 hours because the plan didn’t add up. The fixed rules weren’t always followed.</p>
+        </section>
+
+        <section id="with-an-app">
+          <h2><span class="h-num">4</span> What did the web app do?</h2>
+          <p>The solution was a web app that took the events from the system the company already used. Underneath is a mathematical optimisation algorithm that makes a plan for the whole weekend.</p>
+          <p>The algorithm assigns staff, vehicles and equipment based on driving times, set-up times and the fixed rules. The planner checks the plan in the web app and can adjust it if they want something done differently.</p>
+          <p>With the web app, planning a weekend took about two hours.</p>
+          <figure class="prose-figure">
+            <div class="figure-art grain">
+              <svg viewBox="0 0 860 340" role="img" aria-label="Diagram of the process with the web app: events, 30 staff, 10 vehicles and equipment, driving and set-up times and fixed rules go into an optimisation algorithm. It makes a plan for the whole weekend, which the planner adjusts before the staff get it. On a change, such as someone off sick, the plan is worked out again.">
+                <defs>
+                <pattern id="weekend-planning-fgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#C7BDAB" stroke-width=".8"/></pattern>
+                <marker id="weekend-planning-farr" viewBox="0 0 8 8" refX="8" refY="4" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" fill="#141413"/></marker>
+                <marker id="weekend-planning-farc" viewBox="0 0 8 8" refX="8" refY="4" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" fill="#C6613F"/></marker>
+                </defs>
+                <rect width="860" height="340" fill="#E3DACC"/>
+                <rect width="860" height="340" fill="url(#weekend-planning-fgrid)"/>
+                <path d="M180 57H195V145M180 101H195V145M180 145H195V145M180 189H195V145M180 233H195V145" fill="none" stroke="#141413" stroke-width="1.5"/>
+                <g fill="none" stroke="#141413" stroke-width="1.5" marker-end="url(#weekend-planning-farr)"><path d="M195 145H215"/><path d="M345 145H375"/><path d="M495 145H525"/><path d="M645 145H675"/></g>
+                <path d="M585 170V280H280V188" fill="none" stroke="#C6613F" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#weekend-planning-farc)"/>
+                <g font-family="Figtree, sans-serif" font-size="12" text-anchor="middle" fill="#141413">
+                <rect x="20" y="40" width="160" height="34" rx="5" fill="#FAF9F5" stroke="#141413"/><text x="100" y="61">Events</text>
+                <rect x="20" y="84" width="160" height="34" rx="5" fill="#FAF9F5" stroke="#141413"/><text x="100" y="105">30 staff</text>
+                <rect x="20" y="128" width="160" height="34" rx="5" fill="#FAF9F5" stroke="#141413"/><text x="100" y="149">10 vehicles, equipment</text>
+                <rect x="20" y="172" width="160" height="34" rx="5" fill="#FAF9F5" stroke="#141413"/><text x="100" y="193">Drive and set-up times</text>
+                <rect x="20" y="216" width="160" height="34" rx="5" fill="#FAF9F5" stroke="#141413"/><text x="100" y="237">Fixed rules</text>
+                </g><g font-family="Figtree, sans-serif" font-size="13" text-anchor="middle" fill="#141413">
+                <rect x="215" y="110" width="130" height="70" rx="5" fill="#FAF9F5" stroke="#C6613F" stroke-width="1.6"/><text x="280" y="142">Optimisation</text><text x="280" y="158">algorithm</text>
+                <rect x="375" y="120" width="120" height="50" rx="5" fill="#FAF9F5" stroke="#C6613F" stroke-width="1.6"/><text x="435" y="142">Plan for the</text><text x="435" y="158">whole weekend</text>
+                <rect x="525" y="120" width="120" height="50" rx="5" fill="#FAF9F5" stroke="#141413"/><text x="585" y="142">Planner</text><text x="585" y="158">adjusts</text>
+                <rect x="675" y="120" width="165" height="50" rx="5" fill="#FAF9F5" stroke="#141413"/><text x="758" y="142">Staff get</text><text x="758" y="158">the plan</text>
+                </g>
+                <text x="292" y="300" font-family="Figtree, sans-serif" font-size="12" font-weight="600" fill="#C6613F">a change, e.g. someone off sick: the plan is worked out again</text>
+                <g font-family="Figtree, sans-serif" font-size="12" fill="#3D3D3A"><rect x="690" y="304" width="22" height="14" rx="3" fill="#FAF9F5" stroke="#C6613F" stroke-width="1.6"/><text x="720" y="315">The web app</text></g>
+                </svg>
+            </div>
+            <figcaption>After. The algorithm makes the plan from all the information at once. When something changes, it works the plan out again.</figcaption>
+          </figure>
+        </section>
+
+        <section id="changes">
+          <h2><span class="h-num">5</span> What happens when the plan changes?</h2>
+          <p>When someone gets ill, or an event moves, the algorithm works the plan out again. The planner doesn’t have to figure out who can take over and what that means for the other vehicles.</p>
+          <p>The rules are built into the calculation, so a new plan follows them the same way the first one did.</p>
+        </section>
+      </article>
+    </div>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="wrap section contact" id="contact">
+      <div class="contact-head">
+        <h2 class="contact-title">Do you spend days making a plan add up?</h2>
+        <p class="contact-lede">Tell us what has to be planned and which rules the plan must follow, and we’ll look at what can be calculated.</p>
+      </div>
+      <div class="btn-row contact-cta">
+        <a class="btn btn-dark btn-lg" href="./#contact">Book a call <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="contact-line">
+        <a href="mailto:hello@lanes.dk">hello@lanes.dk</a>
+        <span aria-hidden="true">·</span>
+        <a href="tel:+4591740580">+45 91 74 05 80</a>
+      </p>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="sf-row">
+        <a class="sf-brand" href="./" aria-label="lanes, home"><svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><rect class="mark-bar" x="0" y=".25" width="22" height="4.5" rx="2.25"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect class="mark-bar" x="0" y="15.25" width="15" height="4.5" rx="2.25"/></svg><span>lanes</span></a>
+        <nav class="sf-nav" aria-label="Footer">
+          <a href="services">Services</a>
+          <a href="method">Method</a>
+          <a href="articles">Articles</a>
+          <a href="./#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="sf-legal">
+        <span>© <span id="year">2026</span> lanes · <a href="ai-consultant-aalborg">AI consultant in Aalborg</a> · <a href="machine-learning">Machine learning</a> · CVR 42945722</span>
+        <span class="sf-links"><a href="da/weekend-planning" lang="da" hreflang="da">Dansk</a><a href="terms">General terms (in Danish)</a><a href="privacy">Privacy</a><a href="https://secret.lanes.dk/">Secure transfer</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js?v=20"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
