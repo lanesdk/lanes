@@ -13,16 +13,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # statement pages: the whole statement. Pages not named get the default.
 STATEMENT = {
     "en": {
-        "_default": "<strong>Let’s find out what’s worth automating.</strong> Half an hour, and you’ll know.",
-        "about": "<strong>Let’s draw your first swimlane.</strong> Half an hour to find where to start.",
-        "method": "<strong>Let’s draw your first swimlane.</strong> Half an hour to find where to start.",
+        "_default": "<strong>Is your team spending its days on work that should run itself?</strong> We can do something about that.",
         "ai-consultant-aalborg": "<strong>Got an AI project that needs a hand?</strong> Tell us what you’re missing.",
         "machine-learning": "<strong>Got an idea for machine learning?</strong> Tell us about the task and your data.",
     },
     "da": {
-        "_default": "<strong>Lad os finde ud af, hvad der er værd at automatisere.</strong> En halv time, så ved I det.",
-        "about": "<strong>Lad os tegne jeres første swimlane.</strong> En halv time, så ved I, hvor I skal starte.",
-        "method": "<strong>Lad os tegne jeres første swimlane.</strong> En halv time, så ved I, hvor I skal starte.",
+        "_default": "<strong>Bruger jeres team dagene på opgaver, der burde klare sig selv?</strong> Det kan vi gøre noget ved.",
         "ai-konsulent-aalborg": "<strong>Har I et AI-projekt, der mangler en hånd?</strong> Fortæl os, hvad I mangler.",
         "maskinlaering": "<strong>Har I en idé til maskinlæring?</strong> Fortæl os om opgaven og jeres data.",
     },

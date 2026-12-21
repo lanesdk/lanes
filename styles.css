@@ -1596,3 +1596,46 @@ svg { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .form-step.step-in-fwd, .form-step.step-in-back > :not(.step-bars) { animation: none; }
 }
+/* front page, how we work: less air between the intro and the first step */
+#how .section-lead { margin-bottom: 12px; }
+.how-row:first-child { padding-top: 8px; }
+.how-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gray-300); }
+.how-link:hover { text-decoration-color: currentColor; }
+
+/* front page, how we work: price and risk after the four steps */
+.how-price { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px 48px; align-items: center; margin-top: clamp(28px, 4vw, 48px); padding: clamp(24px, 3vw, 36px) clamp(24px, 3.5vw, 44px); background: #E3DACC; border-radius: 16px; }
+.how-price-main { padding-right: 48px; border-right: 1px solid rgba(20, 20, 19, .14); }
+.how-price-kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-700); }
+.how-price-amount { margin-top: 6px; font: 400 clamp(40px, 4.4vw, 56px)/1 var(--serif); letter-spacing: -.02em; color: var(--gray-950); white-space: nowrap; }
+.how-price-sub { margin-top: 8px; font-size: 14.5px; color: var(--gray-700); }
+.how-price-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.45; color: var(--gray-750); }
+.how-price-points li { position: relative; padding-left: 24px; }
+.how-price-points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 12px; height: 3px; border-radius: 2px; background: #C6613F; }
+.how-price-points strong { color: var(--gray-950); font-weight: 600; }
+@media (max-width: 640px) {
+  .how-price { grid-template-columns: 1fr; gap: 20px; }
+  .how-price-main { padding-right: 0; padding-bottom: 20px; border-right: 0; border-bottom: 1px solid rgba(20, 20, 19, .14); }
+}
+/* front page, "Lyder det bekendt?": calmer, no cards, just hairlines */
+.fam-grid { gap: 0 clamp(28px, 3.5vw, 56px); margin-top: 8px; }
+.fam-grid .fam-item, .fam-grid .fam-item:hover { background: none; border-radius: 0; border-top: 1px solid var(--gray-200); }
+.fam-grid .fam-row, .fam-grid .fam-item:first-child .fam-row { padding: 22px 0 26px; gap: 10px; }
+.fam-grid .fam-a { margin-top: 0; }
+.fam-grid .fam-a p { padding-left: 0; color: var(--gray-600); }
+.fam-grid .fam-a p::before { content: none; }
+.fam-grid .fam-tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fam-grid .fam-q::after { content: " →"; color: var(--clay-ink); opacity: 0; transition: opacity .15s ease; }
+.fam-grid .fam-link:hover .fam-q::after, .fam-grid .fam-link:focus-visible .fam-q::after { opacity: 1; }
+.fam-grid .fam-link:hover .fam-q { color: var(--gray-950); }
+@media (hover: none) { .fam-grid .fam-q::after { opacity: 1; } }
+.fam-section .fam-foot { margin-top: 4px; }
+.fam-section + #how { padding-top: clamp(48px, 5.5vw, 80px); }
+.how-foot { margin-top: 20px; }
+#how .section-lead { gap: 0; }
+#contact + #faq { padding-top: clamp(48px, 5vw, 64px); }
+/* article list: a plain arrow instead of the circle */
+.row-arrow { width: auto; height: auto; border: 0; border-radius: 0; background: none; font-size: 20px; color: var(--gray-400); }
+.article-row:hover .row-arrow { background: none; color: var(--clay-ink); transform: translateX(4px); }
+/* articles page: less air above and below the heading */
+.articles-head { padding-top: clamp(12px, 2vw, 28px); }
+.articles-head + .articles-section { padding-top: clamp(32px, 3.5vw, 48px); }
