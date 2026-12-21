@@ -31,7 +31,7 @@ STATEMENT = {
 # heading pages: only the lede under the heading
 LEDE = {
     "en": {
-        "index": "Tell us what slows your team down.",
+        "index": "Then we’ll find what’s worth automating.",
         "articles": "Tell us what slows your team down.",
         "a-third-of-sales-work": "Let’s find the steps that could run on their own.",
         "ask-the-questions-first": "Show us how a request reaches you.",
@@ -49,7 +49,7 @@ LEDE = {
         "when-ai-is-the-wrong-tool": "We’ll tell you honestly where it fits.",
     },
     "da": {
-        "index": "Fortæl, hvad der bremser jeres team.",
+        "index": "Så finder vi det, der er værd at automatisere.",
         "articles": "Fortæl, hvad der bremser jeres team.",
         "videoer": "Fortæl, hvad der bremser jeres team.",
         "a-third-of-sales-work": "Lad os finde de trin, der kan køre af sig selv.",

@@ -630,6 +630,31 @@
   // when it can; otherwise the chosen time goes along as a wish to confirm.
   // Without JavaScript the form shows steps 1 and 3 together and just sends.
   const form = $("#contact-form");
+
+  /* "Book et opkald" and other #contact links: put the form in the middle of the screen,
+     not the top of the section with the intro above it */
+  const centerContact = (smooth) => {
+    const box = $(".contact-box") || $(".contact-card");
+    if (!box) return false;
+    const head = ($(".site-header") || { offsetHeight: 0 }).offsetHeight;
+    const room = window.innerHeight - head;
+    const card = box.querySelector(".contact-card") || box;
+    // the whole box if it fits, otherwise the form card itself (phones)
+    const target = box.offsetHeight <= room - 24 ? box : card;
+    const r = target.getBoundingClientRect();
+    const y = r.top + window.scrollY - head - Math.max(12, (room - r.height) / 2);
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+    return true;
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href="#contact"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!$(".contact-box") && !$(".contact-card")) return;
+    e.preventDefault();
+    if (location.hash !== "#contact") history.pushState(null, "", "#contact");
+    requestAnimationFrame(() => centerContact(true));
+  });
+  if (location.hash === "#contact") window.addEventListener("load", () => setTimeout(() => centerContact(false), 0));
   if (form) {
     const status = $("#cf-status");
     const done = $("#cf-done");
@@ -783,8 +808,17 @@
     const sendLabel = () => (slot ? tr("Book the call", "Book opkaldet") : tr("Send message", "Send besked"));
 
     const goTo = (n, focus) => {
+      const from = Number(form.dataset.step) || 0;
       form.dataset.step = n;
       steps.forEach((s) => { const off = s.dataset.step !== String(n); s.hidden = off; s.inert = off; });
+      // the new step slides in from the side we are moving towards
+      const next = steps.find((s) => s.dataset.step === String(n));
+      if (from && from !== n && next) {
+        next.classList.remove("step-in-fwd", "step-in-back");
+        void next.offsetWidth;
+        next.classList.add(n > from ? "step-in-fwd" : "step-in-back");
+        setTimeout(() => next.classList.remove("step-in-fwd", "step-in-back"), 400);
+      }
       if (n === 2) loadSlots();
       if (n === 3) {
         const sum = $("#cf-slot-summary");

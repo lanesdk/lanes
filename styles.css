@@ -1585,3 +1585,14 @@ svg { display: block; }
   .contact-form.is-steps > .form-step[hidden] { display: none; }
   .contact-form.is-steps > .form-step > .form-foot:last-child { margin-top: 0; }
 }
+
+/* contact form: the next step slides in softly */
+@keyframes step-in-fwd { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes step-in-back { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+.form-step.step-in-fwd > :not(.step-bars) { animation: step-in-fwd .32s cubic-bezier(.2, .7, .2, 1) both; }
+.form-step.step-in-back > :not(.step-bars) { animation: step-in-back .32s cubic-bezier(.2, .7, .2, 1) both; }
+.contact-card { overflow: hidden; }
+.step-bars i { transition: background-color .3s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .form-step.step-in-fwd, .form-step.step-in-back > :not(.step-bars) { animation: none; }
+}
