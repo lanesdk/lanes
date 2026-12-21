@@ -31,9 +31,9 @@
     "seconds": 54.5,
     "page": "sales-automation",
     "more": "Læs om salgsautomatisering",
-    "youtube": null,
-    "public": false,
-    "published": null
+    "youtube": "0a4FhrcAqEY",
+    "public": true,
+    "published": "2026-12-21"
   },
   {
     "slug": "ydelse-tilbud",
@@ -43,9 +43,9 @@
     "seconds": 57,
     "page": "quote-automation",
     "more": "Læs om automatisering af tilbud",
-    "youtube": null,
-    "public": false,
-    "published": null
+    "youtube": "ueP_T6HW5eE",
+    "public": true,
+    "published": "2026-12-21"
   },
   {
     "slug": "ydelse-ai-assistenter-til-salg",
@@ -55,9 +55,9 @@
     "seconds": 55,
     "page": "ai-sales-assistants",
     "more": "Læs om AI-assistenter til salg",
-    "youtube": null,
-    "public": false,
-    "published": null
+    "youtube": "ExOr6mjreMk",
+    "public": true,
+    "published": "2026-12-21"
   },
   {
     "slug": "ydelse-crm-og-erp",
@@ -67,9 +67,9 @@
     "seconds": 55,
     "page": "crm-erp-integration",
     "more": "Læs om integration af CRM og ERP",
-    "youtube": null,
-    "public": false,
-    "published": null
+    "youtube": "jlnQ09M2l1Q",
+    "public": true,
+    "published": "2026-12-21"
   },
   {
     "slug": "ydelse-datarensning",
@@ -79,9 +79,9 @@
     "seconds": 54.5,
     "page": "data-cleaning",
     "more": "Læs om datarensning",
-    "youtube": null,
-    "public": false,
-    "published": null
+    "youtube": "z6vO8Dm-TgM",
+    "public": true,
+    "published": "2026-12-21"
   },
   {
     "slug": "ydelse-maskinlaering",
@@ -91,9 +91,9 @@
     "seconds": 69,
     "page": "maskinlaering",
     "more": "Læs om maskinlæring",
-    "youtube": null,
-    "public": false,
-    "published": null
+    "youtube": "8rdUnQTgU40",
+    "public": true,
+    "published": "2026-12-21"
   },
   {
     "slug": "forklaret-svartid-paa-leads",
@@ -127,9 +127,9 @@
     "seconds": 55,
     "page": "when-ai-is-the-wrong-tool",
     "more": "Læs artiklen",
-    "youtube": null,
-    "public": false,
-    "published": null
+    "youtube": "hgRBX8bx1zE",
+    "public": true,
+    "published": "2026-12-21"
   },
   {
     "slug": "forklaret-ai-og-maskinlaering",
@@ -175,9 +175,9 @@
     "seconds": 51,
     "page": null,
     "more": null,
-    "youtube": null,
-    "public": false,
-    "published": null
+    "youtube": "l-rgCeTP0pg",
+    "public": true,
+    "published": "2026-12-21"
   },
   {
     "slug": "forklaret-hvad-er-en-ai-agent",
@@ -199,9 +199,9 @@
     "seconds": 53,
     "page": null,
     "more": null,
-    "youtube": null,
-    "public": false,
-    "published": null
+    "youtube": "GaaGKx6V__M",
+    "public": true,
+    "published": "2026-12-21"
   },
   {
     "slug": "forklaret-ai-og-kundedata",
