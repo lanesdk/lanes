@@ -641,7 +641,23 @@
     const RULES = {
       name: (v) => (v.trim() ? "" : tr("Enter your name.", "Skriv dit navn.")),
       email: (v) => (!v.trim() ? tr("Enter your work email.", "Skriv din arbejdsmail.") : EMAIL.test(v.trim()) ? "" : tr("That email doesn't look right. Check it and try again.", "Mailadressen ser ikke rigtig ud. Tjek den, og prøv igen.")),
-      message: (v) => (v.trim().length >= 10 ? "" : tr("Tell us a little about what you'd like to fix.", "Skriv lidt om, hvad I gerne vil have løst.")),
+      message: (v) => (v.trim().length >= 10 || topics().length ? "" : tr("Pick a topic, or tell us a little about what you'd like to fix.", "Vælg et emne, eller skriv lidt om, hvad I gerne vil have løst.")),
+    };
+    function topics() { return $$('input[name="topics"]:checked', form).map((c) => c.value); }
+
+    // two steps: what to fix first, contact details second (without JS both show at once)
+    const steps = $$(".form-step", form);
+    const goTo = (n, focus) => {
+      form.dataset.step = n;
+      steps.forEach((st) => { st.hidden = st.dataset.step !== String(n); });
+      $(".submit-foot", form).hidden = n !== 2;
+      if (focus) (n === 2 ? form.elements.name : $('input[name="topics"]', form)).focus();
+    };
+    const toStep2 = () => {
+      const msg = RULES.message(form.elements.message.value);
+      showError("message", msg);
+      if (msg) { form.elements.message.focus(); return; }
+      goTo(2, true);
     };
 
     const showError = (field, msg) => {
@@ -657,6 +673,16 @@
       el.addEventListener("blur", () => { if (el.value) showError(field, RULES[field](el.value)); });
     });
 
+    if (steps.length === 2) {
+      form.classList.add("is-steps");
+      goTo(1);
+      $(".step-next", form).addEventListener("click", toStep2);
+      $(".step-back", form).addEventListener("click", () => goTo(1, true));
+      $$('input[name="topics"]', form).forEach((c) => c.addEventListener("change", () => {
+        if (form.elements.message.getAttribute("aria-invalid") === "true") showError("message", RULES.message(form.elements.message.value));
+      }));
+    }
+
     const setStatus = (html, isError) => {
       status.innerHTML = html;
       status.classList.toggle("is-error", !!isError);
@@ -670,13 +696,16 @@
       done.focus();
     };
 
-    const values = () => ({
-      name: form.elements.name.value.trim(),
-      email: form.elements.email.value.trim(),
-      company: form.elements.company.value.trim(),
-      team_size: form.elements.team_size.value,
-      message: form.elements.message.value.trim(),
-    });
+    const values = () => {
+      const picked = topics();
+      const text = form.elements.message.value.trim();
+      return {
+        name: form.elements.name.value.trim(),
+        email: form.elements.email.value.trim(),
+        company: form.elements.company.value.trim(),
+        message: [picked.length ? `${tr("Topics", "Emner")}: ${picked.join(", ")}` : "", text].filter(Boolean).join("\n\n"),
+      };
+    };
 
     const openEmailApp = (data) => {
       const to = form.dataset.fallbackEmail;
@@ -690,6 +719,7 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       setStatus("");
+      if (form.dataset.step === "1") { toStep2(); return; }
 
       // validate, then focus the first problem
       let first = null;
@@ -698,10 +728,13 @@
         showError(field, msg);
         if (msg && !first) first = form.elements[field];
       });
-      if (first) { first.focus(); return; }
+      if (first) {
+        if (form.dataset.step && first === form.elements.message) goTo(1);
+        first.focus(); return;
+      }
 
       // bots fill the hidden field; pretend it worked and stop
-      if (form.elements.website.value) { finish(tr("Thanks, your message is on its way.", "Tak, jeres besked er på vej."), tr("Danni will get back to you to set up a short call.", "Danni vender tilbage for at aftale et kort opkald.")); return; }
+      if (form.elements.website.value) { finish(tr("Thanks, your message is on its way.", "Tak, jeres besked er på vej."), tr("We’ll get back to you to set up a short call.", "Vi vender tilbage for at aftale et kort opkald.")); return; }
 
       const data = values();
       const endpoint = form.dataset.endpoint.trim();
@@ -732,7 +765,8 @@
         });
         if (!res.ok) throw new Error(`Status ${res.status}`);
         form.reset();
-        finish(tr("Thanks, your message is on its way.", "Tak, jeres besked er på vej."), tr("Danni will get back to you to set up a short call.", "Danni vender tilbage for at aftale et kort opkald."));
+        if (form.dataset.step) goTo(1);
+        finish(tr("Thanks, your message is on its way.", "Tak, jeres besked er på vej."), tr("We’ll get back to you to set up a short call.", "Vi vender tilbage for at aftale et kort opkald."));
       } catch (err) {
         setStatus(tr("Your message couldn't be sent. Try again, or email", "Beskeden kunne ikke sendes. Prøv igen, eller skriv til") + ` <a href="mailto:${form.dataset.fallbackEmail}">${form.dataset.fallbackEmail}</a>.`, true);
       } finally {

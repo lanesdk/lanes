@@ -570,7 +570,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=43" />
+  <link rel="stylesheet" href="styles.css?v=46" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -914,6 +914,30 @@
         -->
         <div class="contact-card">
           <form id="contact-form" class="contact-form" novalidate data-endpoint="https://api.web3forms.com/submit" data-access-key="1a8a4785-065c-4768-b7f1-a5bab40e44b1" data-fallback-email="hello@lanes.dk">
+            <fieldset class="form-step" data-step="1" aria-labelledby="cf-step1-q">
+              <p class="step-bars"><span class="sr-only">1 of 2</span><span aria-hidden="true"><i class="on"></i><i></i></span></p>
+              <h3 class="step-q" id="cf-step1-q">What takes too long for you?</h3>
+              <div class="topics">
+                <label class="topic"><input type="checkbox" name="topics" value="Quotes" /><span>Quotes</span></label>
+                <label class="topic"><input type="checkbox" name="topics" value="Orders" /><span>Orders</span></label>
+                <label class="topic"><input type="checkbox" name="topics" value="Customer enquiries" /><span>Customer enquiries</span></label>
+                <label class="topic"><input type="checkbox" name="topics" value="Data in several systems" /><span>Data in several systems</span></label>
+                <label class="topic"><input type="checkbox" name="topics" value="Planning" /><span>Planning</span></label>
+                <label class="topic"><input type="checkbox" name="topics" value="Something else" /><span>Something else</span></label>
+              </div>
+              <div class="field">
+                <label for="cf-message">Tell us a bit more</label>
+                <textarea id="cf-message" name="message" rows="4" aria-describedby="cf-message-error" placeholder="For example: quotes take two days because pricing lives in one spreadsheet."></textarea>
+                <p class="field-error" id="cf-message-error"></p>
+              </div>
+              <div class="form-foot step-foot">
+                <button class="btn btn-dark btn-lg step-next" type="button">Next <span aria-hidden="true">→</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="2" aria-labelledby="cf-step2-q">
+              <p class="step-bars"><span class="sr-only">2 of 2</span><span aria-hidden="true"><i class="on"></i><i class="on"></i></span></p>
+              <h3 class="step-q" id="cf-step2-q">Who should we call?</h3>
             <div class="field-row">
               <div class="field">
                 <label for="cf-name">Name</label>
@@ -926,28 +950,11 @@
                 <p class="field-error" id="cf-email-error"></p>
               </div>
             </div>
-            <div class="field-row">
-              <div class="field">
+            <div class="field">
                 <label for="cf-company">Company <span class="optional">optional</span></label>
                 <input id="cf-company" name="company" type="text" autocomplete="organization" />
               </div>
-              <div class="field">
-                <label for="cf-size">People in sales <span class="optional">optional</span></label>
-                <select id="cf-size" name="team_size">
-                  <option value="">Choose</option>
-                  <option>Just me</option>
-                  <option>2–5</option>
-                  <option>6–15</option>
-                  <option>16–50</option>
-                  <option>More than 50</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="cf-message">What would you like to fix?</label>
-              <textarea id="cf-message" name="message" rows="5" required aria-describedby="cf-message-error" placeholder="For example: quotes take two days because pricing lives in one spreadsheet."></textarea>
-              <p class="field-error" id="cf-message-error"></p>
-            </div>
+            </fieldset>
 
             <!-- spam trap: hidden from people, bots fill it in -->
             <div class="hp" aria-hidden="true">
@@ -955,7 +962,8 @@
               <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
             </div>
 
-            <div class="form-foot">
+            <div class="form-foot submit-foot">
+              <button class="step-back" type="button"><span aria-hidden="true">←</span> Back</button>
               <p class="form-note">We only use your details to reply to you.</p>
               <button class="btn btn-dark btn-lg" type="submit">Send message <span aria-hidden="true">→</span></button>
             </div>
@@ -965,7 +973,7 @@
           <div class="form-done" id="cf-done" hidden tabindex="-1">
             <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#D97757" stroke-width="2"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="#D97757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <h3 id="cf-done-title">Thanks, your message is on its way.</h3>
-            <p id="cf-done-text">Danni will get back to you to set up a short call.</p>
+            <p id="cf-done-text">We’ll get back to you to set up a short call.</p>
           </div>
         </div>
 
@@ -1036,7 +1044,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=21"></script>
+  <script src="main.js?v=22"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
