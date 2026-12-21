@@ -701,7 +701,7 @@
       if (first) { first.focus(); return; }
 
       // bots fill the hidden field; pretend it worked and stop
-      if (form.elements.website.value) { finish(tr("Thanks, your message is on its way.", "Tak, din besked er på vej."), tr("Danni will get back to you to set up a short call.", "Danni vender tilbage for at aftale et kort opkald.")); return; }
+      if (form.elements.website.value) { finish(tr("Thanks, your message is on its way.", "Tak, jeres besked er på vej."), tr("Danni will get back to you to set up a short call.", "Danni vender tilbage for at aftale et kort opkald.")); return; }
 
       const data = values();
       const endpoint = form.dataset.endpoint.trim();
@@ -732,7 +732,7 @@
         });
         if (!res.ok) throw new Error(`Status ${res.status}`);
         form.reset();
-        finish(tr("Thanks, your message is on its way.", "Tak, din besked er på vej."), tr("Danni will get back to you to set up a short call.", "Danni vender tilbage for at aftale et kort opkald."));
+        finish(tr("Thanks, your message is on its way.", "Tak, jeres besked er på vej."), tr("Danni will get back to you to set up a short call.", "Danni vender tilbage for at aftale et kort opkald."));
       } catch (err) {
         setStatus(tr("Your message couldn't be sent. Try again, or email", "Beskeden kunne ikke sendes. Prøv igen, eller skriv til") + ` <a href="mailto:${form.dataset.fallbackEmail}">${form.dataset.fallbackEmail}</a>.`, true);
       } finally {
