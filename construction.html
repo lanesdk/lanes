@@ -111,7 +111,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=48" />
+  <link rel="stylesheet" href="styles.css?v=61" />
   <style>
     .svc-hero { min-height: 0; background: var(--svc-bg); color: var(--gray-950); }
     .svc-hero::before { display: none; }
@@ -338,14 +338,101 @@
     </div>
 
     <section class="wrap section contact" id="contact">
-      <p class="statement">
-        <strong>Let’s find out what’s worth automating.</strong>
-        Thirty minutes on a call to find the process worth looking at. If it makes sense, we book the two days. If it doesn’t, we’ll say so.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-dark btn-lg" href="./#contact">Book a call <span aria-hidden="true">→</span></a>
-        <a class="btn btn-flat btn-lg" href="services">All services</a>
+      <p class="statement"><strong>Let’s find out what’s worth automating.</strong> Half an hour, and you’ll know.</p>
+      <!-- contact-form:start -->
+      <div class="contact-box">
+        <aside class="contact-who">
+          <p class="contact-who-kicker">Book a call with</p>
+          <img src="/founder-thumb.webp" alt="Danni Dahl" width="104" height="104" loading="lazy" />
+          <p class="contact-who-name">Danni Dahl</p>
+          <p class="contact-who-role">Founder of lanes</p>
+          <ul class="contact-who-facts">
+            <li><strong>30 minutes</strong> on Teams</li>
+            <li><strong>A reply</strong> within one working day</li>
+            <li><strong>No</strong> commitment</li>
+          </ul>
+        </aside>
+        <div class="contact-card">
+          <form id="contact-form" class="contact-form" novalidate data-endpoint="https://api.web3forms.com/submit" data-access-key="1a8a4785-065c-4768-b7f1-a5bab40e44b1" data-fallback-email="hello@lanes.dk">
+            <fieldset class="form-step" data-step="1" aria-labelledby="cf-step1-q">
+              <p class="step-bars"><span class="sr-only">1 of 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
+              <h3 class="step-q" id="cf-step1-q">What takes too long for you?</h3>
+              <div class="field">
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="For example: quotes take two days because pricing lives in one spreadsheet."></textarea>
+                <p class="step-note" id="cf-message-note">A line or two is plenty. We’ll cover the rest on the call.</p>
+                <p class="field-error" id="cf-message-error"></p>
+              </div>
+              <div class="form-foot step-foot">
+                <button class="btn btn-dark btn-lg step-next" type="button">Next <span aria-hidden="true">→</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="2" aria-labelledby="cf-step2-q">
+              <p class="step-bars"><span class="sr-only">2 of 3</span><span aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></p>
+              <h3 class="step-q" id="cf-step2-q">Does one of these times suit you?</h3>
+              <p class="step-note">30 minutes on Teams. Times are Danish time.</p>
+              <div class="slots" id="cf-slots" aria-busy="true">
+                <p class="slots-msg" id="cf-slots-msg">Finding open times …</p>
+                <div class="slot-picks" role="group" aria-label="Suggested times" hidden></div>
+                <button class="slot-more" type="button" aria-expanded="false" hidden>Show more times</button>
+                <div class="slot-days" role="group" aria-label="Pick a day" hidden></div>
+                <div class="slot-times" role="group" aria-label="Pick a time" hidden></div>
+              </div>
+              <p class="field-error" id="cf-slot-error" role="alert"></p>
+              <div class="form-foot step-foot step-foot--split">
+                <button class="step-back" type="button"><span aria-hidden="true">←</span> Back</button>
+                <div class="step-foot-end">
+                  <button class="slot-skip" type="button">None of these times work</button>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="3" aria-labelledby="cf-step3-q">
+              <p class="step-bars"><span class="sr-only">3 of 3</span><span aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></p>
+              <h3 class="step-q" id="cf-step3-q">Who should we call?</h3>
+              <p class="slot-summary" id="cf-slot-summary" hidden><span class="slot-summary-text"></span> <button class="slot-change" type="button">Change</button></p>
+              <div class="field-row">
+                <div class="field">
+                  <label for="cf-name">Name</label>
+                  <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error" />
+                  <p class="field-error" id="cf-name-error"></p>
+                </div>
+                <div class="field">
+                  <label for="cf-email">Work email</label>
+                  <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error" />
+                  <p class="field-error" id="cf-email-error"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cf-company">Company <span class="optional">optional</span></label>
+                <input id="cf-company" name="company" type="text" autocomplete="organization" />
+              </div>
+              <div class="form-foot submit-foot step-foot step-foot--split">
+                <button class="step-back" type="button"><span aria-hidden="true">←</span> Back</button>
+                <div class="step-foot-end">
+                  <p class="form-note">We only use your details to reply to you.</p>
+                  <button class="btn btn-dark btn-lg" type="submit">Book the call <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- spam trap: hidden from people, bots fill it in -->
+            <div class="hp" aria-hidden="true">
+              <label for="cf-website">Website</label>
+              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="form-done" id="cf-done" hidden tabindex="-1">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#D97757" stroke-width="2"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="#D97757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3 id="cf-done-title">Thanks, we’ve got your message.</h3>
+            <p id="cf-done-text">We’ll get back to you within one working day.</p>
+          </div>
+        </div>
       </div>
+      <!-- contact-form:end -->
       <nav aria-label="Services" style="margin-top:56px"><p style="font:600 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px">Services</p><ul class="checks"><li><a href="crm-erp-integration">Data and integrations</a></li><li><a href="method">Two-day process analysis</a></li><li><a href="sales-automation">Sales automation</a></li><li><a href="ai-sales-assistants">AI sales assistants</a></li><li><a href="quote-automation">Quotes and proposals</a></li><li><a href="data-cleaning">Data cleaning</a></li></ul></nav><nav aria-label="Other industries" style="margin-top:32px"><p style="font:600 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px">Other industries</p><ul class="checks"><li><a href="manufacturing">Manufacturing</a></li><li><a href="wholesale">Wholesalers and distributors</a></li><li><a href="installers">Installers</a></li></ul></nav>
     </section>
   </main>
@@ -358,7 +445,7 @@
           <a href="services">Services</a>
           <a href="method">Method</a>
           <a href="articles">Articles</a>
-          <a href="./#contact">Contact</a>
+          <a href="#contact">Contact</a>
         </nav>
       </div>
       <div class="sf-legal">
@@ -368,7 +455,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=24"></script>
+  <script src="main.js?v=34"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

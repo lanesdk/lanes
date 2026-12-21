@@ -648,11 +648,96 @@
     const fmtTime = new Intl.DateTimeFormat(locale, { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
     const fmtLong = new Intl.DateTimeFormat(locale, { timeZone: TZ, weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
     const longTime = (iso) => { const t = fmtLong.format(new Date(iso)); return t.charAt(0).toUpperCase() + t.slice(1); };
+    const fmtHour = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" });
+    const fmtDate = new Intl.DateTimeFormat(locale, { timeZone: TZ, weekday: "long", day: "numeric", month: "long" });
+    // "I morgen kl. 10.00" / "Onsdag d. 23. december kl. 14.00"
+    const pickLabel = (iso) => {
+      const d = new Date(iso);
+      const diff = Math.round((Date.parse(fmtKey.format(d)) - Date.parse(fmtKey.format(new Date()))) / 864e5);
+      const day = diff === 0 ? tr("Today", "I dag") : diff === 1 ? tr("Tomorrow", "I morgen")
+        : da ? fmtDate.format(d).replace(/^(\S+) /, "$1 d. ") : fmtDate.format(d);
+      const time = fmtTime.format(d);
+      return { day: day.charAt(0).toUpperCase() + day.slice(1), time: da ? `kl. ${time}` : `at ${time}` };
+    };
 
-    const topics = () => $$('input[name="topics"]:checked', form).map((c) => c.value);
+    /* step 1: examples that match the page the visitor is on, typed into the empty field */
+    const EXAMPLES = {
+      sales: [
+        ["the sales team spends hours typing into the CRM after every meeting", "sælgerne bruger timer på at taste i CRM efter hvert møde"],
+        ["leads come in, but nobody follows up in time", "der kommer leads ind, men ingen når at følge op"],
+        ["we don’t know where a deal stands without asking around", "vi ved ikke, hvor en handel står, uden at spørge rundt"],
+      ],
+      quotes: [
+        ["a quote takes two days because prices live in one spreadsheet", "et tilbud tager to dage, fordi priserne ligger i ét regneark"],
+        ["only one person knows how to price the tricky quotes", "kun én kan regne de svære tilbud"],
+        ["we read every tender document page by page", "vi læser hvert udbudsmateriale side for side"],
+      ],
+      data: [
+        ["the same customer exists three times in our system", "den samme kunde findes tre gange i systemet"],
+        ["product data has to be fixed by hand before every export", "varedata skal rettes i hånden før hver eksport"],
+        ["nobody trusts the numbers in the monthly report", "ingen stoler på tallene i månedsrapporten"],
+      ],
+      integration: [
+        ["orders are typed into both the webshop and the ERP", "ordrer tastes ind i både webshop og ERP"],
+        ["the CRM and the ERP never agree on the customer data", "CRM og ERP er aldrig enige om kundedata"],
+        ["an integration stops, and nobody notices for a week", "en integration går ned, og ingen opdager det i en uge"],
+      ],
+      wholesale: [
+        ["orders arrive as emails and PDFs and are typed in by hand", "ordrer kommer på mail og PDF og tastes ind i hånden"],
+        ["customers keep asking about stock and delivery times", "kunderne spørger hele tiden om lager og leveringstid"],
+        ["supplier price lists are updated by hand", "leverandørernes prislister opdateres i hånden"],
+      ],
+      manufacturing: [
+        ["planning lives in one spreadsheet that one person understands", "planlægningen ligger i ét regneark, som én forstår"],
+        ["quotes for custom orders take days", "tilbud på specialordrer tager dage"],
+        ["we type order confirmations from email into the ERP", "vi taster ordrebekræftelser fra mail ind i ERP"],
+      ],
+      construction: [
+        ["quantities are counted by hand from the drawings", "mængder tælles op i hånden fra tegningerne"],
+        ["hours and materials are collected on paper after each job", "timer og materialer samles ind på papir efter hver opgave"],
+        ["we read every tender document page by page", "vi læser hvert udbudsmateriale side for side"],
+      ],
+      planning: [
+        ["we spend Friday afternoon putting together next week’s plan", "vi bruger fredag eftermiddag på at lægge næste uges plan"],
+        ["one sick day and the whole plan has to be redone", "én sygedag, og hele planen skal laves om"],
+        ["the plan lives in one spreadsheet that one person understands", "planen ligger i ét regneark, som én forstår"],
+      ],
+      general: [
+        ["a quote takes two days because prices live in one spreadsheet", "et tilbud tager to dage, fordi priserne ligger i ét regneark"],
+        ["orders are typed into both the webshop and the ERP", "ordrer tastes ind i både webshop og ERP"],
+        ["customers email about delivery times, and we look it up every time", "kunderne skriver om leveringstid, og vi slår det op hver gang"],
+      ],
+    };
+    const PAGE_TOPIC = {
+      "sales-automation": "sales", "ai-sales-assistants": "sales", "a-third-of-sales-work": "sales", "what-sales-time-costs": "sales", "the-first-hour": "sales", "ask-the-questions-first": "sales",
+      "quote-automation": "quotes", "tender-documents": "quotes",
+      "data-cleaning": "data", "duplicate-customers": "data", "missing-information": "data",
+      "crm-erp-integration": "integration", "not-the-intern": "integration",
+      "wholesale": "wholesale", "manufacturing": "manufacturing", "construction": "construction", "installers": "construction",
+      "weekend-planning": "planning",
+    };
+    const slug = location.pathname.replace(/^\/(da\/)?/, "").replace(/\.html$/, "").replace(/\/$/, "");
+    const examples = (EXAMPLES[PAGE_TOPIC[slug]] || EXAMPLES.general).map((e) => tr(e[0], e[1]));
+    const typeExamples = (ta) => {
+      const lead = tr("For example: ", "For eksempel: ");
+      ta.placeholder = lead + examples[0] + ".";
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let i = 0, n = 0, back = false, timer = 0;
+      const tick = () => {
+        if (ta.value || document.activeElement === ta) { timer = setTimeout(tick, 600); return; }
+        const s = lead + examples[i] + ".";
+        if (!back) { n += 1; if (n > s.length) { back = true; timer = setTimeout(tick, 2400); return; } }
+        else { n -= 3; if (n <= lead.length) { back = false; n = lead.length; i = (i + 1) % examples.length; } }
+        ta.placeholder = s.slice(0, n);
+        timer = setTimeout(tick, back ? 16 : 34);
+      };
+      // start once the form is on screen, so it isn't busy when nobody looks
+      new IntersectionObserver((entries, obs) => { if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); n = lead.length; tick(); } }).observe(ta);
+      ta.addEventListener("focus", () => { ta.placeholder = lead + examples[i] + "."; });
+    };
 
     const RULES = {
-      message: (v) => (v.trim().length >= 10 || topics().length ? "" : tr("Pick a topic, or tell us a little about what you'd like to fix.", "Vælg et emne, eller skriv lidt om, hvad I gerne vil have løst.")),
+      message: (v) => (v.trim().length >= 10 ? "" : tr("Write a few words about what takes too long.", "Skriv et par ord om, hvad der tager for lang tid.")),
       name: (v) => (v.trim() ? "" : tr("Enter your name.", "Skriv dit navn.")),
       email: (v) => (!v.trim() ? tr("Enter your work email.", "Skriv din arbejdsmail.") : EMAIL.test(v.trim()) ? "" : tr("That email doesn't look right. Check it and try again.", "Mailadressen ser ikke rigtig ud. Tjek den, og prøv igen.")),
     };
@@ -669,9 +754,30 @@
       el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") showError(field, RULES[field](el.value)); });
       el.addEventListener("blur", () => { if (el.value) showError(field, RULES[field](el.value)); });
     });
-    $$('input[name="topics"]', form).forEach((c) => c.addEventListener("change", () => {
-      if (form.elements.message.getAttribute("aria-invalid") === "true") showError("message", RULES.message(form.elements.message.value));
-    }));
+
+    /* step 3: guess the company from a work email (hansen-vvs.dk -> Hansen VVS), until they type their own */
+    const FREE_MAIL = /^(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|aol|proton|protonmail|pm|gmx|mail|email|jubii|ofir|sol|tdcadsl|youmail|webspeed|post|privat|stofanet|get2net|mail\.tele|tiscali|yandex|zoho)$/i;
+    const companyFromEmail = (email) => {
+      const m = /@([^@\s]+)\.[a-z]{2,}$/i.exec(email.trim());
+      if (!m) return "";
+      const parts = m[1].toLowerCase().split(".");
+      if (parts.length > 1 && /^(co|com|org|net|ac|gov|ltd|plc)$/.test(parts[parts.length - 1])) parts.pop(); // jensen.co.uk
+      const name = parts[parts.length - 1];
+      if (!name || FREE_MAIL.test(name) || FREE_MAIL.test(m[1])) return "";
+      return name.split(/[-_]+/).filter(Boolean)
+        .map((w, i) => (i && /^(og|and|of|i|på|the|for|til)$/.test(w) ? w : w.length <= 3 && !/[aeiouyæøå]/.test(w.slice(1)) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+        .join(" ");
+    };
+    if (form.elements.company) {
+      const company = form.elements.company;
+      let guessed = "";
+      company.addEventListener("input", () => { guessed = ""; });
+      form.elements.email.addEventListener("input", () => {
+        if (company.value && company.value !== guessed) return;
+        guessed = companyFromEmail(form.elements.email.value);
+        company.value = guessed;
+      });
+    }
 
     /* steps */
     const steps = $$(".form-step", form);
@@ -683,18 +789,20 @@
 
     const goTo = (n, focus) => {
       form.dataset.step = n;
-      steps.forEach((s) => { s.hidden = s.dataset.step !== String(n); });
-      $(".submit-foot", form).hidden = n !== 3;
+      steps.forEach((s) => { const off = s.dataset.step !== String(n); s.hidden = off; s.inert = off; });
       if (n === 2) loadSlots();
       if (n === 3) {
         const sum = $("#cf-slot-summary");
-        sum.hidden = !slot;
-        if (slot) $(".slot-summary-text", sum).textContent = `${longTime(slot)} · ${tr("30 minutes on Teams", "30 minutter på Teams")}`;
+        sum.hidden = false;
+        $(".slot-summary-text", sum).textContent = slot
+          ? longTime(slot)
+          : (slotsState === "ready" ? tr("No time picked. We’ll find one together.", "Ingen tid valgt. Vi finder en sammen.") : tr("We’ll find a time together.", "Vi finder et tidspunkt sammen."));
+        $(".slot-change", sum).hidden = slotsState !== "ready";
         button.innerHTML = `${sendLabel()} <span aria-hidden="true">→</span>`;
       }
       if (focus) {
-        const target = n === 1 ? $('input[name="topics"]', form)
-          : n === 2 ? ($(".slot-time.is-on", form) || $(".slot-day.is-on", form) || $(".slot-skip", form))
+        const target = n === 1 ? form.elements.message
+          : n === 2 ? ($(".slot-pick.is-on", form) || $(".slot-time.is-on", form) || $(".slot-pick", form) || $(".slot-skip", form))
           : form.elements.name;
         if (target) target.focus({ preventScroll: true });
         form.closest(".contact-card").scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -719,7 +827,37 @@
     const slotsMsg = $("#cf-slots-msg");
     const daysEl = $(".slot-days", form);
     const timesEl = $(".slot-times", form);
+    const picksEl = $(".slot-picks", form);
+    const moreBtn = $(".slot-more", form);
     let byDay = new Map();
+
+    // Three suggestions: the first open time, an afternoon on another day,
+    // and a morning on a third day. Topped up with whatever is left.
+    const choosePicks = (all) => {
+      const hour = (iso) => Number(fmtHour.format(new Date(iso)));
+      const day = (iso) => fmtKey.format(new Date(iso));
+      const picks = [all[0]];
+      const add = (test) => { const s = all.find((x) => !picks.includes(x) && picks.every((p) => day(p) !== day(x)) && test(x)); if (s) picks.push(s); };
+      add((x) => hour(x) >= 12);
+      add((x) => hour(x) < 12);
+      while (picks.length < 3) { const s = all.find((x) => !picks.includes(x) && picks.every((p) => day(p) !== day(x))) || all.find((x) => !picks.includes(x)); if (!s) break; picks.push(s); }
+      return picks.sort();
+    };
+    const markPicked = () => {
+      $$(".slot-pick", picksEl).forEach((b) => { const on = b.dataset.slot === slot; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      $$(".slot-time", timesEl).forEach((b) => { const on = b.dataset.slot === slot; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    };
+    const pick = (iso) => {
+      slot = iso;
+      markPicked();
+      $("#cf-slot-error").textContent = "";
+      setTimeout(() => goTo(3, true), 180);
+    };
+    const showMore = (open) => {
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      moreBtn.textContent = open ? tr("Show fewer times", "Vis færre tider") : tr("Show more times", "Vis flere tider");
+      daysEl.hidden = !open; timesEl.hidden = !open;
+    };
 
     const showTimes = (key) => {
       $$(".slot-day", daysEl).forEach((b) => {
@@ -744,7 +882,7 @@
     const slotsFailed = (text) => {
       slotsState = text === "none" ? "none" : "failed";
       slotsBox.setAttribute("aria-busy", "false");
-      daysEl.hidden = true; timesEl.hidden = true;
+      daysEl.hidden = true; timesEl.hidden = true; picksEl.hidden = true; moreBtn.hidden = true;
       slotsMsg.hidden = false;
       slotsMsg.textContent = slotsState === "none"
         ? tr("There are no open times in the next few weeks. Go on, and we’ll find a time together.", "Der er ingen ledige tider de næste uger. Gå videre, så finder vi et tidspunkt sammen.")
@@ -781,11 +919,26 @@
           b.lastChild.textContent = rest.join(" ");
           daysEl.appendChild(b);
         });
+        picksEl.innerHTML = "";
+        choosePicks(slots.slice().sort()).forEach((iso) => {
+          const { day, time } = pickLabel(iso);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "slot-pick";
+          b.dataset.slot = iso;
+          b.setAttribute("aria-pressed", "false");
+          b.innerHTML = `<span><strong></strong> <span></span></span><span class="slot-pick-arrow" aria-hidden="true">→</span>`;
+          b.querySelector("strong").textContent = day;
+          b.querySelector("strong + span").textContent = time;
+          picksEl.appendChild(b);
+        });
         slotsState = "ready";
         slotsBox.setAttribute("aria-busy", "false");
         slotsMsg.hidden = true;
-        daysEl.hidden = false;
+        picksEl.hidden = false;
+        moreBtn.hidden = false;
         showTimes(keys[0]);
+        showMore(false);
       } catch {
         slotsFailed("failed");
       }
@@ -797,22 +950,23 @@
     });
     timesEl.addEventListener("click", (e) => {
       const b = e.target.closest(".slot-time");
-      if (!b) return;
-      slot = b.dataset.slot;
-      $$(".slot-time", timesEl).forEach((x) => {
-        const on = x === b;
-        x.classList.toggle("is-on", on);
-        x.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      $("#cf-slot-error").textContent = "";
+      if (b) pick(b.dataset.slot);
     });
+    picksEl.addEventListener("click", (e) => {
+      const b = e.target.closest(".slot-pick");
+      if (b) pick(b.dataset.slot);
+    });
+    moreBtn.addEventListener("click", () => showMore(moreBtn.getAttribute("aria-expanded") !== "true"));
 
     if (stepped) {
       form.classList.add("is-steps");
+      typeExamples(form.elements.message);
+      // fetch the open times as soon as the form is in view, so step 2 is ready and the card keeps its height
+      new IntersectionObserver((entries, obs) => { if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); loadSlots(); } }, { rootMargin: "200px" }).observe(form);
       goTo(1);
       $$(".step-next", form).forEach((b) => b.addEventListener("click", () => (form.dataset.step === "1" ? leaveStep1() : leaveStep2())));
       $$(".step-back", form).forEach((b) => b.addEventListener("click", () => goTo(Number(form.dataset.step) - 1, true)));
-      $(".slot-skip", form).addEventListener("click", () => { slot = null; $$(".slot-time", timesEl).forEach((x) => { x.classList.remove("is-on"); x.setAttribute("aria-pressed", "false"); }); goTo(3, true); });
+      $(".slot-skip", form).addEventListener("click", () => { slot = null; markPicked(); goTo(3, true); });
       $(".slot-change", form).addEventListener("click", () => goTo(2, true));
     }
 
@@ -831,13 +985,11 @@
     };
 
     const values = () => {
-      const picked = topics();
-      const text = form.elements.message.value.trim();
       return {
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
         company: form.elements.company.value.trim(),
-        message: [picked.length ? `${tr("Topics", "Emner")}: ${picked.join(", ")}` : "", text].filter(Boolean).join("\n\n"),
+        message: form.elements.message.value.trim(),
       };
     };
 
@@ -873,7 +1025,7 @@
         const res = await fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...data, slot, website: form.elements.website.value, lang: document.documentElement.lang }),
+          body: JSON.stringify({ ...data, slot, page: location.pathname, website: form.elements.website.value, lang: document.documentElement.lang }),
         });
         const out = await res.json().catch(() => ({}));
         workerOk = res.ok && out.ok !== false;
@@ -885,7 +1037,7 @@
       if (endpoint) {
         const when = slot ? `\n\n${tr("Requested time", "Ønsket tid")}: ${longTime(slot)}${booked ? tr(" (booked)", " (booket)") : tr(" (to be confirmed)", " (skal bekræftes)")}` : "";
         try {
-          const payload = { ...data, message: data.message + when, subject: `${booked ? tr("New booking from", "Ny booking fra") : tr("New enquiry from", "Ny henvendelse fra")} ${data.name}${data.company ? `, ${data.company}` : ""}` };
+          const payload = { ...data, message: data.message + when + `\n\n${tr("Sent from", "Sendt fra")}: lanes.dk${location.pathname}`, subject: `${booked ? tr("New booking from", "Ny booking fra") : tr("New enquiry from", "Ny henvendelse fra")} ${data.name}${data.company ? `, ${data.company}` : ""}` };
           if (form.dataset.accessKey) Object.assign(payload, { access_key: form.dataset.accessKey, from_name: "lanes.dk", replyto: data.email });
           const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
           mailOk = res.ok;

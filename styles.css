@@ -1468,14 +1468,6 @@ svg { display: block; }
 .step-bars i { display: block; width: 32px; height: 4px; border-radius: 999px; background: var(--gray-200); transition: background .3s; }
 .step-bars i.on { background: #C6613F; }
 .step-q { padding: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(22px, 2.4vw, 27px); line-height: 1.2; color: var(--gray-950); margin: -10px 0 2px; font-weight: 400; }
-.topics { display: flex; flex-wrap: wrap; gap: 10px; }
-.topic { position: relative; display: inline-flex; cursor: pointer; }
-.topic input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.topic span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border: 1px solid var(--gray-200); border-radius: 999px; background: #fff; font-size: 15px; white-space: nowrap; color: var(--gray-950); transition: background .15s, border-color .15s, color .15s; }
-.topic:hover span { border-color: var(--gray-300); }
-.topic input:checked + span { background: #F0D6CB; border-color: #C6613F; color: #141413; }
-.topic input:checked + span::before { content: "✓"; margin-right: 7px; color: #C6613F; font-weight: 600; }
-.topic input:focus-visible + span { outline: 2px solid #C6613F; outline-offset: 2px; }
 .step-foot { justify-content: flex-end; }
 .step-back { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 15px; color: var(--gray-600); cursor: pointer; }
 .step-back:hover { color: var(--gray-950); }
@@ -1485,7 +1477,7 @@ svg { display: block; }
 .step-note { font-size: 15px; color: var(--gray-600); margin-top: -10px; }
 .slots { display: grid; gap: 16px; min-height: 120px; align-content: start; }
 .slots-msg { font-size: 15px; color: var(--gray-600); }
-.slots-msg[hidden], .slot-days[hidden], .slot-times[hidden], .slot-skip[hidden], .slot-summary[hidden] { display: none; }
+.slots-msg[hidden], .slot-picks[hidden], .slot-more[hidden], .slot-days[hidden], .slot-times[hidden], .slot-skip[hidden], .slot-summary[hidden] { display: none; }
 .slot-days { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: thin; scroll-snap-type: x proximity; }
 .slot-day { flex: none; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 74px; padding: 10px 12px; border: 1px solid var(--gray-200); border-radius: 14px; background: #fff; font: inherit; color: var(--gray-950); cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
 .slot-day:hover { border-color: var(--gray-300); }
@@ -1509,4 +1501,90 @@ svg { display: block; }
   .contact .step-foot--split { flex-direction: column-reverse; align-items: stretch; }
   .step-foot-end { flex-direction: column-reverse; align-items: stretch; text-align: center; }
   .step-foot--split .step-back { align-self: center; }
+}
+
+/* the booking form under a page's own statement (service, industry and overview pages) */
+.contact .statement ~ .contact-box { margin: 0; }
+
+/* the booking form card: dark, so it stands out on the light page */
+.contact-card { background: #141413; color: #FAF9F5; }
+.contact-card .step-q, .contact-card .field label, .contact-card .form-done h3 { color: #FAF9F5; }
+.contact-card .step-note, .contact-card .slots-msg, .contact-card .form-note, .contact-card .form-status, .contact-card .form-done p { color: #B9B4AA; }
+.contact-card .field .optional { color: #8C877E; }
+.contact-card .field input, .contact-card .field textarea { background: #1F1E1C; border-color: #3E3C38; color: #FAF9F5; }
+.contact-card .field textarea::placeholder, .contact-card .field input::placeholder { color: #807B73; }
+.contact-card .field input:hover, .contact-card .field textarea:hover { border-color: #5A5751; }
+.contact-card .field input:focus, .contact-card .field textarea:focus { border-color: #D97757; box-shadow: 0 0 0 3px rgba(217, 119, 87, .3); }
+.contact-card .field [aria-invalid="true"] { border-color: #E8916F; }
+.contact-card .field-error, .contact-card .form-status.is-error { color: #F0A58A; }
+.contact-card .form-status a { color: #FAF9F5; }
+.contact-card .slot-day, .contact-card .slot-time { background: transparent; border-color: #3E3C38; color: #FAF9F5; }
+.contact-card .slot-day:hover, .contact-card .slot-time:hover { border-color: #6B6760; }
+.contact-card .slot-time.is-on { background: rgba(217, 119, 87, .18); border-color: #D97757; color: #FAF9F5; }
+.contact-card .slot-wd { color: #9C978E; }
+.contact-card .slot-day.is-on { background: #FAF9F5; border-color: #FAF9F5; color: #141413; }
+.contact-card .slot-day.is-on .slot-wd { color: #6B6760; }
+.contact-card .slot-summary { background: #262522; color: #FAF9F5; }
+.contact-card .step-back, .contact-card .slot-skip, .contact-card .slot-change { color: #B9B4AA; text-decoration-color: #5A5751; }
+.contact-card .step-back:hover, .contact-card .slot-skip:hover, .contact-card .slot-change:hover { color: #FAF9F5; }
+.contact-card .btn-dark { background: #D97757; border-color: #D97757; color: #141413; }
+.contact-card .btn-dark:hover { background: #E8916F; border-color: #E8916F; }
+.contact-card .step-bars i { background: #3A3835; }
+.contact-card .step-bars i.on { background: #D97757; }
+/* the step bars run the full width of the card */
+.step-bars > span[aria-hidden] { width: 100%; }
+.step-bars i { flex: 1; width: auto; }
+
+/* the booking form with a photo column (who you book a call with) */
+.contact-box { display: grid; max-width: 1100px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #141413; }
+@media (min-width: 900px) { .contact-box { grid-template-columns: 300px minmax(0, 1fr); } }
+.contact-box .contact-card { margin: 0; max-width: none; border-radius: 0; }
+.contact-who { display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(22px, 3vw, 36px); background: #262522; color: #FAF9F5; }
+.contact-who-kicker { margin-bottom: 16px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: #B9B4AA; }
+.contact-who img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; }
+.contact-who-name { margin-top: 14px; font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+.contact-who-role { margin-top: 4px; font-size: 14.5px; color: #B9B4AA; }
+.contact-who-facts { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; font-size: 14.5px; text-align: left; }
+.contact-who-facts li { position: relative; padding-left: 22px; }
+.contact-who-facts li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 3px; border-radius: 2px; background: #D97757; }
+@media (max-width: 899px) {
+  .contact-who { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; text-align: left; }
+  .contact-who-kicker { grid-column: 1 / -1; margin-bottom: 12px; }
+  .contact-who img { grid-row: span 2; width: 64px; height: 64px; }
+  .contact-who-name { margin-top: 0; font-size: 20px; align-self: end; }
+  .contact-who-role { align-self: start; }
+  .contact-who-facts { grid-column: 1 / -1; margin-top: 18px; }
+}
+
+/* contact form, step 2: three suggested times, more on request */
+.slot-picks { display: grid; gap: 10px; }
+.slot-pick { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left; background: transparent; color: #FAF9F5; border: 1px solid #3E3C38; border-radius: 12px; padding: 16px 18px; font: 400 16px/1.35 var(--sans); cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.slot-pick strong { font-weight: 600; }
+.slot-pick:hover, .slot-pick.is-on { border-color: #D97757; background: rgba(217, 119, 87, .1); }
+.slot-pick-arrow { color: #D97757; transition: transform .15s ease; }
+.slot-pick:hover .slot-pick-arrow { transform: translateX(3px); }
+.slot-pick:focus-visible, .slot-more:focus-visible { outline: 2px solid #D97757; outline-offset: 2px; }
+.slot-more { justify-self: start; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 15px; color: #B9B4AA; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #5A5751; cursor: pointer; }
+.slot-more:hover { color: #FAF9F5; }
+@media (prefers-reduced-motion: reduce) { .slot-pick, .slot-pick-arrow { transition: none; } }
+
+/* contact form, step 1: the note under the field */
+#cf-message-note { margin-top: 10px; }
+
+/* contact form: the steps share one grid cell, so the card keeps the height of the tallest step */
+.contact-form.is-steps { grid-template-columns: minmax(0, 1fr); }
+.contact-form.is-steps > .form-step { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 18px; }
+.contact-form.is-steps > .form-step[hidden] { display: flex; visibility: hidden; }
+.contact-form.is-steps > .form-step > .form-foot:last-child { margin-top: auto; }
+.contact-form.is-steps .slot-summary[hidden] { display: flex; visibility: hidden; }
+.slot-change[hidden] { display: none; }
+.submit-foot .form-note { font-size: 13.5px; max-width: 15em; text-align: right; line-height: 1.4; }
+@media (min-width: 641px) { .submit-foot.step-foot--split, .submit-foot .step-foot-end { flex-wrap: nowrap; } }
+@media (max-width: 640px) { .submit-foot .form-note { max-width: none; text-align: center; } }
+.contact-form:not(.is-steps) .submit-foot.step-foot { display: flex; }
+.step-back { white-space: nowrap; flex: none; }
+/* on phones the steps differ too much in height to share one; each step takes its own height there */
+@media (max-width: 640px) {
+  .contact-form.is-steps > .form-step[hidden] { display: none; }
+  .contact-form.is-steps > .form-step > .form-foot:last-child { margin-top: 0; }
 }

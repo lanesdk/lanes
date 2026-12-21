@@ -95,7 +95,10 @@ async function handleContact(request, env) {
   // A chosen time: book it when the engine is set up, otherwise pass it on as a wish.
   const slot = validSlot(data.slot);
   let booked = false;
-  if (slot && env.CAL_API_KEY) booked = await bookCall(env, f, slot, data.lang);
+  // Which page the form was sent from, e.g. /da/sales-automation
+  const page = typeof data.page === "string" && /^\/[\w\-./]{0,120}$/.test(data.page) ? data.page : "";
+
+  if (slot && env.CAL_API_KEY) booked = await bookCall(env, f, slot, data.lang, page);
 
   if (!env.TEAMS_WEBHOOK_URL) return json({ ok: true, booked, teams: false });
 
@@ -106,6 +109,7 @@ async function handleContact(request, env) {
   if (f.company) facts.push({ title: "Company", value: f.company });
   if (f.team_size) facts.push({ title: "People in sales", value: f.team_size });
   if (slot) facts.push({ title: booked ? "Booked call" : "Wished time (confirm it)", value: formatSlot(slot) });
+  if (page) facts.push({ title: "Sent from", value: "lanes.dk" + page });
   facts.push({ title: "Page language", value: data.lang === "da" ? "Danish" : "English" });
 
   const card = {
@@ -186,7 +190,7 @@ function validSlot(value) {
   return new Date(t).toISOString();
 }
 
-async function bookCall(env, f, slot, lang) {
+async function bookCall(env, f, slot, lang, page) {
   try {
     const res = await fetch("https://api.cal.com/v2/bookings", {
       method: "POST",
@@ -200,8 +204,8 @@ async function bookCall(env, f, slot, lang) {
         eventTypeSlug: CAL.event,
         username: CAL.user,
         attendee: { name: f.name, email: f.email, timeZone: CAL.timeZone, language: lang === "da" ? "da" : "en" },
-        bookingFieldsResponses: { notes: [f.company, f.message].filter(Boolean).join("\n\n").slice(0, 1000) },
-        metadata: { source: "lanes.dk" },
+        bookingFieldsResponses: { notes: [f.company, f.message, page && "Sendt fra: lanes.dk" + page].filter(Boolean).join("\n\n").slice(0, 1000) },
+        metadata: { source: "lanes.dk", page: page.slice(0, 100) },
       }),
     });
     return res.ok;

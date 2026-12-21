@@ -108,7 +108,7 @@
   }
 }
   </script>
-  <link rel="stylesheet" href="../styles.css?v=48" />
+  <link rel="stylesheet" href="../styles.css?v=61" />
   <style>
     table.split-table { display: block; width: 100%; border-collapse: collapse; }
     table.split-table thead, table.split-table tbody { display: block; }
@@ -418,11 +418,102 @@
     <section class="wrap section contact" id="contact">
       <div class="contact-head">
         <h2 class="contact-title">Hvor mange timer mister jeres team?</h2>
-        <p class="contact-lede">To dage sammen med dem, der udfører arbejdet, og I ved, hvor tiden bliver af, og hvad den er værd.</p>
+        <p class="contact-lede">Lad os finde ud af, hvor tiden bliver af.</p>
       </div>
-      <div class="btn-row contact-cta">
-        <a class="btn btn-dark btn-lg" href="./#contact">Book et opkald <span aria-hidden="true">→</span></a>
+      <!-- contact-form:start -->
+      <div class="contact-box">
+        <aside class="contact-who">
+          <p class="contact-who-kicker">Book et opkald med</p>
+          <img src="/founder-thumb.webp" alt="Danni Dahl" width="104" height="104" loading="lazy" />
+          <p class="contact-who-name">Danni Dahl</p>
+          <p class="contact-who-role">Stifter af lanes</p>
+          <ul class="contact-who-facts">
+            <li><strong>30 minutter</strong> på Teams</li>
+            <li><strong>Svar</strong> inden for én arbejdsdag</li>
+            <li><strong>Ingen</strong> forpligtelser</li>
+          </ul>
+        </aside>
+        <div class="contact-card">
+          <form id="contact-form" class="contact-form" novalidate data-endpoint="https://api.web3forms.com/submit" data-access-key="1a8a4785-065c-4768-b7f1-a5bab40e44b1" data-fallback-email="hello@lanes.dk">
+            <fieldset class="form-step" data-step="1" aria-labelledby="cf-step1-q">
+              <p class="step-bars"><span class="sr-only">1 af 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
+              <h3 class="step-q" id="cf-step1-q">Hvad tager for lang tid hos jer?</h3>
+              <div class="field">
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="For eksempel: et tilbud tager to dage, fordi priserne ligger i ét regneark."></textarea>
+                <p class="step-note" id="cf-message-note">Helt kort. Vi tager resten på opkaldet.</p>
+                <p class="field-error" id="cf-message-error"></p>
+              </div>
+              <div class="form-foot step-foot">
+                <button class="btn btn-dark btn-lg step-next" type="button">Næste <span aria-hidden="true">→</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="2" aria-labelledby="cf-step2-q">
+              <p class="step-bars"><span class="sr-only">2 af 3</span><span aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></p>
+              <h3 class="step-q" id="cf-step2-q">Passer en af de her tider?</h3>
+              <p class="step-note">30 minutter på Teams. Tiderne er dansk tid.</p>
+              <div class="slots" id="cf-slots" aria-busy="true">
+                <p class="slots-msg" id="cf-slots-msg">Henter ledige tider …</p>
+                <div class="slot-picks" role="group" aria-label="Forslag til tider" hidden></div>
+                <button class="slot-more" type="button" aria-expanded="false" hidden>Vis flere tider</button>
+                <div class="slot-days" role="group" aria-label="Vælg en dag" hidden></div>
+                <div class="slot-times" role="group" aria-label="Vælg et tidspunkt" hidden></div>
+              </div>
+              <p class="field-error" id="cf-slot-error" role="alert"></p>
+              <div class="form-foot step-foot step-foot--split">
+                <button class="step-back" type="button"><span aria-hidden="true">←</span> Tilbage</button>
+                <div class="step-foot-end">
+                  <button class="slot-skip" type="button">Ingen af tiderne passer</button>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="3" aria-labelledby="cf-step3-q">
+              <p class="step-bars"><span class="sr-only">3 af 3</span><span aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></p>
+              <h3 class="step-q" id="cf-step3-q">Hvem skal vi ringe til?</h3>
+              <p class="slot-summary" id="cf-slot-summary" hidden><span class="slot-summary-text"></span> <button class="slot-change" type="button">Skift</button></p>
+              <div class="field-row">
+                <div class="field">
+                  <label for="cf-name">Navn</label>
+                  <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error" />
+                  <p class="field-error" id="cf-name-error"></p>
+                </div>
+                <div class="field">
+                  <label for="cf-email">Arbejdsmail</label>
+                  <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error" />
+                  <p class="field-error" id="cf-email-error"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cf-company">Virksomhed <span class="optional">valgfrit</span></label>
+                <input id="cf-company" name="company" type="text" autocomplete="organization" />
+              </div>
+              <div class="form-foot submit-foot step-foot step-foot--split">
+                <button class="step-back" type="button"><span aria-hidden="true">←</span> Tilbage</button>
+                <div class="step-foot-end">
+                  <p class="form-note">Vi bruger kun jeres oplysninger til at svare jer.</p>
+                  <button class="btn btn-dark btn-lg" type="submit">Book opkaldet <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- spam trap: hidden from people, bots fill it in -->
+            <div class="hp" aria-hidden="true">
+              <label for="cf-website">Website</label>
+              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="form-done" id="cf-done" hidden tabindex="-1">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#D97757" stroke-width="2"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="#D97757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3 id="cf-done-title">Tak, vi har fået jeres besked.</h3>
+            <p id="cf-done-text">Vi vender tilbage inden for én arbejdsdag.</p>
+          </div>
+        </div>
       </div>
+      <!-- contact-form:end -->
       <p class="contact-line">
         <a href="mailto:hello@lanes.dk">hello@lanes.dk</a>
         <span aria-hidden="true">·</span>
@@ -441,7 +532,7 @@
           <a href="method">Metode</a>
           <a href="articles">Artikler</a>
           <a href="videoer">Videoer</a>
-          <a href="./#contact">Kontakt</a>
+          <a href="#contact">Kontakt</a>
         </nav>
       </div>
       <div class="sf-legal">
@@ -451,7 +542,7 @@
     </div>
   </footer>
 
-  <script src="../main.js?v=24"></script>
+  <script src="../main.js?v=34"></script>
   <script>
   (() => {
     const DAYS = 5, WEEKS = 46;
