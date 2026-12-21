@@ -1,7 +1,7 @@
 {
   // Cloudflare Worker for lanes.dk: serves the static site from this repository
   // and handles /api/contact (posts form enquiries to Microsoft Teams).
-  // Secret needed: TEAMS_WEBHOOK_URL (set in the Cloudflare dashboard).
+  // Secrets (set in the Cloudflare dashboard): TEAMS_WEBHOOK_URL, and CAL_API_KEY to book calls automatically.
   "name": "lanes-dk",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",

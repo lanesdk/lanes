@@ -629,7 +629,11 @@
   };
   $$("canvas.pool").forEach(initPool);
 
-  /* ---------- Contact form ---------- */
+  /* ---------- Contact form: what, when, who ---------- */
+  // Step 1: what takes too long. Step 2: pick a time (open times come from
+  // /api/slots on the Worker). Step 3: who to call. The Worker books the call
+  // when it can; otherwise the chosen time goes along as a wish to confirm.
+  // Without JavaScript the form shows steps 1 and 3 together and just sends.
   const form = $("#contact-form");
   if (form) {
     const status = $("#cf-status");
@@ -637,27 +641,20 @@
     const button = $("button[type=submit]", form);
     const buttonLabel = button.innerHTML;
     const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const TZ = "Europe/Copenhagen";
+    const locale = da ? "da-DK" : "en-GB";
+    const fmtDay = new Intl.DateTimeFormat(locale, { timeZone: TZ, weekday: "short", day: "numeric", month: "short" });
+    const fmtKey = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+    const fmtTime = new Intl.DateTimeFormat(locale, { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+    const fmtLong = new Intl.DateTimeFormat(locale, { timeZone: TZ, weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+    const longTime = (iso) => { const t = fmtLong.format(new Date(iso)); return t.charAt(0).toUpperCase() + t.slice(1); };
+
+    const topics = () => $$('input[name="topics"]:checked', form).map((c) => c.value);
 
     const RULES = {
+      message: (v) => (v.trim().length >= 10 || topics().length ? "" : tr("Pick a topic, or tell us a little about what you'd like to fix.", "Vælg et emne, eller skriv lidt om, hvad I gerne vil have løst.")),
       name: (v) => (v.trim() ? "" : tr("Enter your name.", "Skriv dit navn.")),
       email: (v) => (!v.trim() ? tr("Enter your work email.", "Skriv din arbejdsmail.") : EMAIL.test(v.trim()) ? "" : tr("That email doesn't look right. Check it and try again.", "Mailadressen ser ikke rigtig ud. Tjek den, og prøv igen.")),
-      message: (v) => (v.trim().length >= 10 || topics().length ? "" : tr("Pick a topic, or tell us a little about what you'd like to fix.", "Vælg et emne, eller skriv lidt om, hvad I gerne vil have løst.")),
-    };
-    function topics() { return $$('input[name="topics"]:checked', form).map((c) => c.value); }
-
-    // two steps: what to fix first, contact details second (without JS both show at once)
-    const steps = $$(".form-step", form);
-    const goTo = (n, focus) => {
-      form.dataset.step = n;
-      steps.forEach((st) => { st.hidden = st.dataset.step !== String(n); });
-      $(".submit-foot", form).hidden = n !== 2;
-      if (focus) (n === 2 ? form.elements.name : $('input[name="topics"]', form)).focus();
-    };
-    const toStep2 = () => {
-      const msg = RULES.message(form.elements.message.value);
-      showError("message", msg);
-      if (msg) { form.elements.message.focus(); return; }
-      goTo(2, true);
     };
 
     const showError = (field, msg) => {
@@ -672,17 +669,154 @@
       el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") showError(field, RULES[field](el.value)); });
       el.addEventListener("blur", () => { if (el.value) showError(field, RULES[field](el.value)); });
     });
+    $$('input[name="topics"]', form).forEach((c) => c.addEventListener("change", () => {
+      if (form.elements.message.getAttribute("aria-invalid") === "true") showError("message", RULES.message(form.elements.message.value));
+    }));
 
-    if (steps.length === 2) {
+    /* steps */
+    const steps = $$(".form-step", form);
+    const stepped = steps.length === 3;
+    let slot = null;          // ISO start time the visitor picked, or null
+    let slotsState = "idle";  // idle | loading | ready | none | failed
+
+    const sendLabel = () => (slot ? tr("Book the call", "Book opkaldet") : tr("Send message", "Send besked"));
+
+    const goTo = (n, focus) => {
+      form.dataset.step = n;
+      steps.forEach((s) => { s.hidden = s.dataset.step !== String(n); });
+      $(".submit-foot", form).hidden = n !== 3;
+      if (n === 2) loadSlots();
+      if (n === 3) {
+        const sum = $("#cf-slot-summary");
+        sum.hidden = !slot;
+        if (slot) $(".slot-summary-text", sum).textContent = `${longTime(slot)} · ${tr("30 minutes on Teams", "30 minutter på Teams")}`;
+        button.innerHTML = `${sendLabel()} <span aria-hidden="true">→</span>`;
+      }
+      if (focus) {
+        const target = n === 1 ? $('input[name="topics"]', form)
+          : n === 2 ? ($(".slot-time.is-on", form) || $(".slot-day.is-on", form) || $(".slot-skip", form))
+          : form.elements.name;
+        if (target) target.focus({ preventScroll: true });
+        form.closest(".contact-card").scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    };
+
+    const leaveStep1 = () => {
+      const msg = RULES.message(form.elements.message.value);
+      showError("message", msg);
+      if (msg) { form.elements.message.focus(); return; }
+      goTo(2, true);
+    };
+    const leaveStep2 = () => {
+      const err = $("#cf-slot-error");
+      if (!slot && slotsState === "ready") { err.textContent = tr("Pick a time, or choose “None of these times work”.", "Vælg et tidspunkt, eller tryk “Ingen af tiderne passer”."); return; }
+      err.textContent = "";
+      goTo(3, true);
+    };
+
+    /* step 2: open times */
+    const slotsBox = $("#cf-slots");
+    const slotsMsg = $("#cf-slots-msg");
+    const daysEl = $(".slot-days", form);
+    const timesEl = $(".slot-times", form);
+    let byDay = new Map();
+
+    const showTimes = (key) => {
+      $$(".slot-day", daysEl).forEach((b) => {
+        const on = b.dataset.day === key;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      timesEl.innerHTML = "";
+      (byDay.get(key) || []).forEach((iso) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "slot-time" + (iso === slot ? " is-on" : "");
+        b.setAttribute("aria-pressed", iso === slot ? "true" : "false");
+        b.dataset.slot = iso;
+        b.textContent = fmtTime.format(new Date(iso));
+        b.setAttribute("aria-label", longTime(iso));
+        timesEl.appendChild(b);
+      });
+      timesEl.hidden = false;
+    };
+
+    const slotsFailed = (text) => {
+      slotsState = text === "none" ? "none" : "failed";
+      slotsBox.setAttribute("aria-busy", "false");
+      daysEl.hidden = true; timesEl.hidden = true;
+      slotsMsg.hidden = false;
+      slotsMsg.textContent = slotsState === "none"
+        ? tr("There are no open times in the next few weeks. Go on, and we’ll find a time together.", "Der er ingen ledige tider de næste uger. Gå videre, så finder vi et tidspunkt sammen.")
+        : tr("We couldn’t load the calendar right now. Go on, and we’ll find a time together.", "Vi kunne ikke hente kalenderen lige nu. Gå videre, så finder vi et tidspunkt sammen.");
+      $(".slot-skip", form).hidden = true;
+    };
+
+    const loadSlots = async () => {
+      if (slotsState !== "idle") return;
+      slotsState = "loading";
+      try {
+        const res = await fetch("/api/slots", { headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(res.status);
+        const { slots = [] } = await res.json();
+        byDay = new Map();
+        slots.slice().sort().forEach((iso) => {
+          const key = fmtKey.format(new Date(iso));
+          if (!byDay.has(key)) byDay.set(key, []);
+          byDay.get(key).push(iso);
+        });
+        const keys = [...byDay.keys()].slice(0, 10);
+        if (!keys.length) { slotsFailed("none"); return; }
+        daysEl.innerHTML = "";
+        keys.forEach((key) => {
+          const first = new Date(byDay.get(key)[0]);
+          const [wd, ...rest] = fmtDay.format(first).replace(",", "").split(" ");
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "slot-day";
+          b.dataset.day = key;
+          b.setAttribute("aria-pressed", "false");
+          b.innerHTML = `<span class="slot-wd"></span><span class="slot-date"></span>`;
+          b.firstChild.textContent = wd.replace(/\.$/, "");
+          b.lastChild.textContent = rest.join(" ");
+          daysEl.appendChild(b);
+        });
+        slotsState = "ready";
+        slotsBox.setAttribute("aria-busy", "false");
+        slotsMsg.hidden = true;
+        daysEl.hidden = false;
+        showTimes(keys[0]);
+      } catch {
+        slotsFailed("failed");
+      }
+    };
+
+    daysEl.addEventListener("click", (e) => {
+      const b = e.target.closest(".slot-day");
+      if (b) showTimes(b.dataset.day);
+    });
+    timesEl.addEventListener("click", (e) => {
+      const b = e.target.closest(".slot-time");
+      if (!b) return;
+      slot = b.dataset.slot;
+      $$(".slot-time", timesEl).forEach((x) => {
+        const on = x === b;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      $("#cf-slot-error").textContent = "";
+    });
+
+    if (stepped) {
       form.classList.add("is-steps");
       goTo(1);
-      $(".step-next", form).addEventListener("click", toStep2);
-      $(".step-back", form).addEventListener("click", () => goTo(1, true));
-      $$('input[name="topics"]', form).forEach((c) => c.addEventListener("change", () => {
-        if (form.elements.message.getAttribute("aria-invalid") === "true") showError("message", RULES.message(form.elements.message.value));
-      }));
+      $$(".step-next", form).forEach((b) => b.addEventListener("click", () => (form.dataset.step === "1" ? leaveStep1() : leaveStep2())));
+      $$(".step-back", form).forEach((b) => b.addEventListener("click", () => goTo(Number(form.dataset.step) - 1, true)));
+      $(".slot-skip", form).addEventListener("click", () => { slot = null; $$(".slot-time", timesEl).forEach((x) => { x.classList.remove("is-on"); x.setAttribute("aria-pressed", "false"); }); goTo(3, true); });
+      $(".slot-change", form).addEventListener("click", () => goTo(2, true));
     }
 
+    /* sending */
     const setStatus = (html, isError) => {
       status.innerHTML = html;
       status.classList.toggle("is-error", !!isError);
@@ -707,21 +841,12 @@
       };
     };
 
-    const openEmailApp = (data) => {
-      const to = form.dataset.fallbackEmail;
-      const subject = `${tr("Intro call", "Indledende opkald")}${data.company ? ` · ${data.company}` : ""}`;
-      const lines = [data.message, "", `${tr("Name", "Navn")}: ${data.name}`, `Email: ${data.email}`];
-      if (data.company) lines.push(`${tr("Company", "Virksomhed")}: ${data.company}`);
-      if (data.team_size) lines.push(`${tr("People in sales", "Antal i salg")}: ${data.team_size}`);
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    };
-
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       setStatus("");
-      if (form.dataset.step === "1") { toStep2(); return; }
+      if (form.dataset.step === "1") { leaveStep1(); return; }
+      if (form.dataset.step === "2") { leaveStep2(); return; }
 
-      // validate, then focus the first problem
       let first = null;
       Object.keys(RULES).forEach((field) => {
         const msg = RULES[field](form.elements[field].value);
@@ -729,50 +854,58 @@
         if (msg && !first) first = form.elements[field];
       });
       if (first) {
-        if (form.dataset.step && first === form.elements.message) goTo(1);
-        first.focus(); return;
-      }
-
-      // bots fill the hidden field; pretend it worked and stop
-      if (form.elements.website.value) { finish(tr("Thanks, your message is on its way.", "Tak, jeres besked er på vej."), tr("We’ll get back to you to set up a short call.", "Vi vender tilbage for at aftale et kort opkald.")); return; }
-
-      const data = values();
-      const endpoint = form.dataset.endpoint.trim();
-
-      if (!endpoint) {
-        openEmailApp(data);
-        finish(tr("Your email app should open now.", "Dit mailprogram åbner nu."), tr(`The message is written for you. Just press send. If nothing opened, email ${form.dataset.fallbackEmail} directly.`, `Beskeden er skrevet for dig. Du skal bare trykke send. Skete der ikke noget, så skriv direkte til ${form.dataset.fallbackEmail}.`));
+        if (stepped && first === form.elements.message) goTo(1);
+        first.focus();
         return;
       }
 
-      // also post the enquiry to the team's Teams channel (handled by the Cloudflare Worker)
-      fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, website: form.elements.website.value, lang: document.documentElement.lang }),
-        keepalive: true,
-      }).catch(() => {});
+      const thanks = tr("Thanks, we’ve got your message.", "Tak, vi har fået jeres besked.");
+      if (form.elements.website.value) { finish(thanks, tr("We’ll get back to you within one working day.", "Vi vender tilbage inden for én arbejdsdag.")); return; }
 
+      const data = values();
+      const endpoint = form.dataset.endpoint.trim();
       button.disabled = true;
-      button.textContent = tr("Sending…", "Sender…");
+      button.textContent = slot ? tr("Booking…", "Booker …") : tr("Sending…", "Sender …");
+
+      // 1) the Worker: books the call when it can, and posts to the team's Teams channel
+      let booked = false, workerOk = false;
       try {
-        const payload = { ...data, subject: `${tr("New enquiry from", "Ny henvendelse fra")} ${data.name}${data.company ? `, ${data.company}` : ""}` };
-        if (form.dataset.accessKey) Object.assign(payload, { access_key: form.dataset.accessKey, from_name: "lanes.dk", replyto: data.email });
-        const res = await fetch(endpoint, {
+        const res = await fetch("/api/contact", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...data, slot, website: form.elements.website.value, lang: document.documentElement.lang }),
         });
-        if (!res.ok) throw new Error(`Status ${res.status}`);
-        form.reset();
-        if (form.dataset.step) goTo(1);
-        finish(tr("Thanks, your message is on its way.", "Tak, jeres besked er på vej."), tr("We’ll get back to you to set up a short call.", "Vi vender tilbage for at aftale et kort opkald."));
-      } catch (err) {
-        setStatus(tr("Your message couldn't be sent. Try again, or email", "Beskeden kunne ikke sendes. Prøv igen, eller skriv til") + ` <a href="mailto:${form.dataset.fallbackEmail}">${form.dataset.fallbackEmail}</a>.`, true);
-      } finally {
-        button.disabled = false;
-        button.innerHTML = buttonLabel;
+        const out = await res.json().catch(() => ({}));
+        workerOk = res.ok && out.ok !== false;
+        booked = !!out.booked;
+      } catch {}
+
+      // 2) the email copy
+      let mailOk = false;
+      if (endpoint) {
+        const when = slot ? `\n\n${tr("Requested time", "Ønsket tid")}: ${longTime(slot)}${booked ? tr(" (booked)", " (booket)") : tr(" (to be confirmed)", " (skal bekræftes)")}` : "";
+        try {
+          const payload = { ...data, message: data.message + when, subject: `${booked ? tr("New booking from", "Ny booking fra") : tr("New enquiry from", "Ny henvendelse fra")} ${data.name}${data.company ? `, ${data.company}` : ""}` };
+          if (form.dataset.accessKey) Object.assign(payload, { access_key: form.dataset.accessKey, from_name: "lanes.dk", replyto: data.email });
+          const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+          mailOk = res.ok;
+        } catch {}
       }
+
+      button.disabled = false;
+      button.innerHTML = buttonLabel;
+
+      if (!workerOk && !mailOk) {
+        setStatus(tr("Your message couldn't be sent. Try again, or email", "Beskeden kunne ikke sendes. Prøv igen, eller skriv til") + ` <a href="mailto:${form.dataset.fallbackEmail}">${form.dataset.fallbackEmail}</a>.`, true);
+        return;
+      }
+
+      const when = slot ? longTime(slot) : "";
+      form.reset();
+      if (booked) finish(tr("The call is booked.", "Opkaldet er booket."), tr(`${when}. You’ll get an invitation by email with a Teams link.`, `${when}. I får en invitation på mail med et Teams-link.`));
+      else if (slot) finish(thanks, tr(`We’ve noted ${when} and will send an invitation within one working day.`, `Vi har noteret ${when.charAt(0).toLowerCase() + when.slice(1)} og sender en invitation inden for én arbejdsdag.`));
+      else finish(thanks, tr("We’ll get back to you within one working day to find a time.", "Vi vender tilbage inden for én arbejdsdag og finder et tidspunkt."));
+      slot = null;
     });
   }
 
