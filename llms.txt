@@ -40,6 +40,7 @@ Contact: hello@lanes.dk, +45 91 74 05 80. CVR 42945722.
 - [When every post has to be made four times](https://lanes.dk/one-post-four-languages): a web shop posting twice a day in four languages spent eight hours a week fetching and converting images, translating and swapping links per country; the process as a swimlane before and after a simple web app took most of the work
 - [Ask the questions before you quote](https://lanes.dk/ask-the-questions-first): why a fixed automatic first reply with your standard questions saves days on every quote, with an example reply
 - [When AI is the wrong tool](https://lanes.dk/when-ai-is-the-wrong-tool): where rules win, where AI earns its place, and a four-question test
+- [I lader heller ikke praktikanten trække strøm](https://lanes.dk/da/not-the-intern) (Danish): why integrations built in an afternoon, often with AI coding tools, work until they stop, and what it takes to run one in production: alerts, retries, no duplicate orders, secrets kept out of the code, a real server and a description others can work from
 
 ## Videos
 
