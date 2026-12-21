@@ -1501,7 +1501,7 @@ svg { display: block; }
 }
 
 /* the booking form under a page's own statement (service, industry and overview pages) */
-.contact .statement ~ .contact-box { margin: 0; }
+.contact .statement ~ .contact-box { margin: 0 auto; }
 
 /* the booking form card: dark, so it stands out on the light page */
 .contact-card { background: #141413; color: #FAF9F5; }
@@ -1639,3 +1639,20 @@ svg { display: block; }
 /* articles page: less air above and below the heading */
 .articles-head { padding-top: clamp(12px, 2vw, 28px); }
 .articles-head + .articles-section { padding-top: clamp(32px, 3.5vw, 48px); }
+
+/* about page: founder card */
+.prose .founder { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); margin: 8px 0 32px; background: #E3DACC; border-radius: 16px; overflow: hidden; }
+.prose .founder-photo { margin: 0; min-height: 100%; }
+.prose .founder-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 35% 30%; }
+.prose .founder-body { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(24px, 3vw, 36px); }
+.prose .founder-quote { margin: 0; padding: 0; border: 0; }
+.prose .founder-quote p { position: relative; margin: 0; font: 400 clamp(21px, 1.9vw, 25px)/1.35 var(--serif); letter-spacing: -.01em; color: var(--gray-950); text-wrap: pretty; }
+.prose .founder-quote p::before { content: "“"; display: block; height: .5em; margin-bottom: 6px; font-size: 2.4em; line-height: 1; color: #C6613F; }
+.prose .founder-sig { display: flex; flex-direction: column; gap: 2px; margin: 0; font: 400 14.5px/1.4 var(--sans); color: var(--gray-700); }
+.prose .founder-sig a { font-weight: 600; font-size: 15.5px; color: var(--gray-950); text-decoration: none; }
+.prose .founder-sig a:hover { color: var(--clay-ink); }
+@media (max-width: 640px) {
+  .prose .founder { grid-template-columns: 1fr; }
+  .prose .founder-photo { aspect-ratio: 3 / 2; }
+}
+.contact > .statement { margin-inline: auto; text-align: center; text-wrap: balance; max-width: 920px; }
