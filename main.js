@@ -15,13 +15,8 @@
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- Header: compact brand on scroll, dark over dark heroes ---------- */
+  /* ---------- Header: dark over dark heroes ---------- */
   const header = $(".site-header");
-  if (header) {
-    const onScroll = () => header.classList.toggle("compact", window.scrollY > 140);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
 
   const darkHero = $("[data-header-dark]");
   if (darkHero && header) {
