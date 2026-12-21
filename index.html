@@ -570,7 +570,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=40" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -585,11 +585,12 @@
           </button>
           <div class="dd-panel" id="dd-services" hidden>
             <div class="dd-list">
-              <a href="services#analysis"><strong>Two-day process analysis</strong><span>As-is, to-be and a time estimate</span></a>
-              <a href="services#automation"><strong>Sales automation</strong><span>Routing, follow-up and CRM hygiene</span></a>
-              <a href="services#assistants"><strong>AI sales assistants</strong><span>Research, call prep and first drafts</span></a>
-              <a href="services#quotes"><strong>Quotes and proposals</strong><span>Priced proposals the same day</span></a>
-              <a href="services#integrations"><strong>Data and integrations</strong><span>CRM, ERP, email and calendar in sync</span></a>
+              <a href="sales-automation"><strong>Sales automation</strong><span>Routing, follow-up and CRM hygiene</span></a>
+              <a href="ai-sales-assistants"><strong>AI sales assistants</strong><span>Research, call prep and first drafts</span></a>
+              <a href="quote-automation"><strong>Quotes and proposals</strong><span>Priced proposals the same day</span></a>
+              <a href="crm-erp-integration"><strong>Data and integrations</strong><span>CRM, ERP, email and calendar in sync</span></a>
+              <a href="data-cleaning"><strong>Data cleaning</strong><span>Free text, duplicates and old records cleaned up</span></a>
+              <a class="dd-all" href="services">All services <span aria-hidden="true">→</span></a>
             </div>
             <a class="dd-feature" href="method">
               <span class="dd-art grain" aria-hidden="true">
@@ -600,8 +601,21 @@
             </a>
           </div>
         </div>
+        <div class="dd">
+          <button class="pill dd-btn" type="button" aria-expanded="false" aria-controls="dd-industries">
+            Industries <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+          </button>
+          <div class="dd-panel dd-panel--narrow" id="dd-industries" hidden>
+            <div class="dd-list">
+              <a href="manufacturing"><strong>Manufacturing</strong><span>Enquiries, quotes and orders in the ERP</span></a>
+              <a href="construction"><strong>Construction</strong><span>Tenders, quotes and subcontractors</span></a>
+              <a href="wholesale"><strong>Wholesalers and distributors</strong><span>Orders from email, prices and product data</span></a>
+              <a href="installers"><strong>Installers</strong><span>Enquiries, standard quotes and invoicing</span></a>
+              <a class="dd-all" href="industries">All industries <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
         <a class="pill" href="about">About</a>
-        <a class="pill" href="method">Method</a>
       </nav>
 
       <a class="brand" href="#top" aria-label="lanes, home">
@@ -622,8 +636,8 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <div class="wrap">
         <a href="services">Services</a>
+        <a href="industries">Industries</a>
         <a href="about">About</a>
-        <a href="method">Method</a>
         <a href="articles">Articles</a>
         <a href="#contact">Book a call</a>
         <a href="da/" lang="da" hreflang="da">Dansk</a>
@@ -1022,7 +1036,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20"></script>
+  <script src="main.js?v=21"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

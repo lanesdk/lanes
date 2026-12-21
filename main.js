@@ -51,22 +51,31 @@
     window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
   }
 
-  /* ---------- Services dropdown ---------- */
-  const ddBtn = $(".dd-btn");
-  const ddPanel = ddBtn && document.getElementById(ddBtn.getAttribute("aria-controls"));
-  const setDd = (open) => {
-    if (!ddBtn) return;
-    ddBtn.setAttribute("aria-expanded", String(open));
-    ddPanel.hidden = !open;
+  /* ---------- Header dropdowns (services, industries) ---------- */
+  const dds = Array.from(document.querySelectorAll(".dd")).map((dd) => {
+    const btn = dd.querySelector(".dd-btn");
+    const panel = btn && document.getElementById(btn.getAttribute("aria-controls"));
+    return btn && panel ? { dd, btn, panel } : null;
+  }).filter(Boolean);
+  const setDd = (d, open) => {
+    d.btn.setAttribute("aria-expanded", String(open));
+    d.panel.hidden = !open;
   };
-  if (ddBtn) {
-    ddBtn.addEventListener("click", () => setDd(ddPanel.hidden));
-    ddPanel.addEventListener("click", (e) => { if (e.target.closest("a")) setDd(false); });
-    document.addEventListener("click", (e) => { if (!e.target.closest(".dd")) setDd(false); });
-  }
+  dds.forEach((d) => {
+    d.btn.addEventListener("click", () => {
+      const open = d.panel.hidden;
+      dds.forEach((o) => { if (o !== d) setDd(o, false); });
+      setDd(d, open);
+    });
+    d.panel.addEventListener("click", (e) => { if (e.target.closest("a")) setDd(d, false); });
+  });
+  document.addEventListener("click", (e) => {
+    dds.forEach((d) => { if (!d.dd.contains(e.target)) setDd(d, false); });
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (ddBtn && !ddPanel.hidden) { setDd(false); ddBtn.focus(); }
+    const open = dds.find((d) => !d.panel.hidden);
+    if (open) { setDd(open, false); open.btn.focus(); }
     setMenu(false);
   });
 

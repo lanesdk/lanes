@@ -93,7 +93,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=36" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -101,9 +101,43 @@
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <nav class="nav-left" aria-label="Main">
-        <a class="pill" href="services">Services</a>
+        <div class="dd">
+          <button class="pill dd-btn" type="button" aria-expanded="false" aria-controls="dd-services">
+            Services <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+          </button>
+          <div class="dd-panel" id="dd-services" hidden>
+            <div class="dd-list">
+              <a href="sales-automation"><strong>Sales automation</strong><span>Routing, follow-up and CRM hygiene</span></a>
+              <a href="ai-sales-assistants"><strong>AI sales assistants</strong><span>Research, call prep and first drafts</span></a>
+              <a href="quote-automation"><strong>Quotes and proposals</strong><span>Priced proposals the same day</span></a>
+              <a href="crm-erp-integration"><strong>Data and integrations</strong><span>CRM, ERP, email and calendar in sync</span></a>
+              <a href="data-cleaning"><strong>Data cleaning</strong><span>Free text, duplicates and old records cleaned up</span></a>
+              <a class="dd-all" href="services">All services <span aria-hidden="true">→</span></a>
+            </div>
+            <a class="dd-feature" href="method">
+              <span class="dd-art grain" aria-hidden="true">
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><g fill="none" stroke="#141413" stroke-width="1.6"><path d="M44 20H58V60H88V100H120"/></g><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="88" y="52" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="120" y="92" width="30" height="16" rx="3" fill="#D97757" stroke="#D97757"/><circle cx="170" cy="100" r="5" fill="#141413"/><path d="M150 100H165" stroke="#141413" stroke-width="1.6"/></svg>
+              </span>
+              <strong>The lanes method</strong>
+              <span>Two days, two swimlanes, one estimate <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+        <div class="dd">
+          <button class="pill dd-btn" type="button" aria-expanded="false" aria-controls="dd-industries">
+            Industries <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+          </button>
+          <div class="dd-panel dd-panel--narrow" id="dd-industries" hidden>
+            <div class="dd-list">
+              <a href="manufacturing"><strong>Manufacturing</strong><span>Enquiries, quotes and orders in the ERP</span></a>
+              <a href="construction"><strong>Construction</strong><span>Tenders, quotes and subcontractors</span></a>
+              <a href="wholesale"><strong>Wholesalers and distributors</strong><span>Orders from email, prices and product data</span></a>
+              <a href="installers"><strong>Installers</strong><span>Enquiries, standard quotes and invoicing</span></a>
+              <a class="dd-all" href="industries">All industries <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
         <a class="pill" href="about">About</a>
-        <a class="pill" href="method">Method</a>
       </nav>
 
       <a class="brand" href="./" aria-label="lanes, home">
@@ -124,8 +158,8 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <div class="wrap">
         <a href="services">Services</a>
+        <a href="industries">Industries</a>
         <a href="about">About</a>
-        <a href="method">Method</a>
         <a href="articles" aria-current="page">Articles</a>
         <a href="#contact">Book a call</a>
         <a href="da/articles" lang="da" hreflang="da">Dansk</a>
@@ -522,7 +556,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20"></script>
+  <script src="main.js?v=21"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

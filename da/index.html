@@ -571,7 +571,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="../styles.css?v=40" />
+  <link rel="stylesheet" href="../styles.css?v=41" />
 </head>
 <body>
   <a class="skip-link" href="#main">Gå til hovedindhold</a>
@@ -586,11 +586,12 @@
           </button>
           <div class="dd-panel" id="dd-services" hidden>
             <div class="dd-list">
-              <a href="services#analysis"><strong>To dages procesanalyse</strong><span>As-is, to-be og et tidsestimat</span></a>
-              <a href="services#automation"><strong>Salgsautomatisering</strong><span>Fordeling, opfølgning og et CRM i orden</span></a>
-              <a href="services#assistants"><strong>AI-assistenter til salg</strong><span>Research, forberedelse og første udkast</span></a>
-              <a href="services#quotes"><strong>Tilbud</strong><span>Tilbud med pris samme dag</span></a>
-              <a href="services#integrations"><strong>Data og integrationer</strong><span>CRM, ERP, mail og kalender, der passer sammen</span></a>
+              <a href="sales-automation"><strong>Salgsautomatisering</strong><span>Fordeling, opfølgning og et CRM i orden</span></a>
+              <a href="ai-sales-assistants"><strong>AI-assistenter til salg</strong><span>Research, forberedelse og første udkast</span></a>
+              <a href="quote-automation"><strong>Tilbud</strong><span>Tilbud med pris samme dag</span></a>
+              <a href="crm-erp-integration"><strong>Data og integrationer</strong><span>CRM, ERP, mail og kalender, der passer sammen</span></a>
+              <a href="data-cleaning"><strong>Datarensning</strong><span>Fritekst, dubletter og gamle data ryddet op</span></a>
+              <a class="dd-all" href="services">Alle ydelser <span aria-hidden="true">→</span></a>
             </div>
             <a class="dd-feature" href="method">
               <span class="dd-art grain" aria-hidden="true">
@@ -601,8 +602,21 @@
             </a>
           </div>
         </div>
+        <div class="dd">
+          <button class="pill dd-btn" type="button" aria-expanded="false" aria-controls="dd-industries">
+            Brancher <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+          </button>
+          <div class="dd-panel dd-panel--narrow" id="dd-industries" hidden>
+            <div class="dd-list">
+              <a href="manufacturing"><strong>Produktion</strong><span>Forespørgsler, tilbud og ordrer i ERP</span></a>
+              <a href="construction"><strong>Byggeri</strong><span>Udbud, tilbud og underentreprenører</span></a>
+              <a href="wholesale"><strong>Grossister og distributører</strong><span>Ordrer fra mail, priser og varedata</span></a>
+              <a href="installers"><strong>Installatører</strong><span>Forespørgsler, standardtilbud og fakturering</span></a>
+              <a class="dd-all" href="industries">Alle brancher <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
         <a class="pill" href="about">Om</a>
-        <a class="pill" href="method">Metode</a>
       </nav>
 
       <a class="brand" href="#top" aria-label="lanes, forside">
@@ -623,8 +637,8 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <div class="wrap">
         <a href="services">Ydelser</a>
+        <a href="industries">Brancher</a>
         <a href="about">Om</a>
-        <a href="method">Metode</a>
         <a href="articles">Artikler</a>
         <a href="#contact">Book et opkald</a>
         <a href="../" lang="en" hreflang="en">English</a>
@@ -1024,7 +1038,7 @@
     </div>
   </footer>
 
-  <script src="../main.js?v=20"></script>
+  <script src="../main.js?v=21"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -26,6 +26,14 @@ Contact: hello@lanes.dk, +45 91 74 05 80. CVR 42945722.
 - [CRM and ERP integration](https://lanes.dk/crm-erp-integration): orders read from email and PDF and proposed in the ERP, and a CRM that fills itself in
 - [Data cleaning](https://lanes.dk/data-cleaning): free text turned into structured data, duplicates found and merged, and old records cleaned up, with a person approving every change
 
+## Industries
+
+- [Industries](https://lanes.dk/industries): overview of the industries we work with most and what slows their office work down
+- [Automation for manufacturers](https://lanes.dk/manufacturing): the office work in a manufacturing company, from enquiry to invoice: incomplete enquiries, quotes only one person can price, long tenders, orders typed in twice and duplicate data. Office work only, not machine control
+- [Automation for construction companies](https://lanes.dk/construction): office work before the order in construction: tender documents, quotes in spreadsheets, requests to subcontractors and data typed in twice. Office work only, not site planning or BIM
+- [Automation for wholesalers and distributors](https://lanes.dk/wholesale): orders from email and PDF proposed in the ERP, daily questions about price and stock, customer-specific quotes, product data in several channels and duplicate customers
+- [Automation for electrical and plumbing contractors](https://lanes.dk/installers): incomplete enquiries, quotes for standard jobs, tenders from main contractors, jobs that can't be invoiced and technician planning
+
 ## Articles
 
 - [How to draw your own swimlane in an afternoon](https://lanes.dk/draw-your-own-swimlane): a practical guide a small team can follow on its own
