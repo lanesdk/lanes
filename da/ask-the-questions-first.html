@@ -88,7 +88,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="../styles.css?v=77" />
+  <link rel="stylesheet" href="../styles.css?v=82" />
 </head>
 <body class="page-article">
   <a class="skip-link" href="#main">Gå til hovedindhold</a>
@@ -102,19 +102,18 @@
           </button>
           <div class="dd-panel" id="dd-services" hidden>
             <div class="dd-list">
-              <a href="sales-automation"><strong>Salgsautomatisering</strong><span>Fordeling, opfølgning og et CRM i orden</span></a>
-              <a href="ai-sales-assistants"><strong>AI-assistenter til salg</strong><span>Research, forberedelse og første udkast</span></a>
-              <a href="quote-automation"><strong>Tilbud</strong><span>Tilbud med pris samme dag</span></a>
-              <a href="crm-erp-integration"><strong>Data og integrationer</strong><span>CRM, ERP, mail og kalender, der passer sammen</span></a>
-              <a href="data-cleaning"><strong>Datarensning</strong><span>Fritekst, dubletter og gamle data ryddet op</span></a>
+              <a href="process-analysis"><strong>Procesanalyse</strong><span>To dage hos jer og en kort rapport</span></a>
+              <a href="sales-and-quotes"><strong>Salg og tilbud</strong><span>Hurtigere tilbud, opfølgning og et CRM i orden</span></a>
+              <a href="data-and-systems"><strong>Data og systemer</strong><span>Systemer, der taler sammen, og data, I kan stole på</span></a>
+              <a href="maskinlaering"><strong>Maskinlæring</strong><span>AI-projekter sammen med jeres udviklere</span></a>
               <a class="dd-all" href="services">Alle ydelser <span aria-hidden="true">→</span></a>
             </div>
-            <a class="dd-feature" href="method">
+            <a class="dd-feature" href="duplicate-customers">
               <span class="dd-art grain" aria-hidden="true">
-                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><g fill="none" stroke="#141413" stroke-width="1.6"><path d="M44 20H58V60H76M106 60H120V100H134"/></g><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="76" y="52" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="134" y="92" width="30" height="16" rx="3" fill="#D97757" stroke="#D97757"/><circle cx="184" cy="100" r="5" fill="#141413"/><path d="M164 100H179" stroke="#141413" stroke-width="1.6"/></svg>
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#E3DACC"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.4"><rect x="30" y="34" width="56" height="52" rx="4"/><rect x="114" y="34" width="56" height="52" rx="4"/></g><g stroke="#141413" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"><path d="M40 48H76M40 58H70M40 68H62M124 48H160M124 58H154M124 68H146"/></g><path d="M86 60H114" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="100" cy="60" r="7" fill="#D97757"/></svg>
               </span>
-              <strong>lanes-metoden</strong>
-              <span>To dage, to swimlanes, ét estimat <span aria-hidden="true">→</span></span>
+              <strong>150.000 dubletter fundet</strong>
+              <span>Case · Blandt 2,8 millioner kunder <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -142,7 +141,7 @@
 
       <div class="nav-right">
         <a class="pill pill-lang" href="../ask-the-questions-first" lang="en" hreflang="en" aria-label="English version">EN</a>
-        <a class="pill" href="articles">Artikler</a>
+        <a class="pill" href="articles">Artikler &amp; cases</a>
         <a class="pill pill-dark" href="#contact">Book et opkald</a>
         <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Åbn menu">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
@@ -155,7 +154,7 @@
         <a href="services">Ydelser</a>
         <a href="industries">Brancher</a>
         <a href="about">Om</a>
-        <a href="articles">Artikler</a>
+        <a href="articles">Artikler &amp; cases</a>
         <a href="#contact">Book et opkald</a>
         <a href="../ask-the-questions-first" lang="en" hreflang="en">English</a>
       </div>
@@ -242,8 +241,8 @@
           <p class="prose-lede">De fleste tilbud er ikke langsomme, fordi det er svært at sætte en pris. De er langsomme, fordi henvendelsen mangler halvdelen af det, I skal bruge for at sætte den.</p>
           <div class="callout"><p class="callout-title">Kort fortalt</p><p>De fleste tilbud er langsomme, fordi henvendelsen mangler halvdelen af det, I skal bruge for at sætte en pris, og hver mailrunde tager dage. Et fast, automatisk første svar, der stiller jeres fem til syv standardspørgsmål inden for et minut, fjerner det meste af ventetiden. Senere kan det læse henvendelsen og kun spørge om det, der mangler.</p></div>
           <p>Alle virksomheder, der sender tilbud, ved, hvad de skal bruge, før de kan give en pris. En grossist skal bruge varenumre og antal. En vinduesproducent skal bruge tegninger eller mål. En servicevirksomhed skal bruge adressen og opgavens omfang. Listen er kort, og den ændrer sig næsten aldrig.</p>
-          <p>I de fleste af de teams, jeg møder, bliver det første svar på en ny henvendelse alligevel skrevet manuelt af en travl sælger en dag eller to efter, at mailen kom, og som regel spørger det om det samme som i sidste uge.</p>
-          <p>Jeg foreslår, at I lader et fast, automatisk svar stille de spørgsmål i det første minut.</p>
+          <p>Alligevel bliver det første svar som regel skrevet i hånden af en travl sælger en dag eller to senere. Og det spørger om det samme som i sidste uge.</p>
+          <p>Lad i stedet et fast, automatisk svar stille spørgsmålene i det første minut.</p>
         </section>
 
         <section id="back-and-forth">
@@ -290,14 +289,14 @@
 
         <section id="you-know">
           <h2><span class="h-num">3</span> Hvilke spørgsmål skal I have svar på?</h2>
-          <p>Se på de seneste ti henvendelser om tilbud, jeres team har behandlet, og på det første svar, hver af dem fik. Det ville undre mig, hvis svarene ikke var næsten ens.</p>
+          <p>Se på de seneste ti henvendelser om tilbud, jeres team har behandlet, og på det første svar, hver af dem fik. Svarene er næsten altid ens.</p>
           <p>Den liste er jeres bedste sælgers viden, skrevet ned. I de fleste virksomheder er det fem til syv spørgsmål. Nogle eksempler:</p>
           <ul class="checks">
             <li><strong>En vindues- og dørproducent.</strong> Tegninger eller mål, antal åbninger, hvilken produktlinje, nybyggeri eller renovering, leveringsadresse og dato.</li>
             <li><strong>En grossist.</strong> Varenumre eller en beskrivelse, antal, leveringsadresse, ønsket leveringsdato og kundenummer, hvis kunden har et.</li>
             <li><strong>En servicevirksomhed.</strong> Adressen, hvad der skal laves, billeder, hvor meget det haster, og hvornår det passer bedst at komme forbi.</li>
           </ul>
-          <p>Det er eksempler. Jeres liste ser anderledes ud, og I ved allerede, hvad der står på den.</p>
+          <p>Jeres liste ser anderledes ud, men I kender den allerede.</p>
         </section>
 
         <section id="the-reply">
@@ -318,7 +317,7 @@
             <p>Svar bare på denne mail. Når vi har det, får I et tilbud inden for to arbejdsdage. Er det nemmere at tale sammen, så ring til os på [telefon].</p>
           </div>
 
-          <p>Svaret kommer med det samme, så kunden ved, at henvendelsen ikke er forsvundet. Det spørger kun om det, I skal bruge for at sætte en pris på opgaven, og det lover noget konkret, som I skal kunne holde.</p>
+          <p>Svaret kommer med det samme, så kunden ved, at henvendelsen ikke er forsvundet. Det spørger kun om det, prisen kræver, og det lover noget konkret, som I skal kunne holde.</p>
           <p>Det kræver ikke AI. De fleste mailsystemer kan sende et fast svar på mails til en fælles adresse, og en simpel formular kan gøre det samme. Start med den faste udgave, som giver det meste af gevinsten og er rigtig hver gang.</p>
         </section>
 
@@ -350,8 +349,8 @@
             <li><strong>En grossist.</strong> Kabel kræver længder og tværsnit. Belysning kræver antal armaturer og rummet. En projektordre kræver leveringsplanen.</li>
             <li><strong>En servicevirksomhed.</strong> En reparation kræver billeder af skaden. En årlig serviceaftale kræver antal adresser og åbningstiderne.</li>
           </ul>
-          <p>Jeres produktlinjer har deres egne lister, så hver kunde får en kort liste, der passer til det, kunden har spurgt om, i stedet for en lang, der dækker alt, hvad I sælger. Passer henvendelsen ikke tydeligt til én linje, bruger svaret de generelle spørgsmål.</p>
-          <p>Det er også her, svaret begynder at betale sig internt. Spørgsmålene til hver produktlinje er det, jeres mest erfarne folk kan udenad. Når de er skrevet ned én gang, får en ny kollega komplette henvendelser fra første dag.</p>
+          <p>Så får hver kunde en kort liste, der passer til det, de har spurgt om, i stedet for en lang liste over alt, hvad I sælger. Passer henvendelsen ikke tydeligt til én linje, bruger svaret de generelle spørgsmål.</p>
+          <p>Der er også en gevinst internt. Spørgsmålene er det, jeres mest erfarne folk kan udenad. Når de først er skrevet ned, får en ny kollega komplette henvendelser fra første dag.</p>
         </section>
 
         <section id="pitfalls">
@@ -364,7 +363,7 @@
             <li><strong>Hold løftet.</strong> Står der to arbejdsdage i svaret, skal tilbuddet komme inden for to arbejdsdage. Vælg et løfte, I kan holde i en travl uge.</li>
             <li><strong>Se på det igen.</strong> Tjek med et par måneders mellemrum, hvilke svar der stadig manglede, da I begyndte på tilbuddet, og ret spørgsmålene til.</li>
           </ul>
-          <p>Det er let at overse, at de kunder, der svarer, som regel er dem, der mener det alvorligt. Jeres team begynder derfor dagen med komplette henvendelser fra seriøse købere.</p>
+          <p>Og så er der en sidegevinst: De kunder, der svarer, er som regel dem, der mener det. Jeres team starter dagen med komplette henvendelser fra seriøse købere.</p>
         </section>
 
         <section id="start">
@@ -378,7 +377,7 @@
             <li><span class="n">6</span><div><strong>Gør det så klogere</strong><span>Del spørgsmålene op efter produktlinje, og lad svaret kun spørge om det, der mangler.</span></div></li>
           </ol>
           <p>Det er en af de mindste ændringer, I kan lave i en salgsproces, og den hjælper allerede fra den første mail.</p>
-          <p>Vil I se, hvor dagene ellers bliver af i jeres tilbudsproces, er det dét, de to dage er til. I kan læse, <a href="method">hvordan metoden virker</a>.</p>
+          <p>Vil I se, hvor dagene ellers bliver af i jeres tilbudsproces, er det det, vores <a href="process-analysis">procesanalyse</a> er til: to dage hos jer og en kort rapport.</p>
         </section>
       </article>
     </div>
@@ -408,7 +407,7 @@
               <p class="step-bars"><span class="sr-only">1 af 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
               <h3 class="step-q" id="cf-step1-q">Hvad tager for lang tid hos jer?</h3>
               <div class="field">
-                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="For eksempel: et tilbud tager to dage, fordi priserne ligger i ét regneark."></textarea>
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="Et tilbud tager to dage, fordi priserne ligger i ét regneark."></textarea>
                 <p class="step-note" id="cf-message-note">Helt kort. Vi tager resten på opkaldet.</p>
                 <p class="field-error" id="cf-message-error"></p>
               </div>
@@ -499,7 +498,7 @@
         <nav class="sf-nav" aria-label="Sidefod">
           <a href="services">Ydelser</a>
           <a href="method">Metode</a>
-          <a href="articles">Artikler</a>
+          <a href="articles">Artikler &amp; cases</a>
           <a href="videoer">Videoer</a>
           <a href="#contact">Kontakt</a>
         </nav>
@@ -511,7 +510,7 @@
     </div>
   </footer>
 
-  <script src="../main.js?v=37"></script>
+  <script src="../main.js?v=38"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

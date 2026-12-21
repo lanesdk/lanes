@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Salgsautomatisering og AI til B2B-teams · lanes</title>
-  <meta name="description" content="Procesanalyse, salgsautomatisering, AI-assistenter til salg, tilbud, integrationer og datarensning. Hvad hver ydelse gør, og hvilket problem den fjerner." />
+  <meta name="description" content="Procesanalyse, salg og tilbud, data og systemer og maskinlæring. Hvad hver ydelse gør, og hvilket problem den fjerner." />
   <meta property="og:title" content="Ydelser · lanes" />
   <meta property="og:image" content="https://lanes.dk/og-da.png" />
   <meta property="og:image:width" content="1200" />
@@ -34,7 +34,7 @@
  "@type": "CollectionPage",
  "@id": "https://lanes.dk/da/services",
  "name": "Salgsautomatisering og AI til B2B-teams · lanes",
- "description": "Procesanalyse, salgsautomatisering, AI-assistenter til salg, tilbud, integrationer og datarensning.",
+ "description": "Procesanalyse, salg og tilbud, data og systemer og maskinlæring.",
  "url": "https://lanes.dk/da/services",
  "publisher": {
   "@type": "Organization",
@@ -49,9 +49,9 @@
     "position": 1,
     "item": {
      "@type": "Service",
-     "name": "To dages procesanalyse",
-     "description": "As-is, to-be og et tidsestimat.",
-     "url": "https://lanes.dk/da/method",
+     "name": "Procesanalyse",
+     "description": "To dage hos jer og en kort rapport.",
+     "url": "https://lanes.dk/da/process-analysis",
      "provider": {
       "@id": "https://lanes.dk/#organization"
      }
@@ -62,9 +62,9 @@
     "position": 2,
     "item": {
      "@type": "Service",
-     "name": "Salgsautomatisering",
-     "description": "Fordeling, opfølgning og et CRM, der er i orden.",
-     "url": "https://lanes.dk/da/sales-automation",
+     "name": "Salg og tilbud",
+     "description": "Hurtigere tilbud, opfølgning og et CRM i orden.",
+     "url": "https://lanes.dk/da/sales-and-quotes",
      "provider": {
       "@id": "https://lanes.dk/#organization"
      }
@@ -75,9 +75,9 @@
     "position": 3,
     "item": {
      "@type": "Service",
-     "name": "AI-assistenter til salg",
-     "description": "Research, forberedelse og første udkast.",
-     "url": "https://lanes.dk/da/ai-sales-assistants",
+     "name": "Data og systemer",
+     "description": "Systemer, der taler sammen, og data, I kan stole på.",
+     "url": "https://lanes.dk/da/data-and-systems",
      "provider": {
       "@id": "https://lanes.dk/#organization"
      }
@@ -88,35 +88,9 @@
     "position": 4,
     "item": {
      "@type": "Service",
-     "name": "Tilbud",
-     "description": "Tilbud med pris samme dag.",
-     "url": "https://lanes.dk/da/quote-automation",
-     "provider": {
-      "@id": "https://lanes.dk/#organization"
-     }
-    }
-   },
-   {
-    "@type": "ListItem",
-    "position": 5,
-    "item": {
-     "@type": "Service",
-     "name": "Data og integrationer",
-     "description": "CRM, ERP, mail og kalender, der passer sammen.",
-     "url": "https://lanes.dk/da/crm-erp-integration",
-     "provider": {
-      "@id": "https://lanes.dk/#organization"
-     }
-    }
-   },
-   {
-    "@type": "ListItem",
-    "position": 6,
-    "item": {
-     "@type": "Service",
-     "name": "Datarensning",
-     "description": "Dubletter, fritekst og gamle data.",
-     "url": "https://lanes.dk/da/data-cleaning",
+     "name": "Maskinlæring",
+     "description": "AI-projekter sammen med jeres udviklere.",
+     "url": "https://lanes.dk/da/maskinlaering",
      "provider": {
       "@id": "https://lanes.dk/#organization"
      }
@@ -127,7 +101,7 @@
  "inLanguage": "da"
 }
   </script>
-  <link rel="stylesheet" href="../styles.css?v=77" />
+  <link rel="stylesheet" href="../styles.css?v=82" />
   <style>
     .svc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
     .svc-nav a { height: 36px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; border: 1px solid var(--gray-250); font-size: 14px; }
@@ -168,19 +142,18 @@
           </button>
           <div class="dd-panel" id="dd-services" hidden>
             <div class="dd-list">
-              <a href="sales-automation"><strong>Salgsautomatisering</strong><span>Fordeling, opfølgning og et CRM i orden</span></a>
-              <a href="ai-sales-assistants"><strong>AI-assistenter til salg</strong><span>Research, forberedelse og første udkast</span></a>
-              <a href="quote-automation"><strong>Tilbud</strong><span>Tilbud med pris samme dag</span></a>
-              <a href="crm-erp-integration"><strong>Data og integrationer</strong><span>CRM, ERP, mail og kalender, der passer sammen</span></a>
-              <a href="data-cleaning"><strong>Datarensning</strong><span>Fritekst, dubletter og gamle data ryddet op</span></a>
+              <a href="process-analysis"><strong>Procesanalyse</strong><span>To dage hos jer og en kort rapport</span></a>
+              <a href="sales-and-quotes"><strong>Salg og tilbud</strong><span>Hurtigere tilbud, opfølgning og et CRM i orden</span></a>
+              <a href="data-and-systems"><strong>Data og systemer</strong><span>Systemer, der taler sammen, og data, I kan stole på</span></a>
+              <a href="maskinlaering"><strong>Maskinlæring</strong><span>AI-projekter sammen med jeres udviklere</span></a>
               <a class="dd-all" href="services">Alle ydelser <span aria-hidden="true">→</span></a>
             </div>
-            <a class="dd-feature" href="method">
+            <a class="dd-feature" href="duplicate-customers">
               <span class="dd-art grain" aria-hidden="true">
-                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><g fill="none" stroke="#141413" stroke-width="1.6"><path d="M44 20H58V60H76M106 60H120V100H134"/></g><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="76" y="52" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="134" y="92" width="30" height="16" rx="3" fill="#D97757" stroke="#D97757"/><circle cx="184" cy="100" r="5" fill="#141413"/><path d="M164 100H179" stroke="#141413" stroke-width="1.6"/></svg>
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#E3DACC"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.4"><rect x="30" y="34" width="56" height="52" rx="4"/><rect x="114" y="34" width="56" height="52" rx="4"/></g><g stroke="#141413" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"><path d="M40 48H76M40 58H70M40 68H62M124 48H160M124 58H154M124 68H146"/></g><path d="M86 60H114" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="100" cy="60" r="7" fill="#D97757"/></svg>
               </span>
-              <strong>lanes-metoden</strong>
-              <span>To dage, to swimlanes, ét estimat <span aria-hidden="true">→</span></span>
+              <strong>150.000 dubletter fundet</strong>
+              <span>Case · Blandt 2,8 millioner kunder <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -208,7 +181,7 @@
 
       <div class="nav-right">
         <a class="pill pill-lang" href="../services" lang="en" hreflang="en" aria-label="English version">EN</a>
-        <a class="pill" href="articles">Artikler</a>
+        <a class="pill" href="articles">Artikler &amp; cases</a>
         <a class="pill pill-dark" href="#contact">Book et opkald</a>
         <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Åbn menu">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
@@ -221,7 +194,7 @@
         <a href="services" aria-current="page">Ydelser</a>
         <a href="industries">Brancher</a>
         <a href="about">Om</a>
-        <a href="articles">Artikler</a>
+        <a href="articles">Artikler &amp; cases</a>
         <a href="#contact">Book et opkald</a>
         <a href="../services" lang="en" hreflang="en">English</a>
       </div>
@@ -229,120 +202,63 @@
   </header>
   <main id="main">
     <section class="wrap articles-head">
-      <h1 class="statement"><strong>Ydelser.</strong> Hvad vi bygger, og hvilket kedeligt arbejde hver ydelse tager fra jer.</h1>
-      <nav class="svc-nav" aria-label="Ydelser"><a href="#analysis">To dages procesanalyse</a><a href="#automation">Salgsautomatisering</a><a href="#assistants">AI-assistenter til salg</a><a href="#quotes">Tilbud</a><a href="#integrations">Data og integrationer</a><a href="#data">Datarensning</a></nav>
+      <h1 class="statement"><strong>Ydelser.</strong> Vi starter altid med jeres proces.</h1>
     </section>
 
-    <section class="wrap svc" id="analysis">
-      <div class="svc-head">
-        <div>
-          <span class="step-n">1</span>
-          <h2><a class="svc-title-link" href="method">To dages procesanalyse</a></h2>
-          <p class="svc-promise">As-is, to-be og et tidsestimat.</p>
+    <section class="wrap svc-start" id="analysis">
+      <div class="svc-feature">
+        <div class="svc-feature-main">
+          <p class="svc-kicker">Start her</p>
+          <h2><a href="process-analysis">Procesanalyse</a></h2>
+          <p class="svc-feature-promise">To dage hos jer og en kort rapport.</p>
+          <p>Alt, hvad vi bygger, starter her. Vi sidder sammen med jeres team i to dage, dokumenterer, hvordan arbejdet faktisk kører, og finder ud af, hvor tiden går.</p><p>Først når processen er dokumenteret og målt, kan vi fortælle jer, hvordan den optimeres.</p>
+          <a class="btn btn-dark" href="process-analysis">Læs om procesanalysen <span aria-hidden="true">→</span></a>
         </div>
-        <div>
-          <p class="svc-problem">“Det er kun Kim, der ved, hvordan det fungerer.”</p>
-          <div class="svc-body"><p>Alt, hvad vi bygger, starter her. Vi bruger op til to dage sammen med dem, der laver arbejdet, og følger sager fra den første mail til fakturaen. Vi tegner processen, som den kører i hverdagen, med overleveringer, ventetid og ting, der bliver tastet ind to gange, og det er sjældent den, der står i håndbogen.</p><p>I får to tegninger og et tal. Den første viser, hvordan arbejdet kører i dag. Den anden viser, hvordan det kunne køre, hvor hvert trin ligger i den rigtige bane: AI, faste regler eller et menneske. Tallet er vores estimat af, hvor mange timer I får tilbage, og hvad det kræver at bygge.</p><p>Kan en bedre tjekliste løse det uden software, siger vi det.</p></div>
-          <div class="svc-get">
-            <p class="svc-price"><strong>15.000 kr.</strong> ekskl. moms, fast pris</p>
-            <ul class="checks">
-              <li>Et indledende opkald på 30 minutter</li>
-              <li>Op til to dage sammen med jeres team, hos jer</li>
-              <li>En kort rapport med as-is- og to-be-swimlanen</li>
-              <li>I rapporten: de timer, I får tilbage, og hvad det koster at bygge</li>
-              <li>En gennemgang af resultatet med jeres team</li>
-              <li>Ingen pligt til at bygge noget bagefter</li>
-            </ul>
-          </div>
-          <p class="svc-note">Finder vi ikke noget, der er værd at rette, i løbet af de to dage, betaler I ikke for dem.</p>
-          <div class="svc-cta"><a class="btn btn-dark" href="method">Læs mere om metoden <span aria-hidden="true">→</span></a></div><p class="svc-related">Læs også: <a href="how-we-estimate-time">Sådan estimerer vi den tid, I får tilbage</a> · <a href="draw-your-own-swimlane">Tegn jeres egen swimlane</a></p>
+        <div class="svc-feature-side">
+          <p class="how-price-amount">15.000 kr.</p>
+          <p class="how-price-sub">ekskl. moms</p>
+          <ul class="how-price-points"><li>To dage hos jer, sammen med jeres team</li><li>En kort rapport med processen i dag, et forslag og et estimat</li><li><strong>Ingen risiko.</strong> Finder vi ikke noget, der er værd at rette, betaler I ikke</li><li><strong>Ingen binding.</strong> Analysen forpligter jer ikke til mere</li></ul>
         </div>
       </div>
     </section>
 
-    <section class="wrap svc" id="automation">
-      <div class="svc-head">
-        <div>
-          <span class="step-n">2</span>
-          <h2><a class="svc-title-link" href="sales-automation">Salgsautomatisering</a></h2>
-          <p class="svc-promise">Fordeling, opfølgning og et CRM, der er i orden.</p>
-        </div>
-        <div>
-          <p class="svc-problem">“Nye henvendelser ligger i en indbakke hele weekenden.”</p>
-          <div class="svc-body"><p>Det meste af den tid, der går tabt i salg, går med at finde ud af, hvem der skal tage en henvendelse, rykke for de oplysninger, der manglede, og huske at følge op på det tilbud, der gik i stå.</p><p>Vi sætter regler op, der gør det for jer. Nye henvendelser går til den rigtige person med det samme. Kunden får et første svar, der kun spørger efter de oplysninger, kunden ikke allerede har givet. Tilbud, der er gået i stå, får en påmindelse, og dubletter og tomme felter bliver ryddet op løbende.</p><p>Det er mest regler og ikke AI, og det kører i de systemer, I allerede bruger. I kan selv læse reglerne og ændre dem.</p></div>
-          
-          <div class="svc-cta"><a class="btn btn-dark" href="sales-automation">Læs mere om salgsautomatisering <span aria-hidden="true">→</span></a></div><p class="svc-related">Læs også: <a href="ask-the-questions-first">Stil spørgsmålene, før I giver tilbud</a> · <a href="the-first-hour">Den første time</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap svc" id="assistants">
-      <div class="svc-head">
-        <div>
-          <span class="step-n">3</span>
-          <h2><a class="svc-title-link" href="ai-sales-assistants">AI-assistenter til salg</a></h2>
-          <p class="svc-promise">Research, forberedelse og første udkast.</p>
-        </div>
-        <div>
-          <p class="svc-problem">“Vores sælgere bruger formiddagen på research i stedet for at ringe.”</p>
-          <div class="svc-body"><p>AI er god til at læse meget og skrive en første version, så det er her, vi bruger den. Før dagens første opkald har hver sælger et kort overblik over kunden. Efter opkaldet bliver noterne opsummeret og lagt i CRM-systemet sammen med de næste skridt.</p><p>Svar og opfølgninger kommer som udkast. En sælger læser dem, retter det, der skal rettes, og sender dem. Der går ikke noget ud til en kunde, uden at et menneske har besluttet det.</p></div>
-          
-          <div class="svc-cta"><a class="btn btn-dark" href="ai-sales-assistants">Læs mere om AI-assistenter til salg <span aria-hidden="true">→</span></a></div><p class="svc-related">Læs også: <a href="when-ai-is-the-wrong-tool">Når AI er det forkerte værktøj</a> · <a href="a-third-of-sales-work">En tredjedel af salgsarbejdet kunne køre af sig selv</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap svc" id="quotes">
-      <div class="svc-head">
-        <div>
-          <span class="step-n">4</span>
-          <h2><a class="svc-title-link" href="quote-automation">Tilbud</a></h2>
-          <p class="svc-promise">Tilbud med pris samme dag.</p>
-        </div>
-        <div>
-          <p class="svc-problem">“Et tilbud tager to dage, fordi priserne ligger i hovedet på én person.”</p>
-          <div class="svc-body"><p>Tilbuddet er ofte det langsomste trin i hele salget, fordi priser, rabatter og undtagelser ligger i hovedet på én person. Vi hjælper den person med at skrive dem ned som regler, ét sted.</p><p>Derfra bliver et tilbud skrevet som udkast ud fra noterne fra opkaldet, mailen eller tegningerne. En sælger tjekker det og sender det, og ERP-systemet bliver opdateret, når det går ud. Den, der kender priserne, bestemmer stadig reglerne og tager sig af undtagelserne, men slipper for at taste det samme tilbud igen.</p></div>
-          
-          <div class="svc-cta"><a class="btn btn-dark" href="quote-automation">Læs mere om automatisering af tilbud <span aria-hidden="true">→</span></a></div><p class="svc-related">Læs også: <a href="what-sales-time-costs">Hvad en times salgsarbejde koster</a> · <a href="ask-the-questions-first">Stil spørgsmålene, før I giver tilbud</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap svc" id="integrations">
-      <div class="svc-head">
-        <div>
-          <span class="step-n">5</span>
-          <h2><a class="svc-title-link" href="crm-erp-integration">Data og integrationer</a></h2>
-          <p class="svc-promise">CRM, ERP, mail og kalender, der passer sammen.</p>
-        </div>
-        <div>
-          <p class="svc-problem">“Hver ordre bliver tastet ind to gange.”</p>
-          <div class="svc-body"><p>Når systemerne ikke taler sammen, er det mennesker, der gør det for dem, ved at kopiere. Ordrer bliver læst direkte fra mailen eller PDF’en og lagt ind i ERP-systemet som et forslag, klar til godkendelse. CRM-systemet bliver udfyldt i takt med opkald, mails og ordrer, så ingen skal indhente det fredag eftermiddag.</p><p>Vi arbejder med de systemer, danske virksomheder typisk bruger: ERP- og økonomisystemer som Microsoft Dynamics 365 Business Central (og Navision), e-conomic, Uniconta og C5, CRM-systemer som SuperOffice, Dynamics 365 Sales, Salesforce og HubSpot samt Microsoft 365, Outlook og Teams. Bruger I noget andet, siger vi ærligt, om vi er de rette.</p></div>
-          
-          <div class="svc-cta"><a class="btn btn-dark" href="crm-erp-integration">Læs mere om integration af CRM og ERP <span aria-hidden="true">→</span></a></div><p class="svc-related">Læs også: <a href="a-third-of-sales-work">En tredjedel af salgsarbejdet kunne køre af sig selv</a></p>
-        </div>
-      </div>
-    </section>
-    <section class="wrap svc" id="data">
-      <div class="svc-head">
-        <div>
-          <span class="step-n">6</span>
-          <h2><a class="svc-title-link" href="data-cleaning">Datarensning</a></h2>
-          <p class="svc-promise">Dubletter, fritekst og gamle data.</p>
-        </div>
-        <div>
-          <p class="svc-problem">“Vi har den samme kunde tre gange i CRM-systemet.”</p>
-          <div class="svc-body"><p>Automatisering er aldrig bedre end de data, den kører på. Vi gør fritekst fra noter, mails og PDF’er til strukturerede felter, finder kunder, kontakter og produkter, der findes mere end én gang, og lægger dem sammen, og vi retter eller arkiverer gamle og ufuldstændige poster.</p><p>Avanceret statistisk analyse finder de sandsynlige dubletter, lokalt i et sikkert miljø. Regler bestemmer, hvad der tæller som et match, og hvilken værdi der bliver beholdt. I ser hver ændring, før den bliver lavet.</p><p>Dubletter gør det også sværere at overholde GDPR, fordi I ikke kan finde eller slette alt om en person, der står tre gange.</p></div>
-          
-          <div class="svc-cta"><a class="btn btn-dark" href="data-cleaning">Læs mere om datarensning <span aria-hidden="true">→</span></a></div><p class="svc-related">Læs også: <a href="when-ai-is-the-wrong-tool">Når AI er det forkerte værktøj</a></p>
-        </div>
+    <section class="wrap svc-then">
+      <div class="label-bar"><h2>Det, vi bygger bagefter</h2></div>
+      <div class="svc-cards">
+        <a class="svc-card" href="sales-and-quotes" id="sales">
+          <span class="svc-card-top" style="background:#EBCECE" aria-hidden="true"><svg class="svc-card-art" viewBox="0 0 840 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141413"/></marker></defs><rect width="840" height="630" fill="#EBCECE"/><defs><pattern id="hq" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#EAD9CF"/><path d="M0 0V14" stroke="#C6613F" stroke-width="2.5"/></pattern></defs><rect x="240" y="80" width="360" height="470" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="3"/><path d="M285 150H420" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M285 230H445" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 230H555" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M285 285H445" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 285H555" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M285 340H445" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 340H555" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M285 395H445" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 395H555" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M285 435H555" fill="none" stroke="#141413" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><rect x="285" y="465" width="270" height="50" rx="6" fill="url(#hq)" stroke="#C6613F" stroke-width="3"/></svg></span>
+          <span class="svc-card-body">
+            <strong class="svc-card-title">Salg og tilbud</strong>
+            <span class="svc-card-promise">Hurtigere tilbud, opfølgning og et CRM i orden.</span>
+            <span class="svc-card-quote">“Et tilbud tager to dage, fordi priserne ligger i hovedet på én person.”</span>
+            <span class="svc-card-more">Læs mere <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="svc-card" href="data-and-systems" id="data">
+          <span class="svc-card-top" style="background:#E3DACC" aria-hidden="true"><svg class="svc-card-art" viewBox="0 0 840 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141413"/></marker></defs><rect width="840" height="630" fill="#E3DACC"/><rect x="110" y="205" width="220" height="220" rx="16" fill="#FAF9F5" stroke="#141413" stroke-width="3"/><rect x="510" y="205" width="220" height="220" rx="16" fill="#FAF9F5" stroke="#141413" stroke-width="3"/><path d="M160 270H280" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M160 315H260" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M160 360H280" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M560 270H680" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M560 315H660" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M560 360H680" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M330 280H510" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/><path d="M510 350H330" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/><circle cx="420" cy="280" r="13" fill="#D97757" stroke="#C6613F" stroke-width="3"/></svg></span>
+          <span class="svc-card-body">
+            <strong class="svc-card-title">Data og systemer</strong>
+            <span class="svc-card-promise">Systemer, der taler sammen, og data, I kan stole på.</span>
+            <span class="svc-card-quote">“Hver ordre bliver tastet ind to gange.”</span>
+            <span class="svc-card-more">Læs mere <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="svc-card" href="maskinlaering" id="ml">
+          <span class="svc-card-top" style="background:#CBCADB" aria-hidden="true"><svg class="svc-card-art" viewBox="0 0 840 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="840" height="630" fill="#CBCADB"/><path d="M150 80L700 580" fill="none" stroke="#141413" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/><circle cx="232" cy="458" r="13" fill="#141413"/><circle cx="234" cy="413" r="13" fill="#141413"/><circle cx="185" cy="418" r="13" fill="#141413"/><circle cx="328" cy="453" r="13" fill="#141413"/><circle cx="323" cy="444" r="13" fill="#141413"/><circle cx="278" cy="440" r="13" fill="#141413"/><circle cx="133" cy="477" r="13" fill="#141413"/><circle cx="285" cy="457" r="13" fill="#141413"/><circle cx="132" cy="334" r="13" fill="#141413"/><circle cx="188" cy="404" r="13" fill="#141413"/><circle cx="271" cy="427" r="13" fill="#141413"/><circle cx="286" cy="395" r="13" fill="#141413"/><circle cx="272" cy="452" r="13" fill="#141413"/><circle cx="204" cy="524" r="13" fill="#141413"/><circle cx="619" cy="266" r="13" fill="#D97757"/><circle cx="537" cy="159" r="13" fill="#D97757"/><circle cx="556" cy="194" r="13" fill="#D97757"/><circle cx="624" cy="214" r="13" fill="#D97757"/><circle cx="549" cy="147" r="13" fill="#D97757"/><circle cx="544" cy="267" r="13" fill="#D97757"/><circle cx="523" cy="213" r="13" fill="#D97757"/><circle cx="610" cy="118" r="13" fill="#D97757"/><circle cx="583" cy="272" r="13" fill="#D97757"/><circle cx="439" cy="182" r="13" fill="#D97757"/><circle cx="573" cy="155" r="13" fill="#D97757"/><circle cx="615" cy="197" r="13" fill="#D97757"/><circle cx="477" cy="246" r="13" fill="#D97757"/><circle cx="627" cy="252" r="13" fill="#D97757"/></svg></span>
+          <span class="svc-card-body">
+            <strong class="svc-card-title">Maskinlæring</strong>
+            <span class="svc-card-promise">AI-projekter sammen med jeres udviklere.</span>
+            <span class="svc-card-quote">“Vi har masser af data, men vi bruger dem ikke til noget.”</span>
+            <span class="svc-card-more">Læs mere <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
       </div>
     </section>
 
     <section class="wrap section contact" id="contact">
       <div class="contact-head">
         <h2 class="contact-title">I tvivl om, hvad I har brug for?</h2>
-        <p class="contact-lede">De fleste starter med de to dage.</p>
+        <p class="contact-lede">Fortæl os om jeres problem, så guider vi jer videre.</p>
       </div>
       <!-- contact-form:start -->
       <div class="contact-box">
@@ -363,7 +279,7 @@
               <p class="step-bars"><span class="sr-only">1 af 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
               <h3 class="step-q" id="cf-step1-q">Hvad tager for lang tid hos jer?</h3>
               <div class="field">
-                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="For eksempel: et tilbud tager to dage, fordi priserne ligger i ét regneark."></textarea>
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="Et tilbud tager to dage, fordi priserne ligger i ét regneark."></textarea>
                 <p class="step-note" id="cf-message-note">Helt kort. Vi tager resten på opkaldet.</p>
                 <p class="field-error" id="cf-message-error"></p>
               </div>
@@ -453,7 +369,7 @@
         <nav class="sf-nav" aria-label="Sidefod">
           <a href="services" aria-current="page">Ydelser</a>
           <a href="method">Metode</a>
-          <a href="articles">Artikler</a>
+          <a href="articles">Artikler &amp; cases</a>
           <a href="videoer">Videoer</a>
           <a href="#contact">Kontakt</a>
         </nav>
@@ -465,7 +381,7 @@
     </div>
   </footer>
 
-  <script src="../main.js?v=37"></script>
+  <script src="../main.js?v=38"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

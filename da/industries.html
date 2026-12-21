@@ -30,74 +30,44 @@
   <meta property="og:site_name" content="lanes" />
   <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://lanes.dk/da/industries",
+   "url": "https://lanes.dk/da/industries",
+   "name": "Brancher: automatisering for B2B-virksomheder · lanes",
+   "description": "Vi automatiserer kontorarbejdet i produktionsvirksomheder, byggeriet, hos grossister og hos installatører: forespørgsler, tilbud, ordrer og data.",
+   "inLanguage": "da",
+   "isPartOf": {
+    "@id": "https://lanes.dk/#website"
+   },
+   "breadcrumb": {
+    "@id": "https://lanes.dk/da/industries#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://lanes.dk/da/industries#breadcrumb",
+   "itemListElement": [
     {
-      "@type": "WebPage",
-      "@id": "https://lanes.dk/da/industries",
-      "url": "https://lanes.dk/da/industries",
-      "name": "Brancher: automatisering for B2B-virksomheder · lanes",
-      "description": "Vi automatiserer kontorarbejdet i produktionsvirksomheder, byggeriet, hos grossister og hos installatører: forespørgsler, tilbud, ordrer og data.",
-      "inLanguage": "da",
-      "isPartOf": {
-        "@id": "https://lanes.dk/#website"
-      },
-      "breadcrumb": {
-        "@id": "https://lanes.dk/da/industries#breadcrumb"
-      }
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Forside",
+     "item": "https://lanes.dk/da/"
     },
     {
-      "@type": "BreadcrumbList",
-      "@id": "https://lanes.dk/da/industries#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Forside",
-          "item": "https://lanes.dk/da/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Brancher",
-          "item": "https://lanes.dk/da/industries"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://lanes.dk/da/industries#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Arbejder I kun med de fire brancher?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nej. Det er dem, vi oftest møder, men opgaverne går igen i mange B2B-virksomheder. Står jeres branche ikke her, så ring alligevel."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Hvor arbejder I?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Vi sidder i Aalborg og arbejder mest i Nord- og Midtjylland. Analysen foregår hos jer, så resten af landet kan sagtens lade sig gøre."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Hvad koster det?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Vi starter med en procesanalyse til fast pris, der er beskrevet på metodesiden. Derefter fastlægger vi pris og omfang ud fra tidsestimatet, så I kender gevinsten, før I beslutter jer."
-          }
-        }
-      ]
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Brancher",
+     "item": "https://lanes.dk/da/industries"
     }
-  ]
+   ]
+  }
+ ]
 }
   </script>
-  <link rel="stylesheet" href="../styles.css?v=77" />
+  <link rel="stylesheet" href="../styles.css?v=82" />
   <style>
     .svc-hero { min-height: 0; background: var(--svc-bg); color: var(--gray-950); }
     .svc-hero::before { display: none; }
@@ -133,19 +103,18 @@
           </button>
           <div class="dd-panel" id="dd-services" hidden>
             <div class="dd-list">
-              <a href="sales-automation"><strong>Salgsautomatisering</strong><span>Fordeling, opfølgning og et CRM i orden</span></a>
-              <a href="ai-sales-assistants"><strong>AI-assistenter til salg</strong><span>Research, forberedelse og første udkast</span></a>
-              <a href="quote-automation"><strong>Tilbud</strong><span>Tilbud med pris samme dag</span></a>
-              <a href="crm-erp-integration"><strong>Data og integrationer</strong><span>CRM, ERP, mail og kalender, der passer sammen</span></a>
-              <a href="data-cleaning"><strong>Datarensning</strong><span>Fritekst, dubletter og gamle data ryddet op</span></a>
+              <a href="process-analysis"><strong>Procesanalyse</strong><span>To dage hos jer og en kort rapport</span></a>
+              <a href="sales-and-quotes"><strong>Salg og tilbud</strong><span>Hurtigere tilbud, opfølgning og et CRM i orden</span></a>
+              <a href="data-and-systems"><strong>Data og systemer</strong><span>Systemer, der taler sammen, og data, I kan stole på</span></a>
+              <a href="maskinlaering"><strong>Maskinlæring</strong><span>AI-projekter sammen med jeres udviklere</span></a>
               <a class="dd-all" href="services">Alle ydelser <span aria-hidden="true">→</span></a>
             </div>
-            <a class="dd-feature" href="method">
+            <a class="dd-feature" href="duplicate-customers">
               <span class="dd-art grain" aria-hidden="true">
-                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><g fill="none" stroke="#141413" stroke-width="1.6"><path d="M44 20H58V60H76M106 60H120V100H134"/></g><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="76" y="52" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="134" y="92" width="30" height="16" rx="3" fill="#D97757" stroke="#D97757"/><circle cx="184" cy="100" r="5" fill="#141413"/><path d="M164 100H179" stroke="#141413" stroke-width="1.6"/></svg>
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#E3DACC"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.4"><rect x="30" y="34" width="56" height="52" rx="4"/><rect x="114" y="34" width="56" height="52" rx="4"/></g><g stroke="#141413" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"><path d="M40 48H76M40 58H70M40 68H62M124 48H160M124 58H154M124 68H146"/></g><path d="M86 60H114" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="100" cy="60" r="7" fill="#D97757"/></svg>
               </span>
-              <strong>lanes-metoden</strong>
-              <span>To dage, to swimlanes, ét estimat <span aria-hidden="true">→</span></span>
+              <strong>150.000 dubletter fundet</strong>
+              <span>Case · Blandt 2,8 millioner kunder <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -173,7 +142,7 @@
 
       <div class="nav-right">
         <a class="pill pill-lang" href="../industries" lang="en" hreflang="en" aria-label="English version">EN</a>
-        <a class="pill" href="articles">Artikler</a>
+        <a class="pill" href="articles">Artikler &amp; cases</a>
         <a class="pill pill-dark" href="#contact">Book et opkald</a>
         <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Åbn menu">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
@@ -186,7 +155,7 @@
         <a href="services">Ydelser</a>
         <a href="industries">Brancher</a>
         <a href="about">Om</a>
-        <a href="articles">Artikler</a>
+        <a href="articles">Artikler &amp; cases</a>
         <a href="#contact">Book et opkald</a>
         <a href="../industries" lang="en" hreflang="en">English</a>
       </div>
@@ -195,89 +164,118 @@
 
   <main id="main">
 
-    <section class="article-hero svc-hero" style="--svc-bg: #E3DACC">
-      <svg class="svc-hero-art" viewBox="0 0 840 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g stroke="#141413" stroke-width="2" stroke-linejoin="round">
-          <rect x="330" y="150" width="180" height="150" rx="8" fill="#FAF9F5"/>
-          <rect x="530" y="150" width="180" height="150" rx="8" fill="#BCD1CA"/>
-          <rect x="330" y="320" width="180" height="150" rx="8" fill="#E3DACC"/>
-          <rect x="530" y="320" width="180" height="150" rx="8" fill="#FAF9F5"/>
-          <g fill="none">
-            <path d="M360 270V220L395 200V220L430 200V220L465 200V270Z"/><path d="M360 270H480"/>
-            <path d="M570 270V185H670M570 185L590 178M650 185V205"/><path d="M600 270V235H660V270"/>
-            <path d="M360 440V370H480V440"/><path d="M360 395H480M360 418H480M400 370V440M440 370V440" stroke-opacity=".45"/>
-            <path d="M560 440V380H610V350H680" stroke-linecap="round"/><rect x="660" y="338" width="30" height="24" rx="4" fill="#E3DACC"/>
-          </g>
+    <section class="wrap articles-head">
+      <h1 class="statement"><strong>Brancher.</strong> Arbejdet ligner hinanden. Flaskehalsene gør ikke.</h1>
+    </section>
+
+    <section class="wrap svc-then ind-then">
+      <div class="svc-cards ind-cards">
+        <a class="svc-card" href="manufacturing" id="manufacturing">
+          <span class="svc-card-top" style="background:#E3DACC" aria-hidden="true"><svg class="svc-card-art" viewBox="0 0 840 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round">
+          <path d="M300 470V300L380 250V300L460 250V300L540 250V300L620 250V470Z" fill="#FAF9F5"/>
+          <path d="M650 470V180H690V470" fill="#FAF9F5"/>
+          <path d="M260 470H760"/>
+          <rect x="330" y="380" width="44" height="90" fill="#BCD1CA"/>
+          <rect x="400" y="340" width="60" height="40" fill="#E3DACC"/><rect x="490" y="340" width="60" height="40" fill="#E3DACC"/>
         </g>
-        <circle cx="690" cy="450" r="18" fill="#D97757"/>
-        <path d="M682 450l6 6 11-13" fill="none" stroke="#FAF9F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div class="article-hero-inner wrap">
-        <p class="kicker">Brancher</p>
-        <h1 class="stagger">
-          <span>Brancher, vi</span>
-          <span>arbejder med.</span>
-        </h1>
-        <nav class="toc toc-hero" aria-label="Indhold">
-          <ol><li><a href="#manufacturing"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">Produktion</span></a></li><li><a href="#construction"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">Byggeri</span></a></li><li><a href="#wholesale"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Grossister og distributører</span></a></li><li><a href="#installers"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Installatører</span></a></li><li><a href="#other"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Står jeres branche ikke her?</span></a></li><li><a href="#faq"><span class="n">6</span><span class="leader" aria-hidden="true"></span><span class="t">Spørgsmål</span></a></li></ol>
-        </nav>
+        <g transform="translate(560 120) rotate(6)">
+          <rect width="170" height="210" rx="4" fill="#FAF9F5" stroke="#141413" stroke-width="2"/>
+          <path d="M22 40H130M22 66H148M22 92H110M22 118H140M22 144H96" stroke="#141413" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="132" cy="176" r="18" fill="#D97757"/>
+          <path d="M124 176l6 6 11-13" fill="none" stroke="#FAF9F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg></span>
+          <span class="svc-card-body">
+            <strong class="svc-card-title">Produktion</strong>
+            <span class="svc-card-promise">Forespørgsler uden mål, udbud og ordrer, der tastes i hånden.</span>
+            <span class="svc-card-quote">“Kun én kan regne tilbuddene.”</span>
+            <span class="svc-card-more">Læs mere <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="svc-card" href="construction" id="construction">
+          <span class="svc-card-top" style="background:#EBCECE" aria-hidden="true"><svg class="svc-card-art" viewBox="0 0 840 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round">
+          <path d="M330 470V170M330 190H640M330 190L380 170M600 190V250" />
+          <path d="M318 470H342M330 230L360 190M330 280L360 230M330 330L360 280" stroke-opacity=".5"/>
+          <rect x="580" y="250" width="40" height="34" fill="#E3DACC"/>
+          <path d="M420 470V340H560V470" fill="#FAF9F5"/>
+          <path d="M420 380H560M420 420H560M466 340V470M512 340V470" stroke-opacity=".45"/>
+          <path d="M260 470H760"/>
+        </g>
+        <g transform="translate(590 300) rotate(-5)">
+          <rect width="150" height="190" rx="4" fill="#FAF9F5" stroke="#141413" stroke-width="2"/>
+          <path d="M20 36H118M20 60H130M20 84H96M20 108H124" stroke="#141413" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+          <rect x="16" y="124" width="112" height="16" rx="3" fill="#D97757" fill-opacity=".35"/>
+          <circle cx="116" cy="164" r="16" fill="#D97757"/>
+          <path d="M109 164l5 5 10-12" fill="none" stroke="#FAF9F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg></span>
+          <span class="svc-card-body">
+            <strong class="svc-card-title">Byggeri</strong>
+            <span class="svc-card-promise">Udbud, regneark og underentreprenører, der skal spørges først.</span>
+            <span class="svc-card-quote">“Fristen er fredag, og udbuddet er 400 sider.”</span>
+            <span class="svc-card-more">Læs mere <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="svc-card" href="wholesale" id="wholesale">
+          <span class="svc-card-top" style="background:#BCD1CA" aria-hidden="true"><svg class="svc-card-art" viewBox="0 0 840 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round">
+          <path d="M300 470V250H660V470" fill="#FAF9F5"/>
+          <path d="M320 470V300H640V470" />
+          <path d="M320 350H640M320 410H640" stroke-opacity=".45"/>
+          <rect x="340" y="310" width="50" height="40" fill="#E3DACC"/><rect x="400" y="310" width="50" height="40" fill="#E3DACC"/><rect x="520" y="310" width="50" height="40" fill="#BCD1CA"/>
+          <rect x="360" y="370" width="50" height="40" fill="#E3DACC"/><rect x="470" y="370" width="50" height="40" fill="#BCD1CA"/><rect x="580" y="370" width="50" height="40" fill="#E3DACC"/>
+          <rect x="340" y="430" width="50" height="40" fill="#BCD1CA"/><rect x="500" y="430" width="50" height="40" fill="#E3DACC"/>
+          <path d="M260 470H760"/>
+        </g>
+        <g transform="translate(560 120) rotate(6)">
+          <rect width="170" height="150" rx="4" fill="#FAF9F5" stroke="#141413" stroke-width="2"/>
+          <path d="M0 0L85 70L170 0" fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="140" cy="122" r="18" fill="#D97757"/>
+          <path d="M132 122l6 6 11-13" fill="none" stroke="#FAF9F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg></span>
+          <span class="svc-card-body">
+            <strong class="svc-card-title">Grossister og distributører</strong>
+            <span class="svc-card-promise">Ordrer fra mail og PDF, kundepriser og varedata i flere kanaler.</span>
+            <span class="svc-card-quote">“De samme spørgsmål om pris og lager hver dag.”</span>
+            <span class="svc-card-more">Læs mere <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="svc-card" href="installers" id="installers">
+          <span class="svc-card-top" style="background:#CBCADB" aria-hidden="true"><svg class="svc-card-art" viewBox="0 0 840 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M260 470H760"/>
+          <path d="M320 470V330H380V250H520" stroke-width="10" stroke="#BCD1CA"/>
+          <path d="M320 470V330H380V250H520" />
+          <rect x="520" y="226" width="60" height="48" rx="6" fill="#E3DACC"/>
+          <circle cx="440" cy="250" r="14" fill="#FAF9F5"/><path d="M440 238V262"/>
+          <path d="M420 470V380H500V470" fill="#FAF9F5"/>
+          <path d="M440 400H480M440 420H470"/>
+        </g>
+        <g transform="translate(590 290) rotate(5)">
+          <rect width="150" height="190" rx="4" fill="#FAF9F5" stroke="#141413" stroke-width="2"/>
+          <path d="M20 36H118M20 60H130M20 84H96M20 108H124" stroke="#141413" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="116" cy="158" r="16" fill="#D97757"/>
+          <path d="M109 158l5 5 10-12" fill="none" stroke="#FAF9F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg></span>
+          <span class="svc-card-body">
+            <strong class="svc-card-title">Installatører</strong>
+            <span class="svc-card-promise">Forespørgsler uden billeder, standardtilbud og sager, der mangler timer.</span>
+            <span class="svc-card-quote">“Vi kan ikke fakturere, før timerne er på plads.”</span>
+            <span class="svc-card-more">Læs mere <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
       </div>
     </section>
 
-    <div class="wrap article-grid">
-      <aside class="article-side">
-        <nav class="side-toc" aria-label="På denne side"><a href="#manufacturing">Produktion</a><a href="#construction">Byggeri</a><a href="#wholesale">Grossister og distributører</a><a href="#installers">Installatører</a><a href="#other">Står jeres branche ikke her?</a><a href="#faq">Spørgsmål</a></nav>
-      </aside>
-
-      <article class="prose">
-        <p class="prose-lede">Vi automatiserer kontorarbejdet i B2B-virksomheder: forespørgsler, tilbud, ordrer og de data, det hele kører på. Opgaverne ligner hinanden på tværs af brancher, men hver branche har sine egne flaskehalse. Her er dem, vi oftest møder.</p>
-        <section id="manufacturing">
-          <h2><span class="h-num">1</span> Produktion</h2>
-          <p>Forespørgsler, der mangler mål og materiale, tilbud, som kun én kan regne, udbud på hundredvis af sider og ordrer, der bliver tastet ind i ERP-systemet i hånden.</p>
-          <p><a href="manufacturing">Automatisering for produktionsvirksomheder <span aria-hidden="true">→</span></a></p>
-        </section>
-        <section id="construction">
-          <h2><span class="h-num">2</span> Byggeri</h2>
-          <p>Udbudsmateriale, der skal læses, tilbud, der bliver regnet i regneark, og underentreprenører, der skal spørges, før tilbuddet kan gå ud inden fristen.</p>
-          <p><a href="construction">Automatisering for byggebranchen <span aria-hidden="true">→</span></a></p>
-        </section>
-        <section id="wholesale">
-          <h2><span class="h-num">3</span> Grossister og distributører</h2>
-          <p>Ordrer fra mail og PDF, de samme spørgsmål om pris og lager hver dag, kundespecifikke priser og varedata, der skal holdes ens i flere kanaler.</p>
-          <p><a href="wholesale">Automatisering for grossister og distributører <span aria-hidden="true">→</span></a></p>
-        </section>
-        <section id="installers">
-          <h2><span class="h-num">4</span> Installatører</h2>
-          <p>Forespørgsler uden billeder og mål, tilbud på standardopgaver, udbud fra hovedentreprenører og sager, der ikke kan faktureres, fordi timer og materialer mangler.</p>
-          <p><a href="installers">Automatisering for installatører <span aria-hidden="true">→</span></a></p>
-        </section>
-        <section id="other">
-          <h2><span class="h-num">5</span> Står jeres branche ikke her?</h2>
-          <p>Så ring alligevel. Det er det samme slags arbejde, vi ser igen og igen: en forespørgsel skal besvares, en pris skal regnes, og oplysninger skal flyttes fra ét system til et andet. Er vi ikke de rette, siger vi det hurtigt.</p>
-          <p>Se også <a href="services">alle ydelser</a> og <a href="articles#cases">casene</a>.</p>
-        </section>
-        <section id="faq">
-          <h2><span class="h-num">6</span> Spørgsmål</h2>
-          <div class="faq">
-            <details>
-              <summary>Arbejder I kun med de fire brancher?</summary>
-              <p>Nej. Det er dem, vi oftest møder, men opgaverne går igen i mange B2B-virksomheder. Står jeres branche ikke her, så ring alligevel.</p>
-            </details>
-            <details>
-              <summary>Hvor arbejder I?</summary>
-              <p>Vi sidder i Aalborg og arbejder mest i Nord- og Midtjylland. Analysen foregår hos jer, så resten af landet kan sagtens lade sig gøre.</p>
-            </details>
-            <details>
-              <summary>Hvad koster det?</summary>
-              <p>Vi starter med en procesanalyse til fast pris, der er beskrevet på <a href="method">metodesiden</a>. Derefter fastlægger vi pris og omfang ud fra tidsestimatet, så I kender gevinsten, før I beslutter jer.</p>
-            </details>
-          </div>
-        </section>
-      </article>
-    </div>
-
     <section class="wrap section contact" id="contact">
-      <p class="statement"><strong>Bruger jeres team dagene på opgaver, der burde klare sig selv?</strong> Det kan vi gøre noget ved.</p>
+      <div class="contact-head">
+        <h2 class="contact-title">Står jeres branche ikke her?</h2>
+        <p class="contact-lede">Fortæl os om jeres problem, så siger vi ærligt, om vi er de rette.</p>
+      </div>
       <!-- contact-form:start -->
       <div class="contact-box">
         <aside class="contact-who">
@@ -297,7 +295,7 @@
               <p class="step-bars"><span class="sr-only">1 af 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
               <h3 class="step-q" id="cf-step1-q">Hvad tager for lang tid hos jer?</h3>
               <div class="field">
-                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="For eksempel: et tilbud tager to dage, fordi priserne ligger i ét regneark."></textarea>
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="Et tilbud tager to dage, fordi priserne ligger i ét regneark."></textarea>
                 <p class="step-note" id="cf-message-note">Helt kort. Vi tager resten på opkaldet.</p>
                 <p class="field-error" id="cf-message-error"></p>
               </div>
@@ -372,7 +370,6 @@
         </div>
       </div>
       <!-- contact-form:end -->
-      <nav aria-label="Ydelser" style="margin-top:56px"><p style="font:600 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px">Ydelser</p><ul class="checks"><li><a href="crm-erp-integration">Data og integrationer</a></li><li><a href="method">To dages procesanalyse</a></li><li><a href="sales-automation">Salgsautomatisering</a></li><li><a href="ai-sales-assistants">AI-assistenter til salg</a></li><li><a href="quote-automation">Tilbud</a></li><li><a href="data-cleaning">Datarensning</a></li></ul></nav>
     </section>
   </main>
 
@@ -383,7 +380,7 @@
         <nav class="sf-nav" aria-label="Sidefod">
           <a href="services">Ydelser</a>
           <a href="method">Metode</a>
-          <a href="articles">Artikler</a>
+          <a href="articles">Artikler &amp; cases</a>
           <a href="videoer">Videoer</a>
           <a href="#contact">Kontakt</a>
         </nav>
@@ -395,7 +392,7 @@
     </div>
   </footer>
 
-  <script src="../main.js?v=37"></script>
+  <script src="../main.js?v=38"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

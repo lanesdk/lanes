@@ -88,7 +88,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=77" />
+  <link rel="stylesheet" href="styles.css?v=82" />
 </head>
 <body class="page-article">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,19 +102,18 @@
           </button>
           <div class="dd-panel" id="dd-services" hidden>
             <div class="dd-list">
-              <a href="sales-automation"><strong>Sales automation</strong><span>Routing, follow-up and CRM hygiene</span></a>
-              <a href="ai-sales-assistants"><strong>AI sales assistants</strong><span>Research, call prep and first drafts</span></a>
-              <a href="quote-automation"><strong>Quotes and proposals</strong><span>Priced proposals the same day</span></a>
-              <a href="crm-erp-integration"><strong>Data and integrations</strong><span>CRM, ERP, email and calendar in sync</span></a>
-              <a href="data-cleaning"><strong>Data cleaning</strong><span>Free text, duplicates and old records cleaned up</span></a>
+              <a href="process-analysis"><strong>Process analysis</strong><span>Two days on site and a short report</span></a>
+              <a href="sales-and-quotes"><strong>Sales and quotes</strong><span>Faster quotes, follow-up and a tidy CRM</span></a>
+              <a href="data-and-systems"><strong>Data and systems</strong><span>Systems that talk to each other, and data you can trust</span></a>
+              <a href="machine-learning"><strong>Machine learning</strong><span>AI projects with your developers</span></a>
               <a class="dd-all" href="services">All services <span aria-hidden="true">→</span></a>
             </div>
-            <a class="dd-feature" href="method">
+            <a class="dd-feature" href="duplicate-customers">
               <span class="dd-art grain" aria-hidden="true">
-                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><g fill="none" stroke="#141413" stroke-width="1.6"><path d="M44 20H58V60H76M106 60H120V100H134"/></g><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="76" y="52" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="134" y="92" width="30" height="16" rx="3" fill="#D97757" stroke="#D97757"/><circle cx="184" cy="100" r="5" fill="#141413"/><path d="M164 100H179" stroke="#141413" stroke-width="1.6"/></svg>
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#E3DACC"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.4"><rect x="30" y="34" width="56" height="52" rx="4"/><rect x="114" y="34" width="56" height="52" rx="4"/></g><g stroke="#141413" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"><path d="M40 48H76M40 58H70M40 68H62M124 48H160M124 58H154M124 68H146"/></g><path d="M86 60H114" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="100" cy="60" r="7" fill="#D97757"/></svg>
               </span>
-              <strong>The lanes method</strong>
-              <span>Two days, two swimlanes, one estimate <span aria-hidden="true">→</span></span>
+              <strong>150,000 duplicates found</strong>
+              <span>Case · Among 2.8 million customers <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -142,7 +141,7 @@
 
       <div class="nav-right">
         <a class="pill pill-lang" href="da/missing-information" lang="da" hreflang="da" aria-label="Dansk version">DA</a>
-        <a class="pill" href="articles">Articles</a>
+        <a class="pill" href="articles">Articles &amp; cases</a>
         <a class="pill pill-dark" href="#contact">Book a call</a>
         <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
@@ -155,7 +154,7 @@
         <a href="services">Services</a>
         <a href="industries">Industries</a>
         <a href="about">About</a>
-        <a href="articles">Articles</a>
+        <a href="articles">Articles &amp; cases</a>
         <a href="#contact">Book a call</a>
         <a href="da/missing-information" lang="da" hreflang="da">Dansk</a>
       </div>
@@ -229,8 +228,8 @@
       <article class="prose">
         <section id="introduction">
           <h2 class="sr-only">Why does it take days to answer a new request?</h2>
-          <p class="prose-lede">A maker of B2B machines builds most of what it sells to order. Before it can give a price, it needs the height, width, maximum weight, colour and where the machine will be used, and some product types need more questions than that. Most requests arrived as a short email saying the customer needed a particular base product, with very little of that information.</p>
-          <p>So before there could be a price, someone had to ask. The company has sales offices in four countries and customers all over the world, and it often took days before the questions went out.</p>
+          <p class="prose-lede">A maker of B2B machines builds most of what it sells to order. Before it can give a price, it needs the height, width, maximum weight, colour and use, and some products need more. But most requests were a short email saying the customer needed a particular base product.</p>
+          <p>So before there could be a price, someone had to ask. With sales offices in four countries and customers all over the world, it often took days before the questions went out.</p>
           <figure class="prose-figure" data-anim>
             <div class="figure-art grain">
               <svg viewBox="0 0 860 480" role="img" aria-label="Infographic: a typical request is a short email about two standard models for a warehouse. Of what the company needs before a price, only where it will be used is there. Height, width, max. weight, colour and product-type questions are missing. Before, it took 2 to 3 days for the customer to get the first questions. After, they go out straight away."><rect width="860" height="480" fill="#E3DACC"/><rect x="30" y="34" width="370" height="230" rx="8" fill="#FAF9F5" stroke="#141413" stroke-width="1.5"/><path d="M30 80H400" stroke="#141413" stroke-opacity=".2"/><circle cx="54" cy="57" r="10" fill="#E3DACC"/><text x="74" y="62" font-family="Figtree, sans-serif" font-size="14" font-weight="600" fill="#141413">Enquiry</text><text x="54" y="116" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#141413">Hi,</text><text x="54" y="144" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#141413">We need two of your</text><text x="54" y="172" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#141413">standard models for our warehouse.</text><text x="54" y="200" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#141413">Could you send a price?</text><text x="450" y="50" font-family="Figtree, sans-serif" font-size="12.5" font-weight="600" letter-spacing=".08em" fill="#3D3D3A">WHAT WE NEED BEFORE A PRICE</text><g class="a-fade" style="--d:0.50s"><rect x="450" y="68" width="22" height="22" rx="4" fill="#FAF9F5" stroke="#C6613F" stroke-width="1.6"/><path d="M457 75l8 8M465 75l-8 8" stroke="#C6613F" stroke-width="1.8"/><text x="484" y="84" font-family="Figtree, sans-serif" font-size="15" fill="#5E5D59">Height</text></g><g class="a-fade" style="--d:0.65s"><rect x="450" y="102" width="22" height="22" rx="4" fill="#FAF9F5" stroke="#C6613F" stroke-width="1.6"/><path d="M457 109l8 8M465 109l-8 8" stroke="#C6613F" stroke-width="1.8"/><text x="484" y="118" font-family="Figtree, sans-serif" font-size="15" fill="#5E5D59">Width</text></g><g class="a-fade" style="--d:0.80s"><rect x="450" y="136" width="22" height="22" rx="4" fill="#FAF9F5" stroke="#C6613F" stroke-width="1.6"/><path d="M457 143l8 8M465 143l-8 8" stroke="#C6613F" stroke-width="1.8"/><text x="484" y="152" font-family="Figtree, sans-serif" font-size="15" fill="#5E5D59">Max. weight</text></g><g class="a-fade" style="--d:0.95s"><rect x="450" y="170" width="22" height="22" rx="4" fill="#FAF9F5" stroke="#C6613F" stroke-width="1.6"/><path d="M457 177l8 8M465 177l-8 8" stroke="#C6613F" stroke-width="1.8"/><text x="484" y="186" font-family="Figtree, sans-serif" font-size="15" fill="#5E5D59">Colour</text></g><g class="a-fade" style="--d:1.10s"><rect x="450" y="204" width="22" height="22" rx="4" fill="#141413"/><path d="M456 215l4 4l7-8" fill="none" stroke="#FAF9F5" stroke-width="2"/><text x="484" y="220" font-family="Figtree, sans-serif" font-size="15" fill="#141413">Where it will be used</text></g><g class="a-fade" style="--d:1.25s"><rect x="450" y="238" width="22" height="22" rx="4" fill="#FAF9F5" stroke="#C6613F" stroke-width="1.6"/><path d="M457 245l8 8M465 245l-8 8" stroke="#C6613F" stroke-width="1.8"/><text x="484" y="254" font-family="Figtree, sans-serif" font-size="15" fill="#5E5D59">Questions for the product type</text></g><path d="M30 296H830" stroke="#141413" stroke-opacity=".2"/><text x="30" y="322" font-family="Figtree, sans-serif" font-size="12.5" font-weight="600" letter-spacing=".08em" fill="#3D3D3A">TIME UNTIL THE CUSTOMER GETS THE FIRST QUESTIONS</text><rect class="a-grow" style="--d:1.60s" x="30" y="338" width="146" height="30" fill="#141413" fill-opacity="1"/><text class="a-fade" style="--d:1.90s" x="40" y="358" font-family="Figtree, sans-serif" font-size="13" fill="#FAF9F5">Fri</text><rect class="a-grow" style="--d:1.95s" x="180" y="338" width="146" height="30" fill="#141413" fill-opacity="1"/><text class="a-fade" style="--d:2.25s" x="190" y="358" font-family="Figtree, sans-serif" font-size="13" fill="#FAF9F5">Sat</text><rect class="a-grow" style="--d:2.30s" x="330" y="338" width="146" height="30" fill="#141413" fill-opacity="1"/><text class="a-fade" style="--d:2.60s" x="340" y="358" font-family="Figtree, sans-serif" font-size="13" fill="#FAF9F5">Sun</text><rect class="a-grow" style="--d:2.65s" x="480" y="338" width="146" height="30" fill="#141413" fill-opacity="0.35"/><text class="a-fade" style="--d:2.95s" x="490" y="358" font-family="Figtree, sans-serif" font-size="13" fill="#FAF9F5">Mon</text><text x="30" y="390" font-family="Figtree, sans-serif" font-size="14" fill="#141413">Before: 2–3 days</text><rect class="a-pop" style="--d:3.3s" x="30" y="408" width="10" height="30" fill="#C6613F"/><text x="30" y="460" font-family="Figtree, sans-serif" font-size="14" fill="#141413">After: straight away</text></svg>
@@ -245,8 +244,8 @@
         <section id="how-it-ran">
           <h2><span class="h-num">2</span> Everything went through the sales manager</h2>
           <p>Every new request went to the sales manager, who read it and forwarded it to the salesperson who had that market. The email didn’t always say where the customer was from, so the sales manager had to work that out.</p>
-          <p>If an email arrived on Friday afternoon, it sat in the inbox all weekend. If the sales manager was busy, it sat there longer. Sometimes it landed in the inbox for the wrong country and stayed there until someone forwarded it.</p>
-          <p>When it reached the right salesperson, they wrote back asking for sizes, weight, colour and use. The customer often answered only part of it, and then they had to ask again.</p>
+          <p>If an email arrived on Friday afternoon, it sat there all weekend. If the sales manager was busy, it sat longer. Sometimes it landed in the wrong country’s inbox and stayed there.</p>
+          <p>When it reached the right salesperson, they asked for sizes, weight, colour and use. The customer often answered only part of it, and then they had to ask again.</p>
           <figure class="prose-figure" data-anim>
             <div class="figure-art grain">
               <svg viewBox="0 0 860 298" role="img" aria-label="Swimlane of the process before: the customer sends a short email. The sales manager reads it, finds the market and forwards it to a salesperson. The salesperson asks for sizes and colour, the customer answers some of it, the salesperson asks again, and only then starts on the quote.">
@@ -289,15 +288,15 @@
 
         <section id="where-time-went">
           <h2><span class="h-num">3</span> Two to three days before the first questions</h2>
-          <p>The work itself took a few minutes. The time went on waiting for the sales manager to read the email, for it to get out of the wrong inbox, and for the customer to answer each round of questions. It could take 2 to 3 days before the customer got the first questions at all.</p>
+          <p>The work itself took a few minutes. The time went on waiting: for the sales manager, for the email to get out of the wrong inbox, and for the customer to answer each round of questions. It could take 2 to 3 days before the customer got the first questions.</p>
           <p>Meanwhile the customer was waiting for a price. I’ve written about <a href="the-first-hour">why the first hour matters most</a> when a new customer gets in touch.</p>
         </section>
 
         <section id="with-an-app">
           <h2><span class="h-num">4</span> The questions go out straight away</h2>
-          <p>The solution was a web app connected to the inbox. When a new request came in, an AI model read the email and worked out which market and language it came from, and what the customer had already told them.</p>
-          <p>A decision model with fixed rules then decided whether anything was missing. If it was, the customer got an email straight away with the questions that fit the product type. The questions were fixed texts the company had written itself, in each of the languages it works in.</p>
-          <p>If everything was there, the request went straight to the salesperson who had the market, both across the countries and inside each office. The sales manager no longer had to hand out the requests.</p>
+          <p>The solution was a web app connected to the inbox. When a new request came in, an AI model read the email and found the market, the language and what the customer had already told them.</p>
+          <p>Fixed rules then decided whether anything was missing. If it was, the customer got an email straight away with the questions that fit the product type. The questions were fixed texts the company had written itself, in each language.</p>
+          <p>If everything was there, the request went straight to the salesperson who had the market, across countries and inside each office. The sales manager no longer had to hand anything out.</p>
           <figure class="prose-figure" data-anim>
             <div class="figure-art grain">
               <svg viewBox="0 0 860 330" role="img" aria-label="Flowchart of the process with the web app: a new email arrives, and AI reads the market, language and sizes. The web app checks whether anything is missing. If not, the request goes straight to the right salesperson, who starts on the quote. If something is missing, fixed questions go out in the customer's language, the customer replies, and the reply is checked again.">
@@ -331,8 +330,8 @@
 
         <section id="rollout">
           <h2><span class="h-num">5</span> The sales manager approved at first</h2>
-          <p>At first, the questions weren’t sent automatically. The sales manager checked each email before it went to the customer. Once it had run for a while and the questions were right, it was switched over to send automatically.</p>
-          <p>AI is only used to read the email. What is missing, and what the customer is told, is decided by rules and by texts the company wrote itself. That gives them full control over what is sent, in every language. I’ve written more about <a href="when-ai-is-the-wrong-tool">when AI is the wrong tool</a>.</p>
+          <p>At first, nothing was sent automatically. The sales manager checked each email before it went out. Once it had run for a while and the questions were right, it was switched to automatic.</p>
+          <p>AI only reads the email. What is missing, and what the customer is told, is decided by rules and texts the company wrote itself. So they have full control over what is sent, in every language. The less AI, the better. I’ve written more about <a href="when-ai-is-the-wrong-tool">when AI is the wrong tool</a>.</p>
         </section>
       </article>
     </div>
@@ -362,7 +361,7 @@
               <p class="step-bars"><span class="sr-only">1 of 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
               <h3 class="step-q" id="cf-step1-q">What takes too long for you?</h3>
               <div class="field">
-                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="For example: quotes take two days because pricing lives in one spreadsheet."></textarea>
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="Quotes take two days because pricing lives in one spreadsheet."></textarea>
                 <p class="step-note" id="cf-message-note">A line or two is plenty. We’ll cover the rest on the call.</p>
                 <p class="field-error" id="cf-message-error"></p>
               </div>
@@ -453,7 +452,7 @@
         <nav class="sf-nav" aria-label="Footer">
           <a href="services">Services</a>
           <a href="method">Method</a>
-          <a href="articles">Articles</a>
+          <a href="articles">Articles &amp; cases</a>
           <a href="#contact">Contact</a>
         </nav>
       </div>
@@ -464,7 +463,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=37"></script>
+  <script src="main.js?v=38"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
     <script>
       (function () {

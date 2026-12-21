@@ -88,7 +88,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=77" />
+  <link rel="stylesheet" href="styles.css?v=82" />
 </head>
 <body class="page-article">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,19 +102,18 @@
           </button>
           <div class="dd-panel" id="dd-services" hidden>
             <div class="dd-list">
-              <a href="sales-automation"><strong>Sales automation</strong><span>Routing, follow-up and CRM hygiene</span></a>
-              <a href="ai-sales-assistants"><strong>AI sales assistants</strong><span>Research, call prep and first drafts</span></a>
-              <a href="quote-automation"><strong>Quotes and proposals</strong><span>Priced proposals the same day</span></a>
-              <a href="crm-erp-integration"><strong>Data and integrations</strong><span>CRM, ERP, email and calendar in sync</span></a>
-              <a href="data-cleaning"><strong>Data cleaning</strong><span>Free text, duplicates and old records cleaned up</span></a>
+              <a href="process-analysis"><strong>Process analysis</strong><span>Two days on site and a short report</span></a>
+              <a href="sales-and-quotes"><strong>Sales and quotes</strong><span>Faster quotes, follow-up and a tidy CRM</span></a>
+              <a href="data-and-systems"><strong>Data and systems</strong><span>Systems that talk to each other, and data you can trust</span></a>
+              <a href="machine-learning"><strong>Machine learning</strong><span>AI projects with your developers</span></a>
               <a class="dd-all" href="services">All services <span aria-hidden="true">→</span></a>
             </div>
-            <a class="dd-feature" href="method">
+            <a class="dd-feature" href="duplicate-customers">
               <span class="dd-art grain" aria-hidden="true">
-                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><g fill="none" stroke="#141413" stroke-width="1.6"><path d="M44 20H58V60H76M106 60H120V100H134"/></g><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="76" y="52" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="134" y="92" width="30" height="16" rx="3" fill="#D97757" stroke="#D97757"/><circle cx="184" cy="100" r="5" fill="#141413"/><path d="M164 100H179" stroke="#141413" stroke-width="1.6"/></svg>
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#E3DACC"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.4"><rect x="30" y="34" width="56" height="52" rx="4"/><rect x="114" y="34" width="56" height="52" rx="4"/></g><g stroke="#141413" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"><path d="M40 48H76M40 58H70M40 68H62M124 48H160M124 58H154M124 68H146"/></g><path d="M86 60H114" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="100" cy="60" r="7" fill="#D97757"/></svg>
               </span>
-              <strong>The lanes method</strong>
-              <span>Two days, two swimlanes, one estimate <span aria-hidden="true">→</span></span>
+              <strong>150,000 duplicates found</strong>
+              <span>Case · Among 2.8 million customers <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -142,7 +141,7 @@
 
       <div class="nav-right">
         <a class="pill pill-lang" href="da/when-ai-is-the-wrong-tool" lang="da" hreflang="da" aria-label="Dansk version">DA</a>
-        <a class="pill" href="articles">Articles</a>
+        <a class="pill" href="articles">Articles &amp; cases</a>
         <a class="pill pill-dark" href="#contact">Book a call</a>
         <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
@@ -155,7 +154,7 @@
         <a href="services">Services</a>
         <a href="industries">Industries</a>
         <a href="about">About</a>
-        <a href="articles">Articles</a>
+        <a href="articles">Articles &amp; cases</a>
         <a href="#contact">Book a call</a>
         <a href="da/when-ai-is-the-wrong-tool" lang="da" hreflang="da">Dansk</a>
       </div>
@@ -232,15 +231,15 @@
         <section id="introduction">
           <h2 class="sr-only">When is AI the wrong tool in sales?</h2>
           <p class="prose-lede">Fixing the process is always better than adding AI. Put AI on top of a messy process, and you just get the mess faster.</p>
-          <div class="callout"><p class="callout-title">In short</p><p>Whenever you can write the rule down and a mistake costs money or trust: pricing, discounts, lead routing, order entry, approvals and follow-up schedules. AI earns its place reading messy language, summarising and drafting. My rule of thumb is AI reads, rules decide, people approve.</p></div>
-          <p>Right now almost every tool a small sales team buys comes with AI built in, and almost every consultant suggests a chatbot, an agent or a copilot as the answer. Some of those are useful. Many are an expensive way of doing what a simple rule would do better.</p>
-          <p>I work with AI every day, and I still build most of my solutions without it. This is how I decide where it belongs, and where it doesn’t.</p>
+          <div class="callout"><p class="callout-title">In short</p><p>If you can write the rule down and a mistake costs money or trust, it should be a rule. That covers pricing, discounts, lead routing, order entry, approvals and follow-up. AI earns its place reading messy language, summarising and drafting. AI reads, rules decide, people approve.</p></div>
+          <p>Almost every tool comes with AI built in today, and most consultants suggest a chatbot, an agent or a copilot. Some of them are useful. Many are an expensive way of doing what a simple rule does better.</p>
+          <p>I work with AI every day, and I still build most things without it. The less AI, the better. This is how I decide where it belongs.</p>
         </section>
 
         <section id="predictable">
           <h2><span class="h-num">2</span> Why does predictable beat clever?</h2>
           <p>A fixed process gives the same answer to the same input, every time. If a customer orders 40 units and your price list says 8% off from 25 units, the rule gives 8% off, on a quiet Monday and on the busiest day of the year alike.</p>
-          <p>An AI model gives the most likely answer. Most of the time that’s the right one. But “most of the time” is a very different promise from “every time”, and in a sales process the difference shows up as a wrong discount on a quote, an order booked to the wrong customer or a lead sent to someone on holiday.</p>
+          <p>An AI model gives the most likely answer. Usually that’s the right one. But “usually” is not “every time”. In sales the difference shows up as a wrong discount, an order booked to the wrong customer or a lead sent to someone on holiday.</p>
 
           <div class="split-table st-3" role="table" aria-label="A fixed process compared with AI">
             <div class="st-row st-head" role="row"><span role="columnheader"></span><span role="columnheader">A fixed process</span><span role="columnheader">AI</span></div>
@@ -251,13 +250,13 @@
             <div class="st-row" role="row"><span role="cell">Easy for your team to change</span><span role="cell">Yes</span><span role="cell">Not really</span></div>
           </div>
 
-          <p>Google’s own guide for machine learning engineers makes the same point. Its first rule is not to be afraid to launch a product without machine learning (<a href="https://developers.google.com/machine-learning/guides/rules-of-ml" rel="noopener">Google, Rules of Machine Learning</a>).</p>
-          <p>Neither column is better. They’re good at different things, and most of the work is putting each step in the right lane.</p>
+          <p>Google says the same in its guide for machine learning engineers. Rule one: don’t be afraid to launch a product without machine learning (<a href="https://developers.google.com/machine-learning/guides/rules-of-ml" rel="noopener">Google, Rules of Machine Learning</a>).</p>
+          <p>Neither column is better. They’re good at different things, and the job is putting each step in the right lane.</p>
         </section>
 
         <section id="rules">
           <h2><span class="h-num">3</span> Where do rules win?</h2>
-          <p>Anything where you can write the rule down, and where a mistake costs money or trust, should be a fixed process. In small sales teams, that’s most of the work:</p>
+          <p>If you can write the rule down and a mistake costs money or trust, it should be a fixed process. In small sales teams, that’s most of the work:</p>
           <ul class="checks">
             <li><strong>Pricing and discounts.</strong> Your price list and discount rules are already rules. Let them be rules.</li>
             <li><strong>Lead routing.</strong> Region, company size and product decide who gets the lead. No guessing needed.</li>
@@ -265,12 +264,12 @@
             <li><strong>Approvals.</strong> Discounts above a limit go to the manager, every time.</li>
             <li><strong>Follow-up schedules.</strong> A reminder three days after a quote only needs a timer.</li>
           </ul>
-          <p>These are also the steps that are easiest to check and cheapest to run, and the simplest to update when your prices change.</p>
+          <p>These are also the steps that are easiest to check, cheapest to run and simplest to update when prices change.</p>
         </section>
 
         <section id="ai">
           <h2><span class="h-num">4</span> Where does AI earn its place?</h2>
-          <p>AI is excellent at the part rules can’t do: turning messy human language into something structured. That matters in sales, because customers rarely send neat forms. They send emails, PDFs, half-finished spreadsheets and voicemails.</p>
+          <p>AI is good at the part rules can’t do: turning messy language into something structured. Customers rarely send neat forms. They send emails, PDFs, half-finished spreadsheets and voicemails.</p>
           <ul class="checks">
             <li><strong>Reading what came in.</strong> Pulling the products, quantities and delivery date out of an order email.</li>
             <li><strong>Summarising.</strong> Turning a 40-minute call into five lines and three next steps.</li>
@@ -334,9 +333,9 @@
 
         <section id="team">
           <h2><span class="h-num">6</span> What does it mean for your team?</h2>
-          <p>For a small sales team, that means starting with the process, not the tool. Draw how the work moves, find the steps that waste time, and only then decide what each step needs. Usually it’s a rule and sometimes it’s AI, but quite often the answer is to delete a step nobody needed.</p>
-          <p>The solutions that come out of that are less exciting to demo. They’re also cheaper to run, easier for your team to understand and change, and they keep working when nobody is watching them. Most of what I build is boring on purpose.</p>
-          <p>That’s what the two days are for. We draw your process as it is, put every step in the right lane, and estimate the time you’d get back. You can read <a href="method">how the method works</a>.</p>
+          <p>Start with the process, not the tool. Draw how the work moves, find the steps that waste time, and then decide what each step needs. Usually it’s a rule, sometimes it’s AI, and quite often the answer is to delete a step nobody needed.</p>
+          <p>The solutions aren’t exciting to demo. They are cheaper to run, easier for your team to understand and change, and they keep working when nobody is watching. Most of what I build is boring on purpose.</p>
+          <p>That’s what the <a href="process-analysis">process analysis</a> is for. We spend two days with you, document the process and put every step in the right lane. You get a short report with an estimate of the time you’d get back.</p>
         </section>
       </article>
     </div>
@@ -366,7 +365,7 @@
               <p class="step-bars"><span class="sr-only">1 of 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
               <h3 class="step-q" id="cf-step1-q">What takes too long for you?</h3>
               <div class="field">
-                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="For example: quotes take two days because pricing lives in one spreadsheet."></textarea>
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="Quotes take two days because pricing lives in one spreadsheet."></textarea>
                 <p class="step-note" id="cf-message-note">A line or two is plenty. We’ll cover the rest on the call.</p>
                 <p class="field-error" id="cf-message-error"></p>
               </div>
@@ -457,7 +456,7 @@
         <nav class="sf-nav" aria-label="Footer">
           <a href="services">Services</a>
           <a href="method">Method</a>
-          <a href="articles">Articles</a>
+          <a href="articles">Articles &amp; cases</a>
           <a href="#contact">Contact</a>
         </nav>
       </div>
@@ -468,7 +467,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=37"></script>
+  <script src="main.js?v=38"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

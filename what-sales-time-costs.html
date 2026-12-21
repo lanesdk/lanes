@@ -88,7 +88,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=77" />
+  <link rel="stylesheet" href="styles.css?v=82" />
   <style>
     table.split-table { display: block; width: 100%; border-collapse: collapse; }
     table.split-table thead, table.split-table tbody { display: block; }
@@ -125,19 +125,18 @@
           </button>
           <div class="dd-panel" id="dd-services" hidden>
             <div class="dd-list">
-              <a href="sales-automation"><strong>Sales automation</strong><span>Routing, follow-up and CRM hygiene</span></a>
-              <a href="ai-sales-assistants"><strong>AI sales assistants</strong><span>Research, call prep and first drafts</span></a>
-              <a href="quote-automation"><strong>Quotes and proposals</strong><span>Priced proposals the same day</span></a>
-              <a href="crm-erp-integration"><strong>Data and integrations</strong><span>CRM, ERP, email and calendar in sync</span></a>
-              <a href="data-cleaning"><strong>Data cleaning</strong><span>Free text, duplicates and old records cleaned up</span></a>
+              <a href="process-analysis"><strong>Process analysis</strong><span>Two days on site and a short report</span></a>
+              <a href="sales-and-quotes"><strong>Sales and quotes</strong><span>Faster quotes, follow-up and a tidy CRM</span></a>
+              <a href="data-and-systems"><strong>Data and systems</strong><span>Systems that talk to each other, and data you can trust</span></a>
+              <a href="machine-learning"><strong>Machine learning</strong><span>AI projects with your developers</span></a>
               <a class="dd-all" href="services">All services <span aria-hidden="true">→</span></a>
             </div>
-            <a class="dd-feature" href="method">
+            <a class="dd-feature" href="duplicate-customers">
               <span class="dd-art grain" aria-hidden="true">
-                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><g fill="none" stroke="#141413" stroke-width="1.6"><path d="M44 20H58V60H76M106 60H120V100H134"/></g><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="76" y="52" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="134" y="92" width="30" height="16" rx="3" fill="#D97757" stroke="#D97757"/><circle cx="184" cy="100" r="5" fill="#141413"/><path d="M164 100H179" stroke="#141413" stroke-width="1.6"/></svg>
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#E3DACC"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.4"><rect x="30" y="34" width="56" height="52" rx="4"/><rect x="114" y="34" width="56" height="52" rx="4"/></g><g stroke="#141413" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"><path d="M40 48H76M40 58H70M40 68H62M124 48H160M124 58H154M124 68H146"/></g><path d="M86 60H114" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="100" cy="60" r="7" fill="#D97757"/></svg>
               </span>
-              <strong>The lanes method</strong>
-              <span>Two days, two swimlanes, one estimate <span aria-hidden="true">→</span></span>
+              <strong>150,000 duplicates found</strong>
+              <span>Case · Among 2.8 million customers <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -165,7 +164,7 @@
 
       <div class="nav-right">
         <a class="pill pill-lang" href="da/what-sales-time-costs" lang="da" hreflang="da" aria-label="Dansk version">DA</a>
-        <a class="pill" href="articles">Articles</a>
+        <a class="pill" href="articles">Articles &amp; cases</a>
         <a class="pill pill-dark" href="#contact">Book a call</a>
         <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
@@ -178,7 +177,7 @@
         <a href="services">Services</a>
         <a href="industries">Industries</a>
         <a href="about">About</a>
-        <a href="articles">Articles</a>
+        <a href="articles">Articles &amp; cases</a>
         <a href="#contact">Book a call</a>
         <a href="da/what-sales-time-costs" lang="da" hreflang="da">Dansk</a>
       </div>
@@ -260,8 +259,8 @@
           <h2 class="sr-only">What does an hour of sales work cost in Denmark?</h2>
           <p class="prose-lede">Everyone talks about saving hours, yet few teams know what one of those hours costs. Statistics Denmark does.</p>
           <div class="callout"><p class="callout-title">In short</p><p>A typical commercial sales representative in a Danish private company earned 405 kr. per hour worked in 2025, pension included, according to Statistics Denmark (LONS20). The cost to the company is higher still. But saved time is not saved money: the value comes from what the hour is used for instead.</p></div>
-          <p>When I estimate the time a team would get back, the next question is always what that time is worth. You can guess, or you can look it up. Statistics Denmark publishes what people earn per hour, role by role, every year. The latest figures cover 2025.</p>
-          <p>This article goes through those numbers for the people who usually touch a sale: sellers, sales managers and the office staff around them, and looks at what they mean for a sales team. At the bottom is a calculator for your own team.</p>
+          <p>Once we know how much time a team could get back, the next question is always what that time is worth. You don’t have to guess. Statistics Denmark publishes what people earn per hour, role by role, every year. The latest figures are from 2025.</p>
+          <p>Here are the numbers for the people who usually touch a sale, and what they mean for a sales team. At the bottom you can run the numbers for your own team.</p>
         </section>
 
         <section id="by-role">
@@ -286,24 +285,24 @@
           </table>
           <p class="bg-note" style="font-family:var(--sans);font-size:14px;color:var(--gray-600)">Source: <a href="https://www.statistikbanken.dk/LONS20">Statistics Denmark, table LONS20</a>, 2025, private companies and organisations, all forms of pay. Monthly figures are Statistics Denmark’s standardised monthly earnings, rounded to the nearest 100 kr. Role names are shortened.</p>
 
-          <p>The role most sales teams are built around, the commercial sales representative, is also the biggest group: about 30,000 full-time employees in the statistic. The typical one earns <strong>405 kr. per hour worked</strong>, or about <strong>54,800 kr. a month</strong>.</p>
+          <p>The commercial sales representative is the biggest group, about 30,000 full-time employees in the statistic. The typical one earns <strong>405 kr. per hour worked</strong>, or about <strong>54,800 kr. a month</strong>.</p>
         </section>
 
         <section id="per-hour">
           <h2><span class="h-num">3</span> Why does the hour cost more than you think?</h2>
-          <p>Divide a monthly salary by the hours in a month, and you get a lower number than the one in the table, because the two columns answer different questions.</p>
+          <p>Divide a monthly salary by the hours in a month, and you get a lower number than in the table. The two columns answer different questions.</p>
           <ul class="checks">
             <li><strong>Per month</strong> spreads the pay over every working hour in the year, including holidays and sick days.</li>
             <li><strong>Per hour worked</strong> counts only the hours someone spent working. Holiday pay, pension and bonuses are still in the pay, but the paid days off are not in the hours.</li>
           </ul>
-          <p>When you ask what an hour spent on a quote costs, you mean an hour spent working, so the right number is the one per hour worked.</p>
-          <p>Even that is on the low side for the company, because it is only what the employee earns. The employer also pays for things like insurance, equipment, the desk and the systems. Those costs vary too much between companies to put a number on, but they only push the cost up.</p>
+          <p>An hour spent on a quote is an hour of actual work. So the number to use is the one per hour worked.</p>
+          <p>Even that is on the low side, because it is only the salary. You also pay for insurance, equipment, desks and systems. That varies too much to put a number on, but it only makes the hour more expensive.</p>
         </section>
 
         <section id="where">
           <h2><span class="h-num">4</span> Where do the hours go?</h2>
           <p>Salesforce asks thousands of salespeople every year how they spend their week. In the 2024 edition of its <a href="https://www.salesforce.com/news/stories/sales-ai-statistics-2024/">State of Sales</a> report, they said about 70% of their time goes to things other than selling: admin, data entry, internal meetings, finding information, writing quotes.</p>
-          <p>That figure is based on people’s own estimates, and it covers many countries and industries. I wouldn’t use it for your team. But it agrees with what I see when we draw a process: the selling itself is a small part of the day, and a lot of the rest is moving information from one place to another.</p>
+          <p>The figure is based on people’s own estimates and covers many countries and industries, so it doesn’t transfer directly to your team. But it matches what we see when we draw a process: the selling itself is a small part of the day, and a lot of the rest is moving information from one place to another.</p>
 
           <div class="callout">
             <p class="callout-title">An example, not a statistic</p>
@@ -314,20 +313,20 @@
               <li><span class="n">3</span><div><strong>≈ 93,150 kr. a year, per seller</strong><span>For a team of five, about 465,750 kr.</span></div></li>
             </ol>
           </div>
-          <p>The hour a day is an assumption; your team might lose less, or a lot more. Either way, small daily friction adds up to a large number over a year.</p>
+          <p>The hour a day is an assumption. Your team might lose less, or a lot more. But small daily friction turns into a lot of money over a year.</p>
         </section>
 
         <section id="saved">
           <h2><span class="h-num">5</span> Is saved time saved money?</h2>
-          <p>This is the part most estimates leave out. Giving a seller an hour back doesn’t put 405 kr. back in the bank. Their salary is the same either way.</p>
-          <p>The value is in what the hour is used for instead. An hour back is worth something when it turns into:</p>
+          <p>This is the part most estimates leave out. Giving a seller an hour back doesn’t put 405 kr. in the bank. The salary is the same.</p>
+          <p>The hour is only worth something when it turns into:</p>
           <ul class="checks">
             <li><strong>More customer time.</strong> More calls and visits, and more quotes followed up.</li>
             <li><strong>Faster answers.</strong> A quote out the same day instead of next week.</li>
             <li><strong>Growth without hiring.</strong> The same team handles more requests as the company grows.</li>
             <li><strong>Less overtime</strong>, and fewer evenings spent catching up on admin.</li>
           </ul>
-          <p>That’s why I always put the estimate next to what the time would be used for. The hourly cost tells you how big the opportunity is, but the result depends on how the time is used.</p>
+          <p>That’s why we always put the estimate next to what the time will be used for. The hourly cost shows how big the opportunity is. The result depends on what you spend the time on.</p>
         </section>
 
         <section id="use">
@@ -342,7 +341,7 @@
 
         <section id="calculator">
           <h2><span class="h-num">7</span> How do you work it out for your own team?</h2>
-          <p>Pick a role, or type in your own hourly cost. Then guess how much time each person loses a day to retyping, searching and chasing missing information.</p>
+          <p>Pick a role, or type in your own hourly cost. Then guess how much time each person loses a day to retyping, searching and chasing information.</p>
 
           <form class="calc" id="calc" onsubmit="return false" aria-label="Calculator: what lost time costs your team">
             <div class="field">
@@ -383,7 +382,7 @@
             <p class="calc-note">Hourly figures are medians per hour worked, pension included, from Statistics Denmark (LONS20, 2025, private sector). We count 5 working days a week and 46 working weeks a year. This is what the time is worth. Money only comes back through what the hours are used for instead.</p>
           </form>
 
-          <p>If you’d like to know how many hours your own team loses, and to which steps, that’s what the two days are for. You can read <a href="method">how the method works</a>.</p>
+          <p>Want to know how many hours your team actually loses, and on which steps? We find out in two days on site. Read about the <a href="process-analysis">process analysis</a>.</p>
         </section>
       </article>
     </div>
@@ -413,7 +412,7 @@
               <p class="step-bars"><span class="sr-only">1 of 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
               <h3 class="step-q" id="cf-step1-q">What takes too long for you?</h3>
               <div class="field">
-                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="For example: quotes take two days because pricing lives in one spreadsheet."></textarea>
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="Quotes take two days because pricing lives in one spreadsheet."></textarea>
                 <p class="step-note" id="cf-message-note">A line or two is plenty. We’ll cover the rest on the call.</p>
                 <p class="field-error" id="cf-message-error"></p>
               </div>
@@ -504,7 +503,7 @@
         <nav class="sf-nav" aria-label="Footer">
           <a href="services">Services</a>
           <a href="method">Method</a>
-          <a href="articles">Articles</a>
+          <a href="articles">Articles &amp; cases</a>
           <a href="#contact">Contact</a>
         </nav>
       </div>
@@ -515,7 +514,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=37"></script>
+  <script src="main.js?v=38"></script>
   <script>
   (() => {
     const DAYS = 5, WEEKS = 46;

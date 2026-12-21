@@ -88,7 +88,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=77" />
+  <link rel="stylesheet" href="styles.css?v=82" />
 </head>
 <body class="page-article">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,19 +102,18 @@
           </button>
           <div class="dd-panel" id="dd-services" hidden>
             <div class="dd-list">
-              <a href="sales-automation"><strong>Sales automation</strong><span>Routing, follow-up and CRM hygiene</span></a>
-              <a href="ai-sales-assistants"><strong>AI sales assistants</strong><span>Research, call prep and first drafts</span></a>
-              <a href="quote-automation"><strong>Quotes and proposals</strong><span>Priced proposals the same day</span></a>
-              <a href="crm-erp-integration"><strong>Data and integrations</strong><span>CRM, ERP, email and calendar in sync</span></a>
-              <a href="data-cleaning"><strong>Data cleaning</strong><span>Free text, duplicates and old records cleaned up</span></a>
+              <a href="process-analysis"><strong>Process analysis</strong><span>Two days on site and a short report</span></a>
+              <a href="sales-and-quotes"><strong>Sales and quotes</strong><span>Faster quotes, follow-up and a tidy CRM</span></a>
+              <a href="data-and-systems"><strong>Data and systems</strong><span>Systems that talk to each other, and data you can trust</span></a>
+              <a href="machine-learning"><strong>Machine learning</strong><span>AI projects with your developers</span></a>
               <a class="dd-all" href="services">All services <span aria-hidden="true">→</span></a>
             </div>
-            <a class="dd-feature" href="method">
+            <a class="dd-feature" href="duplicate-customers">
               <span class="dd-art grain" aria-hidden="true">
-                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><g fill="none" stroke="#141413" stroke-width="1.6"><path d="M44 20H58V60H76M106 60H120V100H134"/></g><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="76" y="52" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="134" y="92" width="30" height="16" rx="3" fill="#D97757" stroke="#D97757"/><circle cx="184" cy="100" r="5" fill="#141413"/><path d="M164 100H179" stroke="#141413" stroke-width="1.6"/></svg>
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#E3DACC"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.4"><rect x="30" y="34" width="56" height="52" rx="4"/><rect x="114" y="34" width="56" height="52" rx="4"/></g><g stroke="#141413" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"><path d="M40 48H76M40 58H70M40 68H62M124 48H160M124 58H154M124 68H146"/></g><path d="M86 60H114" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="100" cy="60" r="7" fill="#D97757"/></svg>
               </span>
-              <strong>The lanes method</strong>
-              <span>Two days, two swimlanes, one estimate <span aria-hidden="true">→</span></span>
+              <strong>150,000 duplicates found</strong>
+              <span>Case · Among 2.8 million customers <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -142,7 +141,7 @@
 
       <div class="nav-right">
         <a class="pill pill-lang" href="da/ask-the-questions-first" lang="da" hreflang="da" aria-label="Dansk version">DA</a>
-        <a class="pill" href="articles">Articles</a>
+        <a class="pill" href="articles">Articles &amp; cases</a>
         <a class="pill pill-dark" href="#contact">Book a call</a>
         <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
@@ -155,7 +154,7 @@
         <a href="services">Services</a>
         <a href="industries">Industries</a>
         <a href="about">About</a>
-        <a href="articles">Articles</a>
+        <a href="articles">Articles &amp; cases</a>
         <a href="#contact">Book a call</a>
         <a href="da/ask-the-questions-first" lang="da" hreflang="da">Dansk</a>
       </div>
@@ -242,8 +241,8 @@
           <p class="prose-lede">Most quotes aren’t slow because pricing is hard. They’re slow because the request arrives missing half of what you need to price it.</p>
           <div class="callout"><p class="callout-title">In short</p><p>Most quotes are slow because the request arrives missing half of what you need to price it, and every round trip waits days. An automatic first reply that asks your five to seven standard questions within a minute removes most of that wait. Later, it can read the request and ask only for what’s missing.</p></div>
           <p>Every company that sends quotes knows what it needs before it can give a price. A wholesaler needs item numbers and quantities. A window maker needs drawings or measurements. A service company needs the address and the scope. The list is short, and it hardly ever changes.</p>
-          <p>Yet in most of the teams I meet, the first reply to a new request is typed by hand, by a busy seller, a day or two after the email arrived. And it usually asks for the same things as last week.</p>
-          <p>I suggest letting a fixed, automatic reply ask those questions in the first minute.</p>
+          <p>Yet the first reply is usually typed by hand, by a busy seller, a day or two later. And it asks for the same things as last week.</p>
+          <p>Let a fixed, automatic reply ask those questions in the first minute instead.</p>
         </section>
 
         <section id="back-and-forth">
@@ -290,14 +289,14 @@
 
         <section id="you-know">
           <h2><span class="h-num">3</span> Which questions do you need answered?</h2>
-          <p>Look at the last ten quote requests your team handled, and at the first reply each one got. I’d be surprised if the replies weren’t nearly the same.</p>
+          <p>Look at the last ten quote requests your team handled, and at the first reply each one got. The replies are almost always the same.</p>
           <p>That list is the knowledge of your best seller, written down. For most companies it’s five to seven questions. Some examples:</p>
           <ul class="checks">
             <li><strong>A window and door maker.</strong> Drawings or measurements, how many openings, which product line, new build or renovation, delivery address and date.</li>
             <li><strong>A wholesaler.</strong> Item numbers or a description, quantities, delivery address, preferred delivery date, customer number if you have one.</li>
             <li><strong>A service company.</strong> The address, what needs doing, photos, how urgent it is, and the best time to visit.</li>
           </ul>
-          <p>These are examples. Your list will be different, and you already know what’s on it.</p>
+          <p>Your list will look different, but you already know it.</p>
         </section>
 
         <section id="the-reply">
@@ -318,7 +317,7 @@
             <p>Just reply to this email. When we have these, you’ll get a quote within two working days. If it’s easier to talk, call us on [phone].</p>
           </div>
 
-          <p>The reply answers straight away, so the customer knows the request didn’t vanish. It asks only what you need to price the job, and it promises something specific, which you have to be able to keep.</p>
+          <p>The reply answers straight away, so the customer knows the request didn’t vanish. It asks only for what the price needs, and it promises something specific, which you have to be able to keep.</p>
           <p>You don’t need AI for this. Most mail systems can send a fixed reply to a shared address, and a simple form can do the same job. Start with the fixed version, which does most of the good and is right every time.</p>
         </section>
 
@@ -350,8 +349,8 @@
             <li><strong>A wholesaler.</strong> Cable needs lengths and cross-section. Lighting needs the number of fittings and the room. A project order needs the delivery schedule.</li>
             <li><strong>A service company.</strong> A repair needs photos of the damage. A yearly service agreement needs the number of sites and the opening hours.</li>
           </ul>
-          <p>Your product lines will have their own lists, so each customer gets a few questions that fit what they asked for instead of one long list covering everything you sell. If the request doesn’t clearly fit one line, the reply falls back to the general questions.</p>
-          <p>This is also where the reply starts to pay off inside the company. The questions for each product line are what your most experienced people know by heart. Writing them down once means a new colleague gets complete requests from day one.</p>
+          <p>So each customer gets a short list that fits what they asked for, instead of one long list covering everything you sell. If the request doesn’t clearly fit one line, the reply falls back to the general questions.</p>
+          <p>There’s a gain inside the company too. The questions are what your most experienced people know by heart. Once they’re written down, a new colleague gets complete requests from day one.</p>
         </section>
 
         <section id="pitfalls">
@@ -364,7 +363,7 @@
             <li><strong>Keep the promise.</strong> If the reply says two working days, the quote has to arrive in two working days. Pick a promise you can keep in a busy week.</li>
             <li><strong>Look at it again.</strong> Every few months, check which answers were still missing when you started the quote, and adjust the questions.</li>
           </ul>
-          <p>It’s easy to miss that the customers who answer are usually the ones who mean it, so your team starts its day with complete requests from serious buyers.</p>
+          <p>And there’s a side benefit: the customers who answer are usually the ones who mean it. Your team starts its day with complete requests from serious buyers.</p>
         </section>
 
         <section id="start">
@@ -378,7 +377,7 @@
             <li><span class="n">6</span><div><strong>Then make it smarter</strong><span>Split the questions by product line, and let the reply ask only for what’s missing.</span></div></li>
           </ol>
           <p>It’s one of the smallest changes you can make to a sales process, and it starts helping with the first email.</p>
-          <p>If you’d like to see where else the days go in your quote process, that’s what the two days are for. You can read <a href="method">how the method works</a>.</p>
+          <p>If you’d like to see where else the days go in your quote process, that’s what our <a href="process-analysis">process analysis</a> is for: two days on site and a short report.</p>
         </section>
       </article>
     </div>
@@ -408,7 +407,7 @@
               <p class="step-bars"><span class="sr-only">1 of 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
               <h3 class="step-q" id="cf-step1-q">What takes too long for you?</h3>
               <div class="field">
-                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="For example: quotes take two days because pricing lives in one spreadsheet."></textarea>
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="Quotes take two days because pricing lives in one spreadsheet."></textarea>
                 <p class="step-note" id="cf-message-note">A line or two is plenty. We’ll cover the rest on the call.</p>
                 <p class="field-error" id="cf-message-error"></p>
               </div>
@@ -499,7 +498,7 @@
         <nav class="sf-nav" aria-label="Footer">
           <a href="services">Services</a>
           <a href="method">Method</a>
-          <a href="articles">Articles</a>
+          <a href="articles">Articles &amp; cases</a>
           <a href="#contact">Contact</a>
         </nav>
       </div>
@@ -510,7 +509,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=37"></script>
+  <script src="main.js?v=38"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

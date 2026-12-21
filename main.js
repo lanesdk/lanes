@@ -737,9 +737,9 @@
       "weekend-planning": "planning",
     };
     const slug = location.pathname.replace(/^\/(da\/)?/, "").replace(/\.html$/, "").replace(/\/$/, "");
-    const examples = (EXAMPLES[PAGE_TOPIC[slug]] || EXAMPLES.general).map((e) => tr(e[0], e[1]));
+    const examples = (EXAMPLES[PAGE_TOPIC[slug]] || EXAMPLES.general).map((e) => { const t = tr(e[0], e[1]); return t[0].toUpperCase() + t.slice(1); });
     const typeExamples = (ta) => {
-      const lead = tr("For example: ", "For eksempel: ");
+      const lead = "";
       ta.placeholder = lead + examples[0] + ".";
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       let i = 0, n = 0, back = false, timer = 0;

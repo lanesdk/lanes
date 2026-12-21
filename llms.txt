@@ -20,6 +20,9 @@ Contact: hello@lanes.dk, +45 91 74 05 80. CVR 42945722.
 - [About](https://lanes.dk/about): who is behind lanes (founder Danni Dahl, AI engineer, Aalborg University), what we believe and how we work
 - [Services](https://lanes.dk/services): the five services, what each one does and the problem it removes
 - [The lanes method](https://lanes.dk/method): the two-day analysis step by step, the deliverable, and what happens if you go ahead
+- [Process analysis](https://lanes.dk/process-analysis): two days on site with your team and a short report with the process today, a proposal and an estimate, DKK 15,000 excl. VAT
+- [Sales and quotes](https://lanes.dk/sales-and-quotes): faster quotes, questions asked up front, follow-up and a tidy CRM, built on readable rules
+- [Data and systems](https://lanes.dk/data-and-systems): CRM, ERP, webshop and email connected, duplicates and old records cleaned up
 - [Sales automation](https://lanes.dk/sales-automation): lead routing, first replies, follow-up on quiet quotes and CRM hygiene, built on readable rules
 - [AI sales assistants](https://lanes.dk/ai-sales-assistants): account briefs, call summaries in the CRM and first drafts, with a seller approving everything
 - [Quote automation](https://lanes.dk/quote-automation): pricing written down as rules so quotes are drafted and checked the same day

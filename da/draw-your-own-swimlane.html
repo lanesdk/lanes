@@ -88,7 +88,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="../styles.css?v=77" />
+  <link rel="stylesheet" href="../styles.css?v=82" />
 </head>
 <body class="page-article">
   <a class="skip-link" href="#main">Gå til hovedindhold</a>
@@ -102,19 +102,18 @@
           </button>
           <div class="dd-panel" id="dd-services" hidden>
             <div class="dd-list">
-              <a href="sales-automation"><strong>Salgsautomatisering</strong><span>Fordeling, opfølgning og et CRM i orden</span></a>
-              <a href="ai-sales-assistants"><strong>AI-assistenter til salg</strong><span>Research, forberedelse og første udkast</span></a>
-              <a href="quote-automation"><strong>Tilbud</strong><span>Tilbud med pris samme dag</span></a>
-              <a href="crm-erp-integration"><strong>Data og integrationer</strong><span>CRM, ERP, mail og kalender, der passer sammen</span></a>
-              <a href="data-cleaning"><strong>Datarensning</strong><span>Fritekst, dubletter og gamle data ryddet op</span></a>
+              <a href="process-analysis"><strong>Procesanalyse</strong><span>To dage hos jer og en kort rapport</span></a>
+              <a href="sales-and-quotes"><strong>Salg og tilbud</strong><span>Hurtigere tilbud, opfølgning og et CRM i orden</span></a>
+              <a href="data-and-systems"><strong>Data og systemer</strong><span>Systemer, der taler sammen, og data, I kan stole på</span></a>
+              <a href="maskinlaering"><strong>Maskinlæring</strong><span>AI-projekter sammen med jeres udviklere</span></a>
               <a class="dd-all" href="services">Alle ydelser <span aria-hidden="true">→</span></a>
             </div>
-            <a class="dd-feature" href="method">
+            <a class="dd-feature" href="duplicate-customers">
               <span class="dd-art grain" aria-hidden="true">
-                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><g fill="none" stroke="#141413" stroke-width="1.6"><path d="M44 20H58V60H76M106 60H120V100H134"/></g><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="76" y="52" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="134" y="92" width="30" height="16" rx="3" fill="#D97757" stroke="#D97757"/><circle cx="184" cy="100" r="5" fill="#141413"/><path d="M164 100H179" stroke="#141413" stroke-width="1.6"/></svg>
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#E3DACC"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.4"><rect x="30" y="34" width="56" height="52" rx="4"/><rect x="114" y="34" width="56" height="52" rx="4"/></g><g stroke="#141413" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"><path d="M40 48H76M40 58H70M40 68H62M124 48H160M124 58H154M124 68H146"/></g><path d="M86 60H114" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="100" cy="60" r="7" fill="#D97757"/></svg>
               </span>
-              <strong>lanes-metoden</strong>
-              <span>To dage, to swimlanes, ét estimat <span aria-hidden="true">→</span></span>
+              <strong>150.000 dubletter fundet</strong>
+              <span>Case · Blandt 2,8 millioner kunder <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -142,7 +141,7 @@
 
       <div class="nav-right">
         <a class="pill pill-lang" href="../draw-your-own-swimlane" lang="en" hreflang="en" aria-label="English version">EN</a>
-        <a class="pill" href="articles">Artikler</a>
+        <a class="pill" href="articles">Artikler &amp; cases</a>
         <a class="pill pill-dark" href="#contact">Book et opkald</a>
         <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Åbn menu">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
@@ -155,7 +154,7 @@
         <a href="services">Ydelser</a>
         <a href="industries">Brancher</a>
         <a href="about">Om</a>
-        <a href="articles">Artikler</a>
+        <a href="articles">Artikler &amp; cases</a>
         <a href="#contact">Book et opkald</a>
         <a href="../draw-your-own-swimlane" lang="en" hreflang="en">English</a>
       </div>
@@ -242,10 +241,10 @@
         <section id="introduction">
           <h2 class="sr-only">Hvordan tegner man en swimlane?</h2>
           <p class="prose-lede">I kan se, hvor teamets tid bliver af, uden software eller en konsulent. Det kræver en eftermiddag, en væg og de mennesker, der udfører arbejdet.</p>
-          <p>Notationen kommer fra BPMN, den åbne standard for procesdiagrammer, som Object Management Group står bag, og som også findes som ISO/IEC 19510 (<a href="https://www.omg.org/spec/BPMN/2.0.2/" rel="noopener">OMG, BPMN 2.0.2</a>). I behøver ikke standardens detaljer for at tegne en brugbar swimlane.</p>
+          <p>Tegnemåden kommer fra BPMN, den åbne standard for procesdiagrammer fra Object Management Group, som også findes som ISO/IEC 19510 (<a href="https://www.omg.org/spec/BPMN/2.0.2/" rel="noopener">OMG, BPMN 2.0.2</a>). I behøver ikke kende standarden for at tegne en brugbar swimlane.</p>
           <div class="callout"><p class="callout-title">Kort fortalt</p><p>Vælg én proces med en klar start og slutning, giv hver rolle og hvert system sin egen vandrette bane, og følg én rigtig sag trin for trin, hvor hvert trin kommer i banen hos den, der udførte det. Markér derefter ventetid, genindtastning og omarbejde. To til fire personer kan gøre det på ca. tre timer.</p></div>
-          <p>En swimlane er en tegning af en proces med én vandret bane for hver person, hver rolle og hvert system, der er med. Hvert trin sættes i banen hos den, der udfører det. Den enkle regel gør de dyre dele synlige: overleveringerne, ventetiden og de oplysninger, der bliver tastet ind to gange.</p>
-          <p>Guiden følger samme fremgangsmåde som vores to dages procesanalyse, skåret ned til noget, et lille team kan klare selv.</p>
+          <p>En swimlane er en tegning af en proces med én vandret bane for hver rolle og hvert system. Hvert trin står i banen hos den, der udfører det. Den enkle regel gør de dyre dele synlige: overleveringerne, ventetiden og det, der bliver tastet ind to gange.</p>
+          <p>Guiden følger samme fremgangsmåde som vores procesanalyse, skåret ned til noget, et lille team kan klare selv.</p>
 
           <div class="callout">
             <p class="callout-title">Det skal I bruge</p>
@@ -260,47 +259,47 @@
 
         <section id="process">
           <h2><span class="h-num">2</span> Hvilken proces skal I vælge?</h2>
-          <p>Den mest almindelige fejl er at tegne for meget. “Vores salgsproces” er alt for meget til én eftermiddag. Vælg noget med en tydelig start og en tydelig slutning, som sker mindst én gang om ugen, og som nogen allerede klager over.</p>
+          <p>Den mest almindelige fejl er at tegne for meget. “Vores salgsproces” er alt for stort til én eftermiddag. Vælg noget med en tydelig start og slutning, som sker mindst én gang om ugen, og som nogen allerede klager over.</p>
           <ul class="checks">
             <li><strong>Fra henvendelse til afsendt tilbud.</strong> Et godt første valg for de fleste teams.</li>
             <li><strong>Fra modtaget ordre til afsendt faktura.</strong> Som regel fuld af genindtastning.</li>
             <li><strong>Fra nyt lead til første møde.</strong> Som regel fuld af ventetid.</li>
           </ul>
-          <p>Skriv starten og slutningen på væggen, før I gør noget andet. Peg på væggen, hver gang snakken bevæger sig uden for dem.</p>
+          <p>Skriv start og slutning på væggen, før I gør noget andet. Peg på dem, hver gang snakken løber af sporet.</p>
         </section>
 
         <section id="roles">
           <h2><span class="h-num">3</span> Hvem får en bane?</h2>
-          <p>Skriv derefter alle og alt op, der indgår i processen. Hver af dem får sin egen vandrette bane, tegnet i hele væggens bredde.</p>
+          <p>Skriv alle og alt op, der er med i processen. Hver får sin egen vandrette bane i hele væggens bredde.</p>
           <ul class="checks">
             <li><strong>Sæt kunden øverst.</strong> Så kan ingen komme uden om, hvad kunden oplever.</li>
             <li><strong>Brug roller, ikke navne.</strong> “Sælger” og “Backoffice”, så ingen føler, at tegningen handler om dem.</li>
-            <li><strong>Giv også jeres systemer en bane.</strong> CRM, ERP, mail. Kun sådan kan I se, hvad folk taster ind i dem manuelt, og hvad systemerne aldrig gør af sig selv.</li>
+            <li><strong>Giv også jeres systemer en bane.</strong> CRM, ERP, mail. Så kan I se, hvad folk taster ind i hånden, og hvad systemerne aldrig gør af sig selv.</li>
           </ul>
           <p>Tre til fem baner er normalt. Har I flere end syv, er den proces, I har valgt, nok for stor.</p>
         </section>
 
         <section id="case">
           <h2><span class="h-num">4</span> Hvordan følger I en rigtig sag?</h2>
-          <p>Tag nu jeres rigtige sag, og gå den igennem fra starten. Stil tre spørgsmål til hvert trin: Hvad skete der så, hvem gjorde det, og hvor gjorde de det? Skriv hvert trin på en seddel, og sæt den i den persons bane, fra venstre mod højre, med en pil til det næste.</p>
-          <p>Skriv det omtrentlige antal minutter på hver seddel undervejs. Det er fint at gætte, for I leder efter de store tal.</p>
+          <p>Tag jeres rigtige sag, og gå den igennem fra starten. Stil tre spørgsmål til hvert trin: Hvad skete der så, hvem gjorde det, og hvor? Skriv hvert trin på en seddel, sæt den i den persons bane fra venstre mod højre, og tegn en pil til det næste.</p>
+          <p>Skriv cirka hvor mange minutter, hvert trin tager. Det er fint at gætte. I leder efter de store tal.</p>
 
           <blockquote class="pull">
             <p>Tegn det, der faktisk skete, ikke det, der burde ske.</p>
           </blockquote>
 
-          <p>Af alt i guiden er det den regel, der betyder mest. Regnearket ved siden af, opkaldet for at tjekke en pris, påmindelsen, som nogen har i sin egen kalender: Det hele skal op på væggen. Det er tit i de omveje, tiden forsvinder.</p>
+          <p>Det er den vigtigste regel i guiden. Regnearket ved siden af, opkaldet for at tjekke en pris, påmindelsen i nogens egen kalender: Det hele skal op på væggen. Det er tit i omvejene, tiden forsvinder.</p>
         </section>
 
         <section id="mark">
           <h2><span class="h-num">5</span> Hvad skal I markere på tegningen?</h2>
-          <p>Når sagen er på væggen, går I den igennem igen med en pen i en anden farve og markerer tre ting:</p>
+          <p>Gå sagen igennem igen med en pen i en anden farve, og markér tre ting:</p>
           <ul class="checks">
-            <li><strong>Ventetid.</strong> Alle steder, hvor arbejdet lå stille: mens det ventede på et svar, en godkendelse eller på, at nogen kom hjem fra ferie. Tegn et lille ur, og skriv, cirka hvor længe.</li>
-            <li><strong>Genindtastning.</strong> Alle steder, hvor oplysninger blev kopieret fra ét sted til et andet manuelt. Tegn to korte parallelle streger.</li>
-            <li><strong>Omarbejde.</strong> Alle steder, hvor noget gik baglæns, fordi det var forkert eller mangelfuldt. Tegn en stiplet pil tilbage til det sted, det blev sendt tilbage til.</li>
+            <li><strong>Ventetid.</strong> Hvor arbejdet lå stille og ventede på et svar, en godkendelse eller på, at nogen kom hjem fra ferie. Tegn et lille ur, og skriv cirka hvor længe.</li>
+            <li><strong>Genindtastning.</strong> Hvor oplysninger blev kopieret i hånden fra ét sted til et andet. Tegn to korte parallelle streger.</li>
+            <li><strong>Omarbejde.</strong> Hvor noget gik baglæns, fordi det var forkert eller manglede noget. Tegn en stiplet pil tilbage til der, det blev sendt hen.</li>
           </ul>
-          <p>Tæl derefter de pile, der krydser fra én bane til en anden. Hver krydsning er en overlevering, og hver overlevering er en mulighed for, at arbejdet venter eller bliver væk.</p>
+          <p>Tæl så de pile, der krydser fra én bane til en anden. Hver krydsning er en overlevering, og ved hver overlevering kan arbejdet gå i stå eller blive væk.</p>
 
           <figure class="prose-figure">
             <div class="figure-art grain">
@@ -352,26 +351,26 @@
 
         <section id="read">
           <h2><span class="h-num">6</span> Hvordan læser I tegningen?</h2>
-          <p>Træd et skridt tilbage fra væggen, og se på den sammen. Nogle mønstre springer i øjnene af sig selv. Et par spørgsmål hjælper med resten:</p>
+          <p>Træd et skridt tilbage, og se på væggen sammen. Nogle mønstre springer i øjnene. Et par spørgsmål hjælper med resten:</p>
           <ul class="checks">
             <li><strong>Hvor klumper markeringerne sig sammen?</strong> Ventetid og genindtastning samler sig som regel omkring en eller to overleveringer.</li>
             <li><strong>Hvilken bane er den travleste?</strong> Den person er sandsynligvis jeres flaskehals.</li>
             <li><strong>Er systembanen tom?</strong> Så gemmer jeres værktøjer kun oplysninger og udfører intet af arbejdet.</li>
             <li><strong>Hvilke trin lægger kunden aldrig mærke til?</strong> Dem kan I overveje at fjerne først.</li>
           </ul>
-          <p>Vælg én til tre rettelser. Hver af dem gør som regel én af tre ting: fjerner et trin, flytter det over i systembanen eller slår to trin sammen til ét. Vil I have en fornemmelse af, hvad en rettelse er værd, så gang minutterne på sedlerne med, hvor ofte det sker på en uge. Det har vi skrevet mere om i <a href="how-we-estimate-time">Sådan estimerer vi den tid, I får tilbage</a>.</p>
+          <p>Vælg én til tre rettelser. En rettelse gør som regel én af tre ting: fjerner et trin, flytter det over i systembanen eller slår to trin sammen. Vil I vide, hvad en rettelse er værd, så gang minutterne på sedlerne med, hvor tit det sker på en uge. Det har vi skrevet mere om i <a href="how-we-estimate-time">Sådan estimerer vi den tid, I får tilbage</a>.</p>
         </section>
 
         <section id="help">
           <h2><span class="h-num">7</span> Hvornår skal I have hjælp?</h2>
-          <p>Mange teams kan komme langt med denne ene eftermiddag. Tag et billede af væggen, ret det oplagte, og tegn processen igen om en måned.</p>
+          <p>Mange teams kommer langt med den ene eftermiddag. Tag et billede af væggen, ret det oplagte, og tegn processen igen om en måned.</p>
           <p>Det kan betale sig at få en ind udefra, når:</p>
           <ul class="checks">
             <li><strong>Ingen er enige om, hvad der faktisk sker.</strong> En neutral person, der stiller spørgsmål, afklarer det hurtigere.</li>
             <li><strong>Tegningen bliver politisk.</strong> Det er lettere at sige “det her trin spilder tid”, når den, der siger det, ikke arbejder der.</li>
             <li><strong>I ved, hvad der skal rettes, men ikke hvordan det skal bygges.</strong> Det tekniske arbejde begynder, når et trin skal flyttes over i systembanen. Det er også her, det er fristende selv at bygge det med AI. Læs <a href="not-the-intern">I lader heller ikke praktikanten trække strøm</a>, før I gør det.</li>
           </ul>
-          <p>Det er det, <a href="method">vores to dage</a> er til. Vi gør det, guiden beskriver, sammen med jeres team og tilføjer derefter to-be-swimlanen (processen, som den kunne køre) og et estimat af den tid, I ville få tilbage. I kan tegne den selv på en eftermiddag, eller vi kan gøre det sammen med jer på op til to dage.</p>
+          <p>Det er det, <a href="process-analysis">vores procesanalyse</a> er til. På to dage hos jer gør vi det, guiden beskriver, sammen med jeres team. I får en kort rapport med processen i dag, et forslag til, hvordan den kunne køre, og et estimat af den tid, I får tilbage.</p>
         </section>
       </article>
     </div>
@@ -401,7 +400,7 @@
               <p class="step-bars"><span class="sr-only">1 af 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
               <h3 class="step-q" id="cf-step1-q">Hvad tager for lang tid hos jer?</h3>
               <div class="field">
-                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="For eksempel: et tilbud tager to dage, fordi priserne ligger i ét regneark."></textarea>
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="Et tilbud tager to dage, fordi priserne ligger i ét regneark."></textarea>
                 <p class="step-note" id="cf-message-note">Helt kort. Vi tager resten på opkaldet.</p>
                 <p class="field-error" id="cf-message-error"></p>
               </div>
@@ -494,7 +493,7 @@
         <nav class="sf-nav" aria-label="Sidefod">
           <a href="services">Ydelser</a>
           <a href="method">Metode</a>
-          <a href="articles">Artikler</a>
+          <a href="articles">Artikler &amp; cases</a>
           <a href="videoer">Videoer</a>
           <a href="#contact">Kontakt</a>
         </nav>
@@ -506,7 +505,7 @@
     </div>
   </footer>
 
-  <script src="../main.js?v=37"></script>
+  <script src="../main.js?v=38"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

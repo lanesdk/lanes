@@ -88,7 +88,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=77" />
+  <link rel="stylesheet" href="styles.css?v=82" />
 </head>
 <body class="page-article">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,19 +102,18 @@
           </button>
           <div class="dd-panel" id="dd-services" hidden>
             <div class="dd-list">
-              <a href="sales-automation"><strong>Sales automation</strong><span>Routing, follow-up and CRM hygiene</span></a>
-              <a href="ai-sales-assistants"><strong>AI sales assistants</strong><span>Research, call prep and first drafts</span></a>
-              <a href="quote-automation"><strong>Quotes and proposals</strong><span>Priced proposals the same day</span></a>
-              <a href="crm-erp-integration"><strong>Data and integrations</strong><span>CRM, ERP, email and calendar in sync</span></a>
-              <a href="data-cleaning"><strong>Data cleaning</strong><span>Free text, duplicates and old records cleaned up</span></a>
+              <a href="process-analysis"><strong>Process analysis</strong><span>Two days on site and a short report</span></a>
+              <a href="sales-and-quotes"><strong>Sales and quotes</strong><span>Faster quotes, follow-up and a tidy CRM</span></a>
+              <a href="data-and-systems"><strong>Data and systems</strong><span>Systems that talk to each other, and data you can trust</span></a>
+              <a href="machine-learning"><strong>Machine learning</strong><span>AI projects with your developers</span></a>
               <a class="dd-all" href="services">All services <span aria-hidden="true">→</span></a>
             </div>
-            <a class="dd-feature" href="method">
+            <a class="dd-feature" href="duplicate-customers">
               <span class="dd-art grain" aria-hidden="true">
-                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><g fill="none" stroke="#141413" stroke-width="1.6"><path d="M44 20H58V60H76M106 60H120V100H134"/></g><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="76" y="52" width="30" height="16" rx="3" fill="#FAF9F5" stroke="#141413"/><rect x="134" y="92" width="30" height="16" rx="3" fill="#D97757" stroke="#D97757"/><circle cx="184" cy="100" r="5" fill="#141413"/><path d="M164 100H179" stroke="#141413" stroke-width="1.6"/></svg>
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#E3DACC"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.4"><rect x="30" y="34" width="56" height="52" rx="4"/><rect x="114" y="34" width="56" height="52" rx="4"/></g><g stroke="#141413" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"><path d="M40 48H76M40 58H70M40 68H62M124 48H160M124 58H154M124 68H146"/></g><path d="M86 60H114" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="100" cy="60" r="7" fill="#D97757"/></svg>
               </span>
-              <strong>The lanes method</strong>
-              <span>Two days, two swimlanes, one estimate <span aria-hidden="true">→</span></span>
+              <strong>150,000 duplicates found</strong>
+              <span>Case · Among 2.8 million customers <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -142,7 +141,7 @@
 
       <div class="nav-right">
         <a class="pill pill-lang" href="da/the-first-hour" lang="da" hreflang="da" aria-label="Dansk version">DA</a>
-        <a class="pill" href="articles">Articles</a>
+        <a class="pill" href="articles">Articles &amp; cases</a>
         <a class="pill pill-dark" href="#contact">Book a call</a>
         <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
@@ -155,7 +154,7 @@
         <a href="services">Services</a>
         <a href="industries">Industries</a>
         <a href="about">About</a>
-        <a href="articles">Articles</a>
+        <a href="articles">Articles &amp; cases</a>
         <a href="#contact">Book a call</a>
         <a href="da/the-first-hour" lang="da" hreflang="da">Dansk</a>
       </div>
@@ -232,22 +231,22 @@
           <h2 class="sr-only">Does it matter how fast you answer a new lead?</h2>
           <p class="prose-lede">When a new customer gets in touch, the first hour matters more than the next twenty-four. That is the finding of the most quoted study on how fast companies answer.</p>
           <div class="callout"><p class="callout-title">In short</p><p>Yes. In a 2011 Harvard Business Review study of about 1.25 million leads, companies that tried to reach a lead within an hour were nearly seven times as likely to qualify it as those that waited an hour longer. The study is American and mostly about consumer leads, so treat it as a direction, not a forecast.</p></div>
-          <p>The study is from 2011, and you’ll find its numbers on almost every sales blog, often rounded, stretched or quoted without the fine print. I went back to what the researchers reported, because their findings are strong enough without any stretching.</p>
-          <p>This article goes through what they did, what they found, what the study can’t tell you, and what it means for a company answering quote requests today.</p>
+          <p>Its numbers are on almost every sales blog, often rounded, stretched or quoted without the fine print. We went back to what the researchers actually found. The results are strong enough on their own.</p>
+          <p>Here is what they did, what they found, what the study can’t tell you, and what it means for you when a quote request comes in.</p>
         </section>
 
         <section id="study">
           <h2><span class="h-num">2</span> What did the researchers do?</h2>
           <p>James Oldroyd, Kristina McElheran and David Elkington published <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads">“The Short Life of Online Sales Leads”</a> in Harvard Business Review in March 2011. It builds on two pieces of work.</p>
           <ul class="checks">
-            <li><strong>An audit of 2,241 US companies.</strong> The researchers sent web enquiries to companies in industries such as financial services, cars, education, software, health care and professional services, and recorded how quickly, and whether, each one answered.</li>
-            <li><strong>About 1.25 million real sales leads.</strong> Data from 42 US companies, 29 selling to consumers and 13 to businesses, showing how the chance of reaching a lead changed with the time it took to try.</li>
+            <li><strong>An audit of 2,241 US companies.</strong> The researchers sent web enquiries to companies in finance, cars, education, software, health care, professional services and more, and noted whether and how fast they answered.</li>
+            <li><strong>About 1.25 million real sales leads.</strong> Data from 42 US companies, 29 selling to consumers and 13 to businesses, showing how the chance of reaching a lead dropped the longer you waited.</li>
           </ul>
         </section>
 
         <section id="found">
           <h2><span class="h-num">3</span> What did they find?</h2>
-          <p>First, how fast the 2,241 companies answered a new enquiry:</p>
+          <p>First, how fast the 2,241 companies answered:</p>
 
           <figure class="prose-figure">
             <div class="figure-art grain">
@@ -273,46 +272,46 @@
             <figcaption>How fast 2,241 US companies answered a web enquiry. Source: Oldroyd, McElheran and Elkington, Harvard Business Review, 2011, as widely reported.</figcaption>
           </figure>
 
-          <p>More than a third answered within the hour. Almost a quarter never answered at all. Among the companies that did answer within 30 days, the average time was <strong>42 hours</strong>. That figure is often quoted as “the average response time”, but it leaves out every company that never replied.</p>
-          <p>Then the second finding, from the 1.25 million leads. Companies that tried to contact a lead within an hour were <strong>nearly seven times as likely to qualify it</strong> as those that tried an hour later, and <strong>more than 60 times as likely</strong> as companies that waited 24 hours or more.</p>
-          <p>“Qualify” here means reaching a decision maker and having a meaningful conversation. That is a step short of winning the sale, but you can’t win a sale you never got to talk about.</p>
+          <p>More than a third answered within the hour. Almost a quarter never answered at all. Among the companies that did answer within 30 days, the average time was <strong>42 hours</strong>. It is often quoted as “the average response time”, but it leaves out everyone who never replied.</p>
+          <p>Then the 1.25 million leads. Companies that tried to contact a lead within an hour were <strong>nearly seven times as likely to qualify it</strong> as those that tried an hour later, and <strong>more than 60 times as likely</strong> as companies that waited 24 hours or more.</p>
+          <p>“Qualify” here means reaching a decision maker and having a meaningful conversation. It isn’t a sale, but you can’t win an order you never got to talk about.</p>
           <blockquote class="pull"><p>The first hour is worth more than the next twenty-four.</p></blockquote>
         </section>
 
         <section id="limits">
           <h2><span class="h-num">4</span> What doesn’t the study tell you?</h2>
-          <p>Like any study, this one has limits you should know before you quote it.</p>
+          <p>The study has limits. Know them before you quote it.</p>
           <ul class="checks">
             <li><strong>It is American, and from 2011.</strong> Buyers today expect faster answers, if anything, but nobody has repeated the study in Denmark.</li>
             <li><strong>It is mostly about consumer leads.</strong> Two thirds of the companies in the lead data sold to consumers. A B2B buyer asking for a window quote behaves differently from someone filling in a car-loan form.</li>
             <li><strong>Qualifying is not winning.</strong> The study measures whether you reached a decision maker and had a conversation. Whether you got the order is another question.</li>
-            <li><strong>Fast companies may be better at other things too.</strong> A company that answers within an hour probably also has better follow-up and better sellers. Speed is part of the difference, but the study can’t say how much.</li>
+            <li><strong>Fast companies may be better at other things too.</strong> Whoever answers within an hour probably also has better follow-up and better sellers. Speed is part of the difference, but the study can’t say how much.</li>
           </ul>
-          <p>None of that makes the result less interesting. It means you shouldn’t put “seven times more sales” in a business case. What the study shows clearly is that a lead cools fast, and that most companies are slower than they think.</p>
+          <p>So don’t put “seven times more sales” in a business case. But the study clearly shows that a lead cools fast, and that most companies are slower than they think.</p>
         </section>
 
         <section id="quotes">
           <h2><span class="h-num">5</span> What does it mean for a quote request?</h2>
-          <p>In a B2B company, the first hour usually isn’t lost to laziness. It’s lost because the request lands in a shared inbox, the person who can answer it is out with a customer, and the email is missing half of what’s needed to reply. So it waits until someone has time to do it all at once.</p>
+          <p>In a B2B company, the first hour is rarely lost to laziness. The request lands in a shared inbox, the person who can answer is out with a customer, and the email is missing half of what you need. So it waits until someone has time to do it all at once.</p>
           <p>It helps to split the first answer from the full answer.</p>
           <ol class="deliverables">
-            <li><span class="n">1</span><div><strong>Within minutes: an answer</strong><span>An automatic reply that confirms the request and asks for what you need to price it. I wrote about that in <a href="ask-the-questions-first">ask the questions before you quote</a>.</span></div></li>
-            <li><span class="n">2</span><div><strong>Within the hour: a person</strong><span>A seller who looks at the request, and calls or writes if it’s worth it. The automatic reply buys you time to have that conversation.</span></div></li>
+            <li><span class="n">1</span><div><strong>Within minutes: an answer</strong><span>An automatic reply that confirms the request and asks for what you need to price it. We wrote about that in <a href="ask-the-questions-first">ask the questions before you quote</a>.</span></div></li>
+            <li><span class="n">2</span><div><strong>Within the hour: a person</strong><span>A seller looks at the request and calls or writes if it’s worth it. The automatic reply buys you the time.</span></div></li>
             <li><span class="n">3</span><div><strong>Within the promised time: the quote</strong><span>When the answers are in, the quote goes out by the time the first reply promised.</span></div></li>
           </ol>
-          <p>The automatic reply on its own doesn’t win anything. What it does is make sure no request is silent for a weekend, and that the person who picks it up has what they need to act.</p>
+          <p>The automatic reply doesn’t win orders on its own. But no request sits unanswered for a weekend, and whoever picks it up has what they need.</p>
         </section>
 
         <section id="measure">
           <h2><span class="h-num">6</span> How do you measure your own first hour?</h2>
-          <p>Most teams have never measured their response time, and most guess it’s faster than it is. You can find out in an afternoon.</p>
+          <p>Most teams have never measured their response time, and most think it’s faster than it is. You can find out in an afternoon.</p>
           <ol class="deliverables">
             <li><span class="n">1</span><div><strong>Take your last 20 quote requests</strong><span>From the shared inbox, or wherever they arrive.</span></div></li>
             <li><span class="n">2</span><div><strong>Note two times for each</strong><span>When the email arrived, and when the customer first heard back from a person.</span></div></li>
             <li><span class="n">3</span><div><strong>Count how many were answered within the hour</strong><span>Then within the day, after a day, and never.</span></div></li>
-            <li><span class="n">4</span><div><strong>Compare with the 37%</strong><span>Treat it as a sense check rather than a target. Then look at the slowest ones: where did they wait?</span></div></li>
+            <li><span class="n">4</span><div><strong>Compare with the 37%</strong><span>Use it as a sense check, not a target. Then look at the slowest ones: where did they wait?</span></div></li>
           </ol>
-          <p>If the waiting turns out to be the problem, that’s the kind of thing the two days are for. You can read <a href="method">how the method works</a>.</p>
+          <p>If waiting is the problem, that’s the kind of thing we find in two days on site. Read about the <a href="process-analysis">process analysis</a>.</p>
           <p class="bg-note" style="font-family:var(--sans);font-size:14px;color:var(--gray-600)">Source: James B. Oldroyd, Kristina McElheran and David Elkington, “The Short Life of Online Sales Leads”, Harvard Business Review, March 2011. The figures above are as reported in the article and widely cited summaries of it.</p>
         </section>
       </article>
@@ -343,7 +342,7 @@
               <p class="step-bars"><span class="sr-only">1 of 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
               <h3 class="step-q" id="cf-step1-q">What takes too long for you?</h3>
               <div class="field">
-                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="For example: quotes take two days because pricing lives in one spreadsheet."></textarea>
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="Quotes take two days because pricing lives in one spreadsheet."></textarea>
                 <p class="step-note" id="cf-message-note">A line or two is plenty. We’ll cover the rest on the call.</p>
                 <p class="field-error" id="cf-message-error"></p>
               </div>
@@ -434,7 +433,7 @@
         <nav class="sf-nav" aria-label="Footer">
           <a href="services">Services</a>
           <a href="method">Method</a>
-          <a href="articles">Articles</a>
+          <a href="articles">Articles &amp; cases</a>
           <a href="#contact">Contact</a>
         </nav>
       </div>
@@ -445,7 +444,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=37"></script>
+  <script src="main.js?v=38"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
