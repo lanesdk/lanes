@@ -1141,6 +1141,20 @@ svg { display: block; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gray-300); }
 .prose a:hover { text-decoration-color: var(--gray-950); }
 
+/* industry pages: case and article cards */
+.read-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0 12px; }
+.prose a.read-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--gray-200); border-radius: 14px; background: var(--gray-050); color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.prose a.read-card:hover { transform: translateY(-2px); border-color: var(--gray-250); box-shadow: 0 14px 30px -18px rgba(20, 20, 19, .3); }
+.read-art { margin: 0; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--gray-200); }
+.read-art svg { display: block; width: 100%; height: 100%; }
+.read-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 18px; font-family: var(--sans); }
+.read-meta { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gray-500); }
+.read-body strong { font-size: 17px; line-height: 1.3; font-weight: 600; color: var(--gray-950); }
+.read-desc { font-size: 14px; line-height: 1.45; color: var(--gray-600); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.read-more { font-size: 15px; }
+@media (max-width: 640px) { .read-cards { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .prose a.read-card { transition: none; } .prose a.read-card:hover { transform: none; } }
+
 /* ==========================================================================
    Article: How we estimate the time you'll get back
    ========================================================================== */
