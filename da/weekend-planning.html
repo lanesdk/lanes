@@ -165,10 +165,10 @@
         <nav class="toc toc-hero" aria-label="Indhold">
           <ol>
             <li><a href="#introduction"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">Indledning</span></a></li>
-            <li><a href="#how-it-ran"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">Hvordan det foregik</span></a></li>
-            <li><a href="#where-time-went"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad det kostede</span></a></li>
-            <li><a href="#with-an-app"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad webappen gjorde</span></a></li>
-            <li><a href="#changes"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Når planen ændrer sig</span></a></li>
+            <li><a href="#how-it-ran"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">En tavle og en hel uge</span></a></li>
+            <li><a href="#where-time-went"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Ekstra biler og dage på 16 timer</span></a></li>
+            <li><a href="#with-an-app"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Algoritmen lægger planen</span></a></li>
+            <li><a href="#changes"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Når nogen bliver syge</span></a></li>
           </ol>
         </nav>
       </div>
@@ -185,10 +185,10 @@
         </dl>
         <nav class="side-toc" aria-label="På denne side">
           <a href="#introduction">Indledning</a>
-          <a href="#how-it-ran">Hvordan det foregik</a>
-          <a href="#where-time-went">Hvad det kostede</a>
-          <a href="#with-an-app">Hvad webappen gjorde</a>
-          <a href="#changes">Når planen ændrer sig</a>
+          <a href="#how-it-ran">En tavle og en hel uge</a>
+          <a href="#where-time-went">Ekstra biler og dage på 16 timer</a>
+          <a href="#with-an-app">Algoritmen lægger planen</a>
+          <a href="#changes">Når nogen bliver syge</a>
         </nav>
       </aside>
 
@@ -209,7 +209,7 @@
         <dl class="case-facts" aria-label="Casen kort"><div><dt>Virksomhed</dt><dd>Arrangementer i hele Danmark</dd></div><div><dt>Opgave</dt><dd>10 biler og 30 ansatte pr. weekend</dd></div><div><dt>Før</dt><dd>1,5 person det meste af ugen</dd></div><div><dt>Efter</dt><dd>Ca. 2 timer</dd></div><div><dt>Løsning</dt><dd>Webapp, der regner planen ud</dd></div></dl>
 
         <section id="how-it-ran">
-          <h2><span class="h-num">2</span> Hvordan foregik det?</h2>
+          <h2><span class="h-num">2</span> En tavle og en hel uge</h2>
           <p>Arrangementerne lå i virksomhedens system, men planen blev lagt på en tavle. Alle opgaverne kom op, og så prøvede planlæggerne at få det til at gå op så godt som muligt.</p>
           <p>Det var svært at holde overblikket. Når en medarbejder blev syg, eller et arrangement ændrede sig, skulle en stor del af fordelingen laves om.</p>
           <figure class="prose-figure">
@@ -253,13 +253,13 @@
         </section>
 
         <section id="where-time-went">
-          <h2><span class="h-num">3</span> Hvad kostede det?</h2>
+          <h2><span class="h-num">3</span> Ekstra biler og dage på 16 timer</h2>
           <p>Planlægningen tog halvanden person det meste af ugen. Det var tid, der ellers kunne være gået til at sælge og forberede arrangementerne.</p>
           <p>Planen holdt heller ikke altid. Der blev glemt ting, og biler blev pakket forkert. Nogle weekender kørte der en bil mere end nødvendigt, og nogle medarbejdere endte med at være af sted i 16 timer, fordi planen ikke gik op. De faste regler blev ikke altid overholdt.</p>
         </section>
 
         <section id="with-an-app">
-          <h2><span class="h-num">4</span> Hvad gjorde webappen?</h2>
+          <h2><span class="h-num">4</span> Algoritmen lægger planen</h2>
           <p>Løsningen blev en webapp, der hentede arrangementerne fra det system, virksomheden allerede brugte. Under den ligger en matematisk optimeringsalgoritme, der lægger en plan for hele weekenden.</p>
           <p>Algoritmen fordeler medarbejdere, biler og materiel ud fra køretider, opsætningstider og de faste regler. Planlæggeren ser planen igennem i webappen og kan tilpasse den, hvis der er noget, de vil have anderledes.</p>
           <p>Med webappen tog planlægningen af en weekend omkring to timer.</p>
@@ -297,7 +297,7 @@
         </section>
 
         <section id="changes">
-          <h2><span class="h-num">5</span> Hvad sker der, når planen ændrer sig?</h2>
+          <h2><span class="h-num">5</span> Når nogen bliver syge</h2>
           <p>Når en medarbejder bliver syg, eller et arrangement flytter, regner algoritmen planen igennem igen. Planlæggeren skal ikke selv finde ud af, hvem der kan tage over, og hvad det betyder for de andre biler.</p>
           <p>Reglerne er bygget ind i beregningen, så en ny plan overholder dem på samme måde som den første.</p>
         </section>
