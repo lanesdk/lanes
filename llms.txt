@@ -21,6 +21,7 @@ Contact: hello@lanes.dk, +45 91 74 05 80. CVR 42945722.
 - [Services](https://lanes.dk/services): the five services, what each one does and the problem it removes
 - [The lanes method](https://lanes.dk/method): the two-day analysis step by step, the deliverable, and what happens if you go ahead
 - [Process analysis](https://lanes.dk/process-analysis): two days on site with your team and a short report with the process today, a proposal and an estimate, DKK 15,000 excl. VAT
+- [Built with AI](https://lanes.dk/built-with-ai): for teams that have already built something with AI tools: four hours of one-to-one advice and a walkthrough of what it takes to get it into production, DKK 5,000 excl. VAT
 - [Sales and quotes](https://lanes.dk/sales-and-quotes): faster quotes, questions asked up front, follow-up and a tidy CRM, built on readable rules
 - [Data and systems](https://lanes.dk/data-and-systems): CRM, ERP, webshop and email connected, duplicates and old records cleaned up
 - [Sales automation](https://lanes.dk/sales-automation): lead routing, first replies, follow-up on quiet quotes and CRM hygiene, built on readable rules

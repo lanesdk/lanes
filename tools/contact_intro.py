@@ -16,11 +16,13 @@ STATEMENT = {
         "_default": "<strong>Is your team spending its days on work that should run itself?</strong> We can do something about that.",
         "ai-consultant-aalborg": "<strong>Got an AI project that needs a hand?</strong> Tell us what you’re missing.",
         "machine-learning": "<strong>Got an idea for machine learning?</strong> Tell us about the task and your data.",
+        "built-with-ai": "<strong>Built something that needs to go live?</strong> Tell us briefly what it does.",
     },
     "da": {
         "_default": "<strong>Bruger jeres team dagene på opgaver, der burde klare sig selv?</strong> Det kan vi gøre noget ved.",
         "ai-konsulent-aalborg": "<strong>Har I et AI-projekt, der mangler en hånd?</strong> Fortæl os, hvad I mangler.",
         "maskinlaering": "<strong>Har I en idé til maskinlæring?</strong> Fortæl os om opgaven og jeres data.",
+        "built-with-ai": "<strong>Har I bygget noget, der skal i drift?</strong> Fortæl os kort, hvad det kan.",
     },
 }
 

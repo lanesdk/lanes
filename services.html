@@ -101,6 +101,19 @@
     "position": 5,
     "item": {
      "@type": "Service",
+     "name": "Walkthrough of what you’ve built with AI",
+     "description": "Four hours of one-to-one advice on what you’ve built with AI. DKK 5,000 excl. VAT.",
+     "url": "https://lanes.dk/built-with-ai",
+     "provider": {
+      "@id": "https://lanes.dk/#organization"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 6,
+    "item": {
+     "@type": "Service",
      "name": "Operations",
      "description": "Hosting from DKK 500, monitoring with up to 1 hour of fixes from DKK 1,500, and round-the-clock fixes by an AI agent from DKK 3,000 per month, excl. VAT.",
      "url": "https://lanes.dk/services#operations",
@@ -155,6 +168,17 @@
     .ops-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
     .ops + .contact { padding-top: clamp(64px, 7vw, 104px); }
     @media (max-width: 800px) { .ops-tiers { grid-template-columns: 1fr; } .ops-tier + .ops-tier { border-left: 0; border-top: 1px solid var(--gray-200); } }
+    .svc-built { padding-top: 16px; }
+    .svc-built a { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; background: #CBCADB; border-radius: 16px; color: var(--gray-950); text-decoration: none; }
+    .svc-built a > div { padding: clamp(24px, 3vw, 36px) clamp(24px, 4vw, 52px); }
+    .svc-built a > div + div { border-left: 1px solid rgba(20, 20, 19, .14); }
+    .svc-built h2 { font: 400 clamp(26px, 2.4vw, 34px)/1.12 var(--serif); letter-spacing: -.01em; }
+    .svc-built p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--gray-750); max-width: 48ch; }
+    .svc-built .svc-card-more { display: block; padding-top: 14px; }
+    .svc-built a:hover .svc-card-more { text-decoration: underline; text-underline-offset: 3px; }
+    .svc-built .built-price { font: 400 clamp(30px, 2.8vw, 40px)/1.1 var(--serif); letter-spacing: -.02em; color: var(--gray-950); margin: 0; }
+    .svc-built .built-sub { font-size: 14px; margin-top: 6px; }
+    @media (max-width: 800px) { .svc-built a { grid-template-columns: 1fr; } .svc-built a > div + div { border-left: 0; border-top: 1px solid rgba(20, 20, 19, .14); } }
   </style>
 </head>
 <body>
@@ -280,6 +304,13 @@
           </span>
         </a>
       </div>
+    </section>
+
+    <section class="wrap svc-built" id="built-with-ai">
+      <a href="built-with-ai">
+        <div><h2>Already built something with AI?</h2><p>We walk through it together and find out what it takes to get it into production.</p><span class="svc-card-more">Read about the walkthrough <span aria-hidden="true">→</span></span></div>
+        <div><p class="built-price">DKK&nbsp;5,000</p><p class="built-sub">4 hours one to one, excl. VAT</p></div>
+      </a>
     </section>
 
     <section class="wrap ops" id="operations">
