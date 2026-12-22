@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>When is something worth fixing? · lanes</title>
+  <meta name="description" content="One year is our rule of thumb. See how we do the maths, what else counts when it takes longer, and who decides in the end." />
+  <meta property="og:title" content="When is something worth fixing?" />
+  <meta property="og:image" content="https://lanes.dk/og/when-is-it-worth-fixing.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:description" content="One year is a good rule of thumb, but not the whole answer." />
+  <meta name="theme-color" content="#141413" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://lanes.dk/when-is-it-worth-fixing" />
+  <link rel="alternate" hreflang="en" href="https://lanes.dk/when-is-it-worth-fixing" />
+  <link rel="alternate" hreflang="da" href="https://lanes.dk/da/when-is-it-worth-fixing" />
+  <link rel="alternate" hreflang="x-default" href="https://lanes.dk/when-is-it-worth-fixing" />
+  <meta property="og:url" content="https://lanes.dk/when-is-it-worth-fixing" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="da_DK" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:author" content="https://lanes.dk/about" />
+  <meta property="og:site_name" content="lanes" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://lanes.dk/when-is-it-worth-fixing#article",
+  "headline": "When is something worth fixing?",
+  "description": "One year is our rule of thumb. See how we do the maths, what else counts when it takes longer, and who decides in the end.",
+  "url": "https://lanes.dk/when-is-it-worth-fixing",
+  "mainEntityOfPage": "https://lanes.dk/when-is-it-worth-fixing",
+  "image": "https://lanes.dk/og/when-is-it-worth-fixing.png",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://lanes.dk/#danni-dahl",
+    "name": "Danni Dahl",
+    "url": "https://lanes.dk/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://lanes.dk/#organization",
+    "name": "lanes",
+    "url": "https://lanes.dk/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://lanes.dk/#website"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://lanes.dk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Articles",
+      "item": "https://lanes.dk/articles"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "When is something worth fixing?",
+      "item": "https://lanes.dk/when-is-it-worth-fixing"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=85" />
+  <style>
+    .pay-s { display: none; }
+    .pay-art { background: var(--gray-100); border-radius: 16px; }
+    .calc { margin: 32px 0; padding: 24px; border-radius: 16px; background: var(--gray-100); display: grid; gap: 16px; font-family: var(--sans); }
+    .calc input[type="range"] { width: 100%; height: 28px; padding: 0; border: 0; background: none; box-shadow: none; accent-color: var(--clay); }
+    .calc input[type="range"]:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; border-radius: 6px; }
+    .calc output { color: var(--clay-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .calc-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+    .calc-in { display: grid; gap: 16px; align-content: start; }
+    .calc .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 12px; }
+    .calc-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .verdict-order { margin-top: 8px; }
+    .verdict-order[hidden] { display: none; }
+    .money { position: relative; }
+    .money input { font-variant-numeric: tabular-nums; }
+    .money span { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; font-size: 15px; color: var(--gray-600); pointer-events: none; }
+    .money-da span { right: 14px; } .money-da input { padding-right: 42px; }
+    .money-en span { left: 14px; } .money-en input { padding-left: 54px; }
+    .verdict { padding: 14px 20px; border-radius: 12px; background: #E3DACC; transition: background .25s ease; }
+    .verdict[data-state="yes"] { background: #BCD1CA; }
+    .verdict[data-state="no"] { background: #EBCECE; }
+    .calc .verdict p { margin: 0; }
+    .verdict-kicker { font-size: 13px; color: var(--gray-700); }
+    .calc .verdict .verdict-main { margin-top: 6px; font: 400 clamp(28px, 2.6vw, 34px)/1.1 var(--serif); letter-spacing: -.02em; color: var(--gray-950); }
+    .calc .verdict .verdict-text { margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--gray-750); }
+    .live { padding: 16px 20px 10px; border-radius: 12px; background: var(--gray-050); }
+    .calc .live p { margin: 0; }
+    .live-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--gray-700); }
+    .live-key span { display: inline-flex; align-items: center; gap: 7px; }
+    .live-key i { width: 16px; height: 3px; border-radius: 2px; background: #141413; }
+    .live-key .k-value { background: var(--line); }
+    .live-key .k-year { width: 12px; height: 12px; background: #D8E3DC; }
+    .live-plot { display: block; width: 100%; height: 210px; margin-top: 10px; font-family: var(--sans); font-size: 13px; }
+    .calc-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+    .calc-out div { padding: 0 2px; }
+    .calc-out dt { font-size: 13px; line-height: 1.35; color: var(--gray-600); }
+    .calc-out dd { margin: 4px 0 0; font: 400 21px/1.1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .calc-note { font-size: 13px; line-height: 1.5; color: var(--gray-600); }
+    .print-only { display: none; }
+    @media (max-width: 640px) {
+      .pay-l { display: none; } .pay-s { display: block; }
+      .calc-top { grid-template-columns: minmax(0, 1fr); }
+      .calc { padding: 18px; } .calc-out { grid-template-columns: 1fr; } .calc-out div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 2px; } .calc-out dd { margin: 0; }
+      .verdict { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .verdict { transition: none; } }
+    @media print { .print-only { display: block; } .no-print { display: none; } .pay-art svg { width: 82%; margin: 0 auto; } .pay-l { display: block; } .pay-s { display: none; } }
+  </style>
+</head>
+<body class="page-article">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header on-dark" id="top">
+    <div class="wrap header-inner">
+      <nav class="nav-left" aria-label="Main">
+        <div class="dd">
+          <button class="pill dd-btn" type="button" aria-expanded="false" aria-controls="dd-services">
+            Services <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+          </button>
+          <div class="dd-panel" id="dd-services" hidden>
+            <div class="dd-list">
+              <a href="process-analysis"><strong>Process analysis</strong><span>Two days on site and a short report</span></a>
+              <a href="sales-and-quotes"><strong>Sales and quotes</strong><span>Faster quotes, follow-up and a tidy CRM</span></a>
+              <a href="data-and-systems"><strong>Data and systems</strong><span>Systems that talk to each other, and data you can trust</span></a>
+              <a href="machine-learning"><strong>Machine learning</strong><span>AI projects with your developers</span></a>
+              <a class="dd-all" href="services">All services <span aria-hidden="true">→</span></a>
+            </div>
+            <a class="dd-feature" href="draw-your-own-swimlane">
+              <span class="dd-art grain" aria-hidden="true">
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><path d="M44 20H60V60H78M108 60H124V100H138" fill="none" stroke="#141413" stroke-width="1.6"/><g stroke="#141413" stroke-width="1.4"><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5"/><rect x="78" y="52" width="30" height="16" rx="3" fill="#FAF9F5"/><rect x="138" y="92" width="30" height="16" rx="3" fill="#D97757"/></g></svg>
+              </span>
+              <strong>Draw your own swimlane</strong>
+              <span>Guide · In one afternoon <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+        <div class="dd">
+          <button class="pill dd-btn" type="button" aria-expanded="false" aria-controls="dd-industries">
+            Industries <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+          </button>
+          <div class="dd-panel dd-panel--ind" id="dd-industries" hidden>
+            <div class="dd-tiles">
+              <a class="dd-tile" href="manufacturing"><span class="dd-art grain" aria-hidden="true"><svg viewBox="0 0 200 90"><rect width="200" height="90" fill="#E3DACC"/><g fill="none" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"><path d="M40 74V48L62 36V48L84 36V48L106 36V48L128 36V74Z" fill="#FAF9F5"/><path d="M136 74V22H148V74" fill="#FAF9F5"/><rect x="52" y="58" width="12" height="16" fill="#BCD1CA"/><rect x="76" y="54" width="18" height="10" fill="#E3DACC"/><path d="M24 74H176"/></g></svg></span><strong>Manufacturing</strong><span>Enquiries, quotes and orders in the ERP</span></a>
+              <a class="dd-tile" href="construction"><span class="dd-art grain" aria-hidden="true"><svg viewBox="0 0 200 90"><rect width="200" height="90" fill="#BCD1CA"/><g fill="none" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"><path d="M56 74V18M56 22H150M56 22L72 16M138 22V38"/><path d="M56 34L66 22M56 48L66 34M56 62L66 48" stroke-opacity=".5"/><rect x="130" y="38" width="16" height="12" fill="#E3DACC"/><path d="M84 74V48H128V74" fill="#FAF9F5"/><path d="M84 58H128M84 66H128M99 48V74M113 48V74" stroke-opacity=".45"/><path d="M24 74H176"/></g></svg></span><strong>Construction</strong><span>Tenders, quotes and subcontractors</span></a>
+              <a class="dd-tile" href="wholesale"><span class="dd-art grain" aria-hidden="true"><svg viewBox="0 0 200 90"><rect width="200" height="90" fill="#F0D6CB"/><g fill="none" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"><path d="M44 74V26H156V74" fill="#FAF9F5"/><path d="M44 42H156M44 58H156" stroke-opacity=".45"/><rect x="52" y="30" width="16" height="12" fill="#E3DACC"/><rect x="74" y="30" width="16" height="12" fill="#BCD1CA"/><rect x="120" y="30" width="16" height="12" fill="#E3DACC"/><rect x="60" y="46" width="16" height="12" fill="#BCD1CA"/><rect x="98" y="46" width="16" height="12" fill="#E3DACC"/><rect x="84" y="62" width="16" height="12" fill="#E3DACC"/><rect x="130" y="62" width="16" height="12" fill="#BCD1CA"/><path d="M24 74H176"/></g></svg></span><strong>Wholesalers and distributors</strong><span>Orders from email, prices and product data</span></a>
+              <a class="dd-tile" href="installers"><span class="dd-art grain" aria-hidden="true"><svg viewBox="0 0 200 90"><rect width="200" height="90" fill="#FAF9F5"/><g fill="none" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"><path d="M60 74V48H80V28H124" stroke="#BCD1CA" stroke-width="7" stroke-linecap="round"/><path d="M60 74V48H80V28H124" stroke-linecap="round"/><rect x="124" y="20" width="24" height="16" rx="3" fill="#E3DACC"/><circle cx="102" cy="28" r="6" fill="#FAF9F5"/><path d="M102 23V33"/><path d="M92 74V56H118V74" fill="#FAF9F5"/><path d="M24 74H176"/></g></svg></span><strong>Installers</strong><span>Enquiries, standard quotes and invoicing</span></a>
+            </div>
+            <div class="dd-list"><a class="dd-all" href="industries">All industries <span aria-hidden="true">→</span></a></div>
+          </div>
+        </div>
+        <a class="pill" href="about">About</a>
+      </nav>
+
+      <a class="brand" href="./" aria-label="lanes, home">
+        <svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><rect class="mark-bar" x="0" y=".25" width="22" height="4.5" rx="2.25"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect class="mark-bar" x="0" y="15.25" width="15" height="4.5" rx="2.25"/></svg>
+        <span class="brand-text" aria-hidden="true">lanes</span>
+      </a>
+
+      <div class="nav-right">
+        <a class="pill pill-lang" href="da/when-is-it-worth-fixing" lang="da" hreflang="da" aria-label="Dansk version">DA</a>
+        <a class="pill" href="articles">Articles &amp; cases</a>
+        <a class="pill pill-dark" href="#contact">Book a call</a>
+        <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="wrap">
+        <a href="services">Services</a>
+        <a href="industries">Industries</a>
+        <a href="about">About</a>
+        <a href="articles">Articles &amp; cases</a>
+        <a href="#contact">Book a call</a>
+        <a href="da/when-is-it-worth-fixing" lang="da" hreflang="da">Dansk</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="print-head" aria-hidden="true"><span class="print-brand"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="0" y=".25" width="22" height="4.5" rx="2.25" fill="#141413"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect x="0" y="15.25" width="15" height="4.5" rx="2.25" fill="#141413"/></svg>lanes</span><span>lanes.dk/when-is-it-worth-fixing</span></div>
+    
+
+    <!-- ============ ARTICLE HERO ============ -->
+    <section class="article-hero grain" data-header-dark>
+      <svg class="est-hero" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="wh-glow" cx="50%" cy="105%" r="70%"><stop offset="0" stop-color="#D97757" stop-opacity=".24" /><stop offset=".6" stop-color="#D97757" stop-opacity=".05" /><stop offset="1" stop-color="#D97757" stop-opacity="0" /></radialGradient>
+          <pattern id="wh-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#D97757" stroke-opacity=".5" stroke-width="2" /></pattern>
+        </defs>
+        <rect width="1440" height="900" fill="url(#wh-glow)" />
+        <g fill="none" stroke-linecap="round">
+          <path d="M1090 640H1410" stroke="#FAF9F5" stroke-opacity=".22" stroke-width="2" />
+          <path d="M1090 632V648M1130 632V648M1170 632V648M1210 632V648M1250 632V648M1290 632V648M1330 632V648M1370 632V648M1410 632V648" stroke="#FAF9F5" stroke-opacity=".22" stroke-width="2" />
+          <path d="M1290 440L1410 320V410Z" fill="url(#wh-hatch)" />
+          <path d="M1090 490L1410 410" stroke="#FAF9F5" stroke-opacity=".5" stroke-width="3" />
+          <path d="M1090 640L1410 320" stroke="#D97757" stroke-width="3" />
+          <path d="M1290 440V640" stroke="#FAF9F5" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 9" />
+        </g>
+        <circle cx="1290" cy="440" r="10" fill="#D97757" />
+      </svg>
+
+      <div class="article-hero-inner wrap">
+        <p class="kicker">Article · Danni Dahl</p>
+        <h1 class="stagger">
+          <span>When is something</span>
+          <span>worth fixing?</span>
+        </h1>
+
+        <nav class="toc toc-hero" aria-label="Contents">
+          <ol>
+            <li><a href="#introduction"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">Introduction</span></a></li>
+            <li><a href="#hours"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">What the hours are worth</span></a></li>
+            <li><a href="#under-a-year"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Under a year</span></a></li>
+            <li><a href="#over-a-year"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Over a year</span></a></li>
+            <li><a href="#more-sales"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">How we count extra sales</span></a></li>
+            <li><a href="#calculator"><span class="n">6</span><span class="leader" aria-hidden="true"></span><span class="t">Try your own numbers</span></a></li>
+            <li><a href="#not-worth-it"><span class="n">7</span><span class="leader" aria-hidden="true"></span><span class="t">When it doesn’t pay off</span></a></li>
+            <li><a href="#who-decides"><span class="n">8</span><span class="leader" aria-hidden="true"></span><span class="t">Who decides</span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ ARTICLE ============ -->
+    <div class="wrap article-grid">
+      <aside class="article-side">
+        <dl class="article-meta">
+          <div><dt>Written by</dt><dd>Danni Dahl</dd></div>
+          <div><dt>Category</dt><dd>Writing</dd></div>
+          <div><dt>Published</dt><dd><time datetime="2026-12-22">22 December 2026</time></dd></div>
+          <div><dt>Reading time</dt><dd>4 min</dd></div>
+          <div class="pdf-row"><dt>PDF</dt><dd><a class="pdf-link" href="pdf/lanes-when-is-it-worth-fixing.pdf" download>Download</a></dd></div>
+        </dl>
+        <nav class="side-toc" aria-label="On this page">
+          <a href="#introduction">Introduction</a>
+          <a href="#hours">What the hours are worth</a>
+          <a href="#under-a-year">Under a year</a>
+          <a href="#over-a-year">Over a year</a>
+          <a href="#more-sales">How we count extra sales</a>
+          <a href="#calculator">Try your own numbers</a>
+          <a href="#not-worth-it">When it doesn’t pay off</a>
+          <a href="#who-decides">Who decides</a>
+        </nav>
+      </aside>
+
+      <article class="prose">
+        <section id="introduction">
+          <h2 class="sr-only">When is something worth fixing?</h2>
+          <p class="prose-lede">If the solution can pay for itself within a year, the problem is worth fixing. If it takes longer, it can still be a good idea, but then you’re the one to judge.</p>
+          <div class="callout"><p class="callout-title">In short</p><p>We compare the value of the time you save with what the solution costs in its first year. If the time is worth more, we recommend going ahead. If it isn’t, we show you what else you’d get out of it, such as more orders or fewer mistakes. Then you decide whether it’s worth it, and if you say no, you don’t pay for the analysis.</p></div>
+          <p>We promise that you don’t pay for the <a href="process-analysis">process analysis</a> if we find nothing worth fixing. That promise is only useful if you know what we mean by it, so we’ve written the rule down.</p>
+        </section>
+
+        <section id="hours">
+          <h2><span class="h-num">2</span> What are the hours worth?</h2>
+          <p>We start with the hours, because they’re the easiest to check. During the analysis we find out how long the task takes today and how long it will take afterwards. We multiply the difference by your own hourly cost. You can read more about <a href="how-we-estimate-time">how we estimate the time</a>.</p>
+          <p>Here is the same solution in two companies. It costs DKK&nbsp;55,000 to build and DKK&nbsp;500 a month in hosting, which is DKK&nbsp;6,000 a year. An hour of work costs both companies DKK&nbsp;350. The example is made up and only there to show how we do the maths. If you also choose <a href="services#operations">monitoring</a>, we include it.</p>
+
+          <div class="split-table st-3 st-plain" role="table" aria-label="The same solution in two companies">
+            <div class="st-row st-head" role="row"><span role="columnheader">The first year</span><span role="columnheader">Company A</span><span role="columnheader">Company B</span></div>
+            <div class="st-row" role="row"><span role="cell">Time saved per week</span><span role="cell">5 hours</span><span role="cell">3 hours</span></div>
+            <div class="st-row" role="row"><span role="cell">Value of that time over 46 working weeks</span><span role="cell">DKK&nbsp;80,500</span><span role="cell">DKK&nbsp;48,300</span></div>
+            <div class="st-row" role="row"><span role="cell">Cost of building the solution and a year of hosting</span><span role="cell">DKK&nbsp;61,000</span><span role="cell">DKK&nbsp;61,000</span></div>
+            <div class="st-row st-total" role="row"><span role="cell">Difference</span><span role="cell">DKK&nbsp;19,500 ahead</span><span role="cell">DKK&nbsp;12,700 short</span></div>
+          </div>
+
+          <p>For company A, the solution has paid for itself after almost 9 months. For company B, it takes almost 16.</p>
+
+          <figure class="prose-figure">
+            <div class="figure-art pay-art"><svg class="pay-l" viewBox="0 0 720 400" role="img" aria-label="Chart over 24 months. For company A the solution has paid for itself after 9 months, which is within a year. For company B it takes 16 months."><g font-family="Figtree, sans-serif" font-size="13" fill="#3D3D3A"><rect x="72" y="44" width="309.0" height="296" fill="#BCD1CA" fill-opacity=".55"/><text x="82" y="65" font-weight="600" fill="#141413">Within a year</text><path d="M72 221.6H690" stroke="#141413" stroke-opacity=".1"/><text x="62" y="225.6" text-anchor="end" fill="#5E5D59">50,000</text><path d="M72 103.2H690" stroke="#141413" stroke-opacity=".1"/><text x="62" y="107.2" text-anchor="end" fill="#5E5D59">100,000</text><path d="M72 340H690" stroke="#141413" stroke-width="1.5"/><path d="M72.0 340v6" stroke="#141413" stroke-width="1.5"/><text x="72.0" y="363" text-anchor="middle" fill="#5E5D59">0</text><path d="M226.5 340v6" stroke="#141413" stroke-width="1.5"/><text x="226.5" y="363" text-anchor="middle" fill="#5E5D59">6</text><path d="M381.0 340v6" stroke="#141413" stroke-width="1.5"/><text x="381.0" y="363" text-anchor="middle" fill="#5E5D59">12</text><path d="M535.5 340v6" stroke="#141413" stroke-width="1.5"/><text x="535.5" y="363" text-anchor="middle" fill="#5E5D59">18</text><path d="M690.0 340v6" stroke="#141413" stroke-width="1.5"/><text x="690.0" y="363" text-anchor="middle" fill="#5E5D59">24</text><text x="381.0" y="383" text-anchor="middle" fill="#5E5D59">Months after the start</text><path d="M300.1 199.3V340M473.8 191.3V340" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 5"/><path d="M72 209.8L690 181.3" stroke="#141413" stroke-width="2.4" fill="none"/><path d="M72 340L690.0 111.3" stroke="#5C57A8" stroke-width="3" fill="none"/><path d="M72 340L551.8 44" stroke="#C6613F" stroke-width="3" fill="none"/><circle cx="300.1" cy="199.3" r="7" fill="#C6613F" stroke="#F5F4ED" stroke-width="2.5"/><circle cx="473.8" cy="191.3" r="7" fill="#5C57A8" stroke="#F5F4ED" stroke-width="2.5"/><text x="561.8" y="56" font-weight="600" fill="#141413">Company A</text><text x="690" y="99.3" text-anchor="end" font-weight="600" fill="#141413">Company B</text><text x="82" y="179.8" font-weight="600" fill="#141413">Cost of the solution</text><rect x="262.3" y="302" width="75.6" height="24" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="1.2"/><text x="300.1" y="318.5" text-anchor="middle" font-weight="600" fill="#141413">9 months</text><rect x="432.4" y="302" width="82.8" height="24" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="1.2"/><text x="473.8" y="318.5" text-anchor="middle" font-weight="600" fill="#141413">16 months</text><text x="72" y="26" font-weight="600" font-size="15" fill="#141413">When has the solution paid for itself?</text></g></svg><svg class="pay-s" viewBox="0 0 360 430" role="img" aria-label="Chart over 24 months. For company A the solution has paid for itself after 9 months, which is within a year. For company B it takes 16 months."><g font-family="Figtree, sans-serif" font-size="13" fill="#3D3D3A"><rect x="14" y="64" width="166.0" height="308" fill="#BCD1CA" fill-opacity=".55"/><text x="24" y="85" font-weight="600" fill="#141413">Within a year</text><path d="M14 248.8H346" stroke="#141413" stroke-opacity=".1"/><path d="M14 125.6H346" stroke="#141413" stroke-opacity=".1"/><path d="M14 372H346" stroke="#141413" stroke-width="1.5"/><path d="M14.0 372v6" stroke="#141413" stroke-width="1.5"/><text x="14.0" y="395" text-anchor="start" fill="#5E5D59">0</text><path d="M97.0 372v6" stroke="#141413" stroke-width="1.5"/><text x="97.0" y="395" text-anchor="middle" fill="#5E5D59">6</text><path d="M180.0 372v6" stroke="#141413" stroke-width="1.5"/><text x="180.0" y="395" text-anchor="middle" fill="#5E5D59">12</text><path d="M263.0 372v6" stroke="#141413" stroke-width="1.5"/><text x="263.0" y="395" text-anchor="middle" fill="#5E5D59">18</text><path d="M346.0 372v6" stroke="#141413" stroke-width="1.5"/><text x="346.0" y="395" text-anchor="end" fill="#5E5D59">24</text><text x="180.0" y="415" text-anchor="middle" fill="#5E5D59">Months after the start</text><path d="M136.6 225.6V372M229.8 217.3V372" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 5"/><path d="M14 236.5L346 206.9" stroke="#141413" stroke-width="2.4" fill="none"/><path d="M14 372L346.0 134.0" stroke="#5C57A8" stroke-width="3" fill="none"/><path d="M14 372L271.8 64" stroke="#C6613F" stroke-width="3" fill="none"/><circle cx="136.6" cy="225.6" r="7" fill="#C6613F" stroke="#F5F4ED" stroke-width="2.5"/><circle cx="229.8" cy="217.3" r="7" fill="#5C57A8" stroke="#F5F4ED" stroke-width="2.5"/><text x="346" y="55" text-anchor="end" font-weight="600" fill="#141413">Company A</text><text x="346" y="122.0" text-anchor="end" font-weight="600" fill="#141413">Company B</text><text x="24" y="192.5" font-weight="600" fill="#141413">Cost of the solution</text><rect x="98.8" y="334" width="75.6" height="24" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="1.2"/><text x="136.6" y="350.5" text-anchor="middle" font-weight="600" fill="#141413">9 months</text><rect x="188.4" y="334" width="82.8" height="24" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="1.2"/><text x="229.8" y="350.5" text-anchor="middle" font-weight="600" fill="#141413">16 months</text><text x="242.2" y="265.8" fill="#5E5D59">DKK 50,000</text><text x="14" y="30" font-weight="600" font-size="14.5" fill="#141413">When has the solution paid for itself?</text></g></svg></div>
+            <figcaption>The coloured lines show the value of the time saved, and the black line shows what the solution has cost so far. Where they meet, it has paid for itself. Amounts in DKK.</figcaption>
+          </figure>
+        </section>
+
+        <section id="under-a-year">
+          <h2><span class="h-num">3</span> What do you do when it takes less than a year?</h2>
+          <p>You go ahead. In company A the hours pay for the whole solution, so nobody has to believe in a sales forecast. We also use the low end of the estimate, which leaves some room if something turns out to be difficult.</p>
+          <p>The hours are only worth something if they’re spent on something else, though. So decide in advance what they should go towards.</p>
+        </section>
+
+        <section id="over-a-year">
+          <h2><span class="h-num">4</span> What if it takes longer?</h2>
+          <p>Company B is DKK&nbsp;12,700 short in the first year. The idea can still be a good one, but the hours can’t pay for it alone. So we look at what else comes with it:</p>
+          <ul class="checks">
+            <li><strong>More orders.</strong> The customer gets the quote sooner, and nobody forgets to follow up.</li>
+            <li><strong>Fewer mistakes.</strong> A wrong price or item number can end in a credit note, extra freight and an unhappy customer.</li>
+            <li><strong>Less risk.</strong> Work doesn’t stop when the only person who knows the task is ill or leaves.</li>
+            <li><strong>Room to grow.</strong> You can take on more orders without hiring someone to type them in.</li>
+          </ul>
+        </section>
+
+        <section id="more-sales">
+          <h2><span class="h-num">5</span> How do we count extra sales?</h2>
+          <p>We don’t promise that you’ll sell more. Nobody knows in advance how many orders a faster quote will bring, so we leave them out of the estimate. Instead, we turn the question around:</p>
+
+          <blockquote class="pull">
+            <p>How many extra orders would it take for the solution to pay for itself within a year?</p>
+          </blockquote>
+
+          <p>Say company B earns DKK&nbsp;8,000 on an average order once goods and freight are paid for. Then it takes two extra orders to cover the DKK&nbsp;12,700.</p>
+          <p>You know better than we do whether that’s realistic. If you send 1,000 quotes a year, two more orders isn’t much. If you send 20, it’s quite a few.</p>
+        </section>
+
+        <section id="calculator">
+          <h2><span class="h-num">6</span> What do your own numbers say?</h2>
+          <p class="no-print">Enter your best guess, and be careful rather than optimistic with the hours. The calculator starts with the numbers from company A.</p>
+          <p class="print-only">Try your own idea in the calculator at lanes.dk/when-is-it-worth-fixing.</p>
+
+          <form class="calc" onsubmit="return false" aria-label="Calculator: when has the solution paid for itself?">
+            <div class="calc-top">
+            <div class="calc-in">
+            <div class="field">
+              <label for="w-hours">Time saved per week: <output id="w-hours-out" for="w-hours"></output></label>
+              <input id="w-hours" type="range" min="0.5" max="20" step="0.5" value="5" />
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="w-rate">Your hourly cost</label><div class="money money-en"><input id="w-rate" type="text" inputmode="numeric" autocomplete="off" maxlength="13" value="350" /><span aria-hidden="true">DKK</span></div></div>
+              <div class="field"><label for="w-build">Cost to build</label><div class="money money-en"><input id="w-build" type="text" inputmode="numeric" autocomplete="off" maxlength="13" value="55,000" /><span aria-hidden="true">DKK</span></div></div>
+            </div>
+            <div class="field">
+              <label for="w-run">Running it, per month</label>
+              <select id="w-run" autocomplete="off"><option value="6000">Hosting, from DKK 500</option><option value="18000">Monitoring, from DKK 1,500</option><option value="36000">24/7 fixes, from DKK 3,000</option></select>
+            </div>
+            </div>
+            <div class="verdict" id="w-verdict" data-state="yes">
+              <div aria-live="polite">
+                <p class="verdict-kicker" id="w-kicker">The solution has paid for itself after</p>
+                <p class="verdict-main" id="w-main"></p>
+                <p class="verdict-text" id="w-text"></p>
+              </div>
+              <div class="verdict-order" id="w-order-field" hidden><div class="field"><label for="w-order">Profit on an average order</label><div class="money money-en"><input id="w-order" type="text" inputmode="numeric" autocomplete="off" maxlength="13" value="8,000" /><span aria-hidden="true">DKK</span></div></div></div>
+            </div>
+            </div>
+            <div class="live" id="w-live">
+              <p class="live-key" aria-hidden="true"><span><i class="k-value"></i>Value of the time you save</span><span><i></i>Cost of the solution</span><span><i class="k-year"></i>Within a year</span></p>
+              <svg class="live-plot" id="w-plot" role="img"></svg>
+            </div>
+            <dl class="calc-out">
+              <div><dt>Value of the time per year</dt><dd id="w-value"></dd></div>
+              <div><dt>Cost in the first year</dt><dd id="w-cost"></dd></div>
+              <div><dt>Difference in the first year</dt><dd id="w-diff"></dd></div>
+            </dl>
+            <p class="calc-note">Based on 46 working weeks a year and our <a href="services#operations">starting prices for running it</a>.</p>
+          </form>
+        </section>
+
+        <section id="not-worth-it">
+          <h2><span class="h-num">7</span> When should you leave it alone?</h2>
+          <p>Some problems are annoying without being worth building a solution for. We usually advise against it when:</p>
+          <ul class="checks">
+            <li><strong>The task is rare.</strong> If it takes an hour a month, you can safely keep doing it by hand.</li>
+            <li><strong>The process is about to change.</strong> If you’re getting a new ERP system this summer, it’s better to wait until it’s in place.</li>
+            <li><strong>Everything has to go right.</strong> If the numbers only work when you save the most time possible and win more orders too, it’s too uncertain.</li>
+          </ul>
+          <h3>Sometimes the answer is almost free</h3>
+          <p>A checklist, a standard template or one less approval can be enough. That kind of thing is always worth fixing, because it pays for itself straight away, and you can usually do it yourselves.</p>
+        </section>
+
+        <section id="who-decides">
+          <h2><span class="h-num">8</span> Who decides in the end?</h2>
+          <p>When the analysis is done, we go through the numbers together. Then we end up in one of three places:</p>
+
+          <div class="callout">
+            <p class="callout-title">How the guarantee works</p>
+            <ol class="deliverables">
+              <li><span class="n">1</span><div><strong>It pays for itself within a year</strong><span>Then we’ve found something worth fixing, and you pay for the analysis.</span></div></li>
+              <li><span class="n">2</span><div><strong>It takes longer</strong><span>We show you what else you’d get out of it, and you judge whether it’s worth it. If it isn’t, you don’t pay for the analysis.</span></div></li>
+              <li><span class="n">3</span><div><strong>We find nothing</strong><span>Then you don’t pay for the analysis.</span></div></li>
+            </ol>
+          </div>
+
+          <p>Either way, you also decide what happens next. You can build the solution with us, <a href="not-the-intern">do it yourselves</a> or leave it.</p>
+        </section>
+      </article>
+    </div>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="wrap section contact" id="contact">
+      <div class="contact-head">
+        <h2 class="contact-title">Is there something worth fixing in your team?</h2>
+        <p class="contact-lede">Tell us what takes too long.</p>
+      </div>
+      <!-- contact-form:start -->
+      <div class="contact-box">
+        <aside class="contact-who">
+          <p class="contact-who-kicker">Book a call with</p>
+          <img src="/founder-thumb.webp" alt="Danni Dahl" width="104" height="104" loading="lazy" />
+          <p class="contact-who-name">Danni Dahl</p>
+          <p class="contact-who-role">Founder of lanes</p>
+          <ul class="contact-who-facts">
+            <li><strong>30 minutes</strong> on Teams</li>
+            <li><strong>A reply</strong> within one working day</li>
+            <li><strong>No</strong> commitment</li>
+          </ul>
+        </aside>
+        <div class="contact-card">
+          <form id="contact-form" class="contact-form" novalidate data-endpoint="https://api.web3forms.com/submit" data-access-key="1a8a4785-065c-4768-b7f1-a5bab40e44b1" data-fallback-email="hello@lanes.dk">
+            <fieldset class="form-step" data-step="1" aria-labelledby="cf-step1-q">
+              <p class="step-bars"><span class="sr-only">1 of 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
+              <h3 class="step-q" id="cf-step1-q">What takes too long for you?</h3>
+              <div class="field">
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="Quotes take two days because pricing lives in one spreadsheet."></textarea>
+                <p class="step-note" id="cf-message-note">A line or two is plenty. We’ll cover the rest on the call.</p>
+                <p class="field-error" id="cf-message-error"></p>
+              </div>
+              <div class="form-foot step-foot">
+                <button class="btn btn-dark btn-lg step-next" type="button">Next <span aria-hidden="true">→</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="2" aria-labelledby="cf-step2-q">
+              <p class="step-bars"><span class="sr-only">2 of 3</span><span aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></p>
+              <h3 class="step-q" id="cf-step2-q">Does one of these times suit you?</h3>
+              <p class="step-note">30 minutes on Teams. Times are Danish time.</p>
+              <div class="slots" id="cf-slots" aria-busy="true">
+                <p class="slots-msg" id="cf-slots-msg">Finding open times …</p>
+                <div class="slot-picks" role="group" aria-label="Suggested times" hidden></div>
+                <button class="slot-more" type="button" aria-expanded="false" hidden>Show more times</button>
+                <div class="slot-days" role="group" aria-label="Pick a day" hidden></div>
+                <div class="slot-times" role="group" aria-label="Pick a time" hidden></div>
+              </div>
+              <p class="field-error" id="cf-slot-error" role="alert"></p>
+              <div class="form-foot step-foot step-foot--split">
+                <button class="step-back" type="button"><span aria-hidden="true">←</span> Back</button>
+                <div class="step-foot-end">
+                  <button class="slot-skip" type="button">None of these times work</button>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="3" aria-labelledby="cf-step3-q">
+              <p class="step-bars"><span class="sr-only">3 of 3</span><span aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></p>
+              <h3 class="step-q" id="cf-step3-q">Who should we call?</h3>
+              <p class="slot-summary" id="cf-slot-summary" hidden><span class="slot-summary-text"></span> <button class="slot-change" type="button">Change</button></p>
+              <div class="field-row">
+                <div class="field">
+                  <label for="cf-name">Name</label>
+                  <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error" />
+                  <p class="field-error" id="cf-name-error"></p>
+                </div>
+                <div class="field">
+                  <label for="cf-email">Work email</label>
+                  <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error" />
+                  <p class="field-error" id="cf-email-error"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cf-company">Company <span class="optional">optional</span></label>
+                <input id="cf-company" name="company" type="text" autocomplete="organization" />
+              </div>
+              <div class="form-foot submit-foot step-foot step-foot--split">
+                <button class="step-back" type="button"><span aria-hidden="true">←</span> Back</button>
+                <div class="step-foot-end">
+                  <p class="form-note">We only use your details to reply to you.</p>
+                  <button class="btn btn-dark btn-lg" type="submit">Book the call <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- spam trap: hidden from people, bots fill it in -->
+            <div class="hp" aria-hidden="true">
+              <label for="cf-website">Website</label>
+              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="form-done" id="cf-done" hidden tabindex="-1">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#D97757" stroke-width="2"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="#D97757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3 id="cf-done-title">Thanks, we’ve got your message.</h3>
+            <p id="cf-done-text">We’ll get back to you within one working day.</p>
+          </div>
+        </div>
+      </div>
+      <!-- contact-form:end -->
+      <p class="contact-line">
+        <a href="mailto:hello@lanes.dk">hello@lanes.dk</a>
+        <span aria-hidden="true">·</span>
+        <a href="tel:+4591740580">+45 91 74 05 80</a>
+      </p>
+    </section>
+  </main>
+
+
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="sf-row">
+        <a class="sf-brand" href="./" aria-label="lanes, home"><svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><rect class="mark-bar" x="0" y=".25" width="22" height="4.5" rx="2.25"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect class="mark-bar" x="0" y="15.25" width="15" height="4.5" rx="2.25"/></svg><span>lanes</span></a>
+        <nav class="sf-nav" aria-label="Footer">
+          <a href="services">Services</a>
+          <a href="method">Method</a>
+          <a href="articles">Articles &amp; cases</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="sf-legal">
+        <span>© <span id="year">2026</span> lanes · <a href="ai-consultant-aalborg">AI consultant in Aalborg</a> · <a href="machine-learning">Machine learning</a> · CVR 42945722</span>
+        <span class="sf-links"><a href="da/when-is-it-worth-fixing" lang="da" hreflang="da">Dansk</a><a href="terms">General terms (in Danish)</a><a href="privacy">Privacy</a><a href="https://secret.lanes.dk/">Secure transfer</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js?v=39"></script>
+  <script>
+  (() => {
+    const WEEKS = 46;
+    const T = {
+      loc: "en-GB", mio: "m", axis: "Months after the start", tag: (m) => `${m} ${m === 1 ? "month" : "months"}`, kr: (s) => `DKK ${s}`, hour: (h, s) => `${s} ${h === 1 ? "hour" : "hours"}`,
+      months: (m) => `about ${m} ${m === 1 ? "month" : "months"}`, now: "straight away", long: "more than 5 years", never: "It doesn’t pay for itself",
+      kicker: "The solution has paid for itself after", kickerNow: "The solution pays for itself", kickerNever: "With these numbers",
+      yes: "That’s within a year, so the hours can pay for the solution on their own. It’s worth going ahead.",
+      maybe: (n, d) => `The hours fall ${d} short in the first year. ${n ? `That’s ${n} extra ${n === "1" ? "order" : "orders"}. Is that realistic for you?` : "Is what else you’d get out of it worth that?"}`,
+      no: (n, d) => `The hours don’t even cover the running costs. ${n ? `It would take ${n} extra ${n === "1" ? "order" : "orders"} to cover the first year.` : `You’d be ${d} short in the first year.`}`,
+    };
+    const $ = (id) => document.getElementById(id);
+    const num = (n, d = 0) => n.toLocaleString(T.loc, { maximumFractionDigits: d });
+    const money = (n) => T.kr(num(Math.round(n)));
+    const read = (id) => Math.min(1e9, +$(id).value.replace(/\D/g, "") || 0);
+    const hours = $("w-hours");
+    const fields = ["w-rate", "w-build", "w-run", "w-order"];
+    let last;
+    // Same drawing as the figure in section 2, with the visitor's own numbers.
+    const draw = () => {
+      const svg = $("w-plot"), { value, build, run, never, months, tag, color } = last;
+      const W = Math.round(svg.clientWidth), H = 210;
+      if (!W) return;
+      const l = 62, r = W - 10, t = 10, b = H - 48;
+      const span = never || months > 55 ? 60 : months > 33 ? 60 : months > 22 ? 36 : 24;
+      const cost = (m) => build + run / 12 * m, saved = (m) => value / 12 * m;
+      const goal = cost(span) * 1.5 || saved(span) || 1;
+      const mag = 10 ** Math.floor(Math.log10(goal / 3));
+      const step = [1, 2, 5, 10].find((n) => n * mag >= goal / 3) * mag;
+      const top = Math.max(goal, step * 1.1);
+      const X = (m) => +(l + (r - l) * m / span).toFixed(1), Y = (v) => +(b - (b - t) * v / top).toFixed(1);
+      const end = Math.min(span, value ? top / (value / 12) : span);
+      let out = `<rect x="${l}" y="${t}" width="${X(12) - l}" height="${b - t}" fill="#BCD1CA" fill-opacity=".55"/>`;
+      for (let v = step; v <= top; v += step) out += `<path d="M${l} ${Y(v)}H${r}" stroke="#141413" stroke-opacity=".1"/><text x="${l - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#5E5D59">${v >= 1e6 ? num(v / 1e6, 1) + T.mio : num(v)}</text>`;
+      out += `<path d="M${l} ${b}H${r}" stroke="#141413" stroke-width="1.5"/>`;
+      for (let i = 0; i <= 4; i++) { const m = span / 4 * i; out += `<path d="M${X(m)} ${b}v6" stroke="#141413" stroke-width="1.5"/><text x="${X(m)}" y="${b + 22}" text-anchor="${i === 4 ? "end" : "middle"}" fill="#5E5D59">${m}</text>`; }
+      out += `<text x="${(l + r) / 2}" y="${b + 42}" text-anchor="middle" fill="#5E5D59">${T.axis}</text>`;
+      const hit = !never && months <= span && build > 0;
+      if (hit) out += `<path d="M${X(months)} ${Y(cost(months))}V${b}" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 5"/>`;
+      out += `<path d="M${l} ${Y(cost(0))}L${r} ${Y(cost(span))}" stroke="#141413" stroke-width="2.4"/><path d="M${l} ${b}L${X(end)} ${Y(saved(end))}" stroke="${color}" stroke-width="3"/>`;
+      if (hit) {
+        const w = tag.length * 7.2 + 18, x = Math.min(r - w / 2, Math.max(l + w / 2 + 4, X(months)));
+        out += `<circle cx="${X(months)}" cy="${Y(cost(months))}" r="7" fill="${color}" stroke="#FAF9F5" stroke-width="2.5"/><rect x="${x - w / 2}" y="${b - 36}" width="${w}" height="24" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="1.2"/><text x="${x}" y="${b - 19.5}" text-anchor="middle" font-weight="600" fill="#141413">${tag}</text>`;
+      }
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.setAttribute("aria-label", `${$("w-kicker").textContent} ${$("w-main").textContent}`);
+      svg.innerHTML = out;
+      $("w-live").style.setProperty("--line", color);
+    };
+    const render = () => {
+      const h = +hours.value, build = read("w-build"), run = read("w-run"), order = read("w-order");
+      const value = h * WEEKS * read("w-rate"), cost = build + run, diff = value - cost;
+      const months = value > run ? build / ((value - run) / 12) : build ? Infinity : 0;
+      const never = value < run || months === Infinity;
+      const orders = diff < 0 && order ? num(Math.ceil(-diff / order)) : "";
+      const state = never ? "no" : diff >= 0 ? "yes" : "maybe";
+      const shown = diff >= 0 ? Math.max(1, Math.round(months)) : Math.max(13, Math.round(months));
+      hours.setAttribute("aria-valuetext", $("w-hours-out").textContent = T.hour(h, num(h, 1)));
+      $("w-verdict").dataset.state = state;
+      $("w-order-field").hidden = state === "yes";
+      $("w-kicker").textContent = never ? T.kickerNever : build ? T.kicker : T.kickerNow;
+      $("w-main").textContent = never ? T.never : !build ? T.now : months > 60 ? T.long : T.months(shown);
+      $("w-text").textContent = state === "yes" ? T.yes : T[state](orders, money(-diff));
+      last = { value, build, run, never, months, tag: T.tag(shown), color: state === "yes" ? "#C6613F" : "#5C57A8" };
+      draw();
+      $("w-value").textContent = money(value);
+      $("w-cost").textContent = money(cost);
+      $("w-diff").textContent = `${diff > 0 ? "+" : diff < 0 ? "−" : ""}${money(Math.abs(diff))}`;
+    };
+    hours.addEventListener("input", render);
+    fields.forEach((id) => {
+      $(id).addEventListener("input", render);
+      if (id !== "w-run") $(id).addEventListener("change", () => { $(id).value = num(read(id)); });
+    });
+    render();
+    new ResizeObserver(draw).observe($("w-plot"));
+  })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

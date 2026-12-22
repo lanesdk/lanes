@@ -95,12 +95,25 @@
       "@id": "https://lanes.dk/#organization"
      }
     }
+   },
+   {
+    "@type": "ListItem",
+    "position": 5,
+    "item": {
+     "@type": "Service",
+     "name": "Drift",
+     "description": "Hosting fra 500 kr., overvågning med op til 1 times fejlretning fra 1.500 kr. og fejlretning døgnet rundt med en AI-agent fra 3.000 kr. om måneden, ekskl. moms.",
+     "url": "https://lanes.dk/da/services#operations",
+     "provider": {
+      "@id": "https://lanes.dk/#organization"
+     }
+    }
    }
   ]
  },
  "inLanguage": "da"
 }
-  </script>
+</script>
   <link rel="stylesheet" href="../styles.css?v=85" />
   <style>
     .svc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
@@ -128,6 +141,21 @@
     .svc-related a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gray-300); }
     .svc-related a:hover { color: var(--gray-950); text-decoration-color: var(--gray-950); }
     @media (max-width: 900px) { .svc-head { grid-template-columns: 1fr; } }
+  </style>
+  <style>
+    .ops { padding-top: clamp(56px, 6vw, 88px); }
+    .ops-lede { max-width: 60ch; margin-top: 8px; font: 400 clamp(22px, 2vw, 28px)/1.35 var(--serif); letter-spacing: -.01em; color: var(--gray-950); }
+    .ops-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; border: 1px solid var(--gray-200); border-radius: 16px; }
+    .ops-tier { padding: 26px 24px 28px; }
+    .ops-tier + .ops-tier { border-left: 1px solid var(--gray-200); }
+    .ops-tier h3 { font: 600 16px/1.35 var(--sans); color: var(--gray-950); }
+    .ops-price { margin-top: 14px; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; color: var(--gray-950); }
+    .ops-per { margin-top: 4px; font-size: 13.5px; color: var(--gray-600); }
+    .ops-tier .how-price-points { margin-top: 18px; }
+    .ops-foot { margin-top: 16px; font-size: 14.5px; color: var(--gray-600); }
+    .ops-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .ops + .contact { padding-top: clamp(64px, 7vw, 104px); }
+    @media (max-width: 800px) { .ops-tiers { grid-template-columns: 1fr; } .ops-tier + .ops-tier { border-left: 0; border-top: 1px solid var(--gray-200); } }
   </style>
 </head>
 <body>
@@ -253,6 +281,17 @@
           </span>
         </a>
       </div>
+    </section>
+
+    <section class="wrap ops" id="operations">
+      <div class="label-bar"><h2>Når det er bygget</h2></div>
+      <p class="ops-lede">I kan selv stå for driften, eller I kan overlade den til os.</p>
+      <div class="ops-tiers">
+        <div class="ops-tier"><h3>Hosting</h3><p class="ops-price">fra 500&nbsp;kr.</p><p class="ops-per">om måneden, ekskl. moms</p><ul class="how-price-points"><li>Et sted, hvor løsningen kan køre</li><li>De første 3&nbsp;måneder retter vi gratis fejl i det, vi har bygget</li><li>Derefter retter vi fejl på timepris</li></ul></div>
+        <div class="ops-tier"><h3>Overvågning</h3><p class="ops-price">fra 1.500&nbsp;kr.</p><p class="ops-per">om måneden, ekskl. moms</p><ul class="how-price-points"><li>Alt fra hosting</li><li>Vi holder øje med løsningen</li><li>Vi går i gang med at rette fejl inden for 2&nbsp;arbejdsdage</li><li>Op til 1&nbsp;times fejlretning om måneden</li></ul></div>
+        <div class="ops-tier"><h3>Fejlretning døgnet rundt</h3><p class="ops-price">fra 3.000&nbsp;kr.</p><p class="ops-per">om måneden, ekskl. moms</p><ul class="how-price-points"><li>Alt fra overvågning</li><li>En AI-agent går i gang med fejlen med det samme, også om natten og i weekenden</li><li>Kan den ikke løse fejlen, overtager vi</li><li>Løbende sikkerhedstjek af de softwarepakker, løsningen bruger</li></ul></div>
+      </div>
+      <p class="ops-foot">Bruger vi mere tid, end der er med i prisen, betaler I timepris. Væsentlige mangler er dækket i op til 12&nbsp;måneder efter levering, som der står i <a href="../terms#mangler">vilkårene</a>.</p>
     </section>
 
     <section class="wrap section contact" id="contact">

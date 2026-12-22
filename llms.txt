@@ -4,7 +4,7 @@
 
 Languages: the site is in English at https://lanes.dk/ and in Danish at https://lanes.dk/da/, with the same file names. The general terms exist in Danish only.
 
-How it works: up to two days with the people who do the work. The client gets an as-is swimlane of the process as it runs today, a to-be swimlane suggesting how it should run, and an estimate of the hours saved and how long the change takes to build. The analysis takes up to two days and costs 15,000 DKK excl. VAT as a fixed price. If they don't turn up anything worth fixing, the client doesn't pay for them. After that, lanes can build the to-be (sales automation, AI sales assistants, quotes and proposals, CRM and ERP integration) and keeps it running after launch.
+How it works: up to two days with the people who do the work. The client gets an as-is swimlane of the process as it runs today, a to-be swimlane suggesting how it should run, and an estimate of the hours saved and how long the change takes to build. The analysis takes up to two days and costs 15,000 DKK excl. VAT as a fixed price. If they don't turn up anything worth fixing, the client doesn't pay for them. After that, lanes can build the to-be (sales automation, AI sales assistants, quotes and proposals, CRM and ERP integration) and can keep it running after launch: hosting from 500 DKK (faults in what lanes built are fixed free for the first 3 months, then by the hour), monitoring from 1,500 DKK (includes hosting and up to 1 hour of fixes per month; work on a fault starts within 2 working days), and round-the-clock fixes from 3,000 DKK (an AI agent starts on faults right away and hands over to lanes when it can't solve one; includes security checks of software packages), all per month excl. VAT.
 
 Point of view: fixing the process is always better than adding AI. AI reads, rules decide, people approve.
 
@@ -41,6 +41,7 @@ Contact: hello@lanes.dk, +45 91 74 05 80. CVR 42945722.
 
 - [How to draw your own swimlane in an afternoon](https://lanes.dk/draw-your-own-swimlane): a practical guide a small team can follow on its own
 - [How we estimate the time you'll get back](https://lanes.dk/how-we-estimate-time): touch time, frequency and waiting, with a worked example
+- [When is something worth fixing?](https://lanes.dk/when-is-it-worth-fixing): the one-year rule behind the guarantee, what counts when it takes longer, and who decides
 - [A third of sales work could run itself](https://lanes.dk/a-third-of-sales-work): McKinsey's estimate that about a third of sales tasks can be automated, which third that is in a small B2B team, and where to start
 - [The first hour](https://lanes.dk/the-first-hour): what the 2011 Harvard Business Review study on lead response time found, its limits, and what it means for B2B quote requests
 - [What an hour of sales time costs](https://lanes.dk/what-sales-time-costs): Statistics Denmark's 2025 figures for what sales and office roles earn per hour worked, and how to use them in an estimate

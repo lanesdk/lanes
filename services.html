@@ -95,11 +95,24 @@
       "@id": "https://lanes.dk/#organization"
      }
     }
+   },
+   {
+    "@type": "ListItem",
+    "position": 5,
+    "item": {
+     "@type": "Service",
+     "name": "Operations",
+     "description": "Hosting from DKK 500, monitoring with up to 1 hour of fixes from DKK 1,500, and round-the-clock fixes by an AI agent from DKK 3,000 per month, excl. VAT.",
+     "url": "https://lanes.dk/services#operations",
+     "provider": {
+      "@id": "https://lanes.dk/#organization"
+     }
+    }
    }
   ]
  }
 }
-  </script>
+</script>
   <link rel="stylesheet" href="styles.css?v=85" />
   <style>
     .svc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
@@ -127,6 +140,21 @@
     .svc-related a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gray-300); }
     .svc-related a:hover { color: var(--gray-950); text-decoration-color: var(--gray-950); }
     @media (max-width: 900px) { .svc-head { grid-template-columns: 1fr; } }
+  </style>
+  <style>
+    .ops { padding-top: clamp(56px, 6vw, 88px); }
+    .ops-lede { max-width: 60ch; margin-top: 8px; font: 400 clamp(22px, 2vw, 28px)/1.35 var(--serif); letter-spacing: -.01em; color: var(--gray-950); }
+    .ops-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; border: 1px solid var(--gray-200); border-radius: 16px; }
+    .ops-tier { padding: 26px 24px 28px; }
+    .ops-tier + .ops-tier { border-left: 1px solid var(--gray-200); }
+    .ops-tier h3 { font: 600 16px/1.35 var(--sans); color: var(--gray-950); }
+    .ops-price { margin-top: 14px; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; color: var(--gray-950); }
+    .ops-per { margin-top: 4px; font-size: 13.5px; color: var(--gray-600); }
+    .ops-tier .how-price-points { margin-top: 18px; }
+    .ops-foot { margin-top: 16px; font-size: 14.5px; color: var(--gray-600); }
+    .ops-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .ops + .contact { padding-top: clamp(64px, 7vw, 104px); }
+    @media (max-width: 800px) { .ops-tiers { grid-template-columns: 1fr; } .ops-tier + .ops-tier { border-left: 0; border-top: 1px solid var(--gray-200); } }
   </style>
 </head>
 <body>
@@ -252,6 +280,17 @@
           </span>
         </a>
       </div>
+    </section>
+
+    <section class="wrap ops" id="operations">
+      <div class="label-bar"><h2>Once it’s built</h2></div>
+      <p class="ops-lede">You can run it yourselves, or leave that to us.</p>
+      <div class="ops-tiers">
+        <div class="ops-tier"><h3>Hosting</h3><p class="ops-price">from DKK&nbsp;500</p><p class="ops-per">per month, excl. VAT</p><ul class="how-price-points"><li>Somewhere for the solution to run</li><li>For the first 3&nbsp;months, we fix faults in what we built for free</li><li>After that, we fix faults at an hourly rate</li></ul></div>
+        <div class="ops-tier"><h3>Monitoring</h3><p class="ops-price">from DKK&nbsp;1,500</p><p class="ops-per">per month, excl. VAT</p><ul class="how-price-points"><li>Everything in hosting</li><li>We keep an eye on the solution</li><li>We start fixing faults within 2&nbsp;working days</li><li>Up to 1&nbsp;hour of fixes per month</li></ul></div>
+        <div class="ops-tier"><h3>Fixes around the clock</h3><p class="ops-price">from DKK&nbsp;3,000</p><p class="ops-per">per month, excl. VAT</p><ul class="how-price-points"><li>Everything in monitoring</li><li>An AI agent starts on the fault right away, including nights and weekends</li><li>If it can’t solve the fault, we take over</li><li>Regular security checks of the software packages the solution uses</li></ul></div>
+      </div>
+      <p class="ops-foot">If we spend more time than the price includes, you pay by the hour. Significant defects are covered for up to 12&nbsp;months after delivery, as set out in our <a href="terms#mangler">terms</a> (in Danish).</p>
     </section>
 
     <section class="wrap section contact" id="contact">

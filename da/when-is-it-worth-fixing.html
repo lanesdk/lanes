@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hvornår er noget værd at rette? · lanes</title>
+  <meta name="description" content="Et år er vores tommelfingerregel. Se, hvordan vi regner på det, hvad der tæller med, når det tager længere, og hvem der bestemmer til sidst." />
+  <meta property="og:title" content="Hvornår er noget værd at rette?" />
+  <meta property="og:image" content="https://lanes.dk/og/da/when-is-it-worth-fixing.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:description" content="Et år er en god tommelfingerregel, men ikke hele svaret." />
+  <meta name="theme-color" content="#141413" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://lanes.dk/da/when-is-it-worth-fixing" />
+  <link rel="alternate" hreflang="en" href="https://lanes.dk/when-is-it-worth-fixing" />
+  <link rel="alternate" hreflang="da" href="https://lanes.dk/da/when-is-it-worth-fixing" />
+  <link rel="alternate" hreflang="x-default" href="https://lanes.dk/when-is-it-worth-fixing" />
+  <meta property="og:url" content="https://lanes.dk/da/when-is-it-worth-fixing" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="da_DK" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:author" content="https://lanes.dk/da/about" />
+  <meta property="og:site_name" content="lanes" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://lanes.dk/da/when-is-it-worth-fixing#article",
+  "headline": "Hvornår er noget værd at rette?",
+  "description": "Et år er vores tommelfingerregel. Se, hvordan vi regner på det, hvad der tæller med, når det tager længere, og hvem der bestemmer til sidst.",
+  "url": "https://lanes.dk/da/when-is-it-worth-fixing",
+  "mainEntityOfPage": "https://lanes.dk/da/when-is-it-worth-fixing",
+  "image": "https://lanes.dk/og/da/when-is-it-worth-fixing.png",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "inLanguage": "da",
+  "author": {
+    "@type": "Person",
+    "@id": "https://lanes.dk/#danni-dahl",
+    "name": "Danni Dahl",
+    "url": "https://lanes.dk/da/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://lanes.dk/#organization",
+    "name": "lanes",
+    "url": "https://lanes.dk/da/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://lanes.dk/da/#website"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Forside",
+      "item": "https://lanes.dk/da/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artikler",
+      "item": "https://lanes.dk/da/articles"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Hvornår er noget værd at rette?",
+      "item": "https://lanes.dk/da/when-is-it-worth-fixing"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=85" />
+  <style>
+    .pay-s { display: none; }
+    .pay-art { background: var(--gray-100); border-radius: 16px; }
+    .calc { margin: 32px 0; padding: 24px; border-radius: 16px; background: var(--gray-100); display: grid; gap: 16px; font-family: var(--sans); }
+    .calc input[type="range"] { width: 100%; height: 28px; padding: 0; border: 0; background: none; box-shadow: none; accent-color: var(--clay); }
+    .calc input[type="range"]:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; border-radius: 6px; }
+    .calc output { color: var(--clay-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .calc-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+    .calc-in { display: grid; gap: 16px; align-content: start; }
+    .calc .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 12px; }
+    .calc-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .verdict-order { margin-top: 8px; }
+    .verdict-order[hidden] { display: none; }
+    .money { position: relative; }
+    .money input { font-variant-numeric: tabular-nums; }
+    .money span { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; font-size: 15px; color: var(--gray-600); pointer-events: none; }
+    .money-da span { right: 14px; } .money-da input { padding-right: 42px; }
+    .money-en span { left: 14px; } .money-en input { padding-left: 54px; }
+    .verdict { padding: 14px 20px; border-radius: 12px; background: #E3DACC; transition: background .25s ease; }
+    .verdict[data-state="yes"] { background: #BCD1CA; }
+    .verdict[data-state="no"] { background: #EBCECE; }
+    .calc .verdict p { margin: 0; }
+    .verdict-kicker { font-size: 13px; color: var(--gray-700); }
+    .calc .verdict .verdict-main { margin-top: 6px; font: 400 clamp(28px, 2.6vw, 34px)/1.1 var(--serif); letter-spacing: -.02em; color: var(--gray-950); }
+    .calc .verdict .verdict-text { margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--gray-750); }
+    .live { padding: 16px 20px 10px; border-radius: 12px; background: var(--gray-050); }
+    .calc .live p { margin: 0; }
+    .live-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--gray-700); }
+    .live-key span { display: inline-flex; align-items: center; gap: 7px; }
+    .live-key i { width: 16px; height: 3px; border-radius: 2px; background: #141413; }
+    .live-key .k-value { background: var(--line); }
+    .live-key .k-year { width: 12px; height: 12px; background: #D8E3DC; }
+    .live-plot { display: block; width: 100%; height: 210px; margin-top: 10px; font-family: var(--sans); font-size: 13px; }
+    .calc-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+    .calc-out div { padding: 0 2px; }
+    .calc-out dt { font-size: 13px; line-height: 1.35; color: var(--gray-600); }
+    .calc-out dd { margin: 4px 0 0; font: 400 21px/1.1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .calc-note { font-size: 13px; line-height: 1.5; color: var(--gray-600); }
+    .print-only { display: none; }
+    @media (max-width: 640px) {
+      .pay-l { display: none; } .pay-s { display: block; }
+      .calc-top { grid-template-columns: minmax(0, 1fr); }
+      .calc { padding: 18px; } .calc-out { grid-template-columns: 1fr; } .calc-out div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 2px; } .calc-out dd { margin: 0; }
+      .verdict { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .verdict { transition: none; } }
+    @media print { .print-only { display: block; } .no-print { display: none; } .pay-art svg { width: 82%; margin: 0 auto; } .pay-l { display: block; } .pay-s { display: none; } }
+  </style>
+</head>
+<body class="page-article">
+  <a class="skip-link" href="#main">Gå til hovedindhold</a>
+
+  <header class="site-header on-dark" id="top">
+    <div class="wrap header-inner">
+      <nav class="nav-left" aria-label="Hovedmenu">
+        <div class="dd">
+          <button class="pill dd-btn" type="button" aria-expanded="false" aria-controls="dd-services">
+            Ydelser <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+          </button>
+          <div class="dd-panel" id="dd-services" hidden>
+            <div class="dd-list">
+              <a href="process-analysis"><strong>Procesanalyse</strong><span>To dage hos jer og en kort rapport</span></a>
+              <a href="sales-and-quotes"><strong>Salg og tilbud</strong><span>Hurtigere tilbud, opfølgning og et CRM i orden</span></a>
+              <a href="data-and-systems"><strong>Data og systemer</strong><span>Systemer, der taler sammen, og data, I kan stole på</span></a>
+              <a href="maskinlaering"><strong>Maskinlæring</strong><span>AI-projekter sammen med jeres udviklere</span></a>
+              <a class="dd-all" href="services">Alle ydelser <span aria-hidden="true">→</span></a>
+            </div>
+            <a class="dd-feature" href="draw-your-own-swimlane">
+              <span class="dd-art grain" aria-hidden="true">
+                <svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><path d="M44 20H60V60H78M108 60H124V100H138" fill="none" stroke="#141413" stroke-width="1.6"/><g stroke="#141413" stroke-width="1.4"><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5"/><rect x="78" y="52" width="30" height="16" rx="3" fill="#FAF9F5"/><rect x="138" y="92" width="30" height="16" rx="3" fill="#D97757"/></g></svg>
+              </span>
+              <strong>Tegn jeres egen swimlane</strong>
+              <span>Guide · På en eftermiddag <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+        <div class="dd">
+          <button class="pill dd-btn" type="button" aria-expanded="false" aria-controls="dd-industries">
+            Brancher <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+          </button>
+          <div class="dd-panel dd-panel--ind" id="dd-industries" hidden>
+            <div class="dd-tiles">
+              <a class="dd-tile" href="manufacturing"><span class="dd-art grain" aria-hidden="true"><svg viewBox="0 0 200 90"><rect width="200" height="90" fill="#E3DACC"/><g fill="none" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"><path d="M40 74V48L62 36V48L84 36V48L106 36V48L128 36V74Z" fill="#FAF9F5"/><path d="M136 74V22H148V74" fill="#FAF9F5"/><rect x="52" y="58" width="12" height="16" fill="#BCD1CA"/><rect x="76" y="54" width="18" height="10" fill="#E3DACC"/><path d="M24 74H176"/></g></svg></span><strong>Produktion</strong><span>Forespørgsler, tilbud og ordrer i ERP</span></a>
+              <a class="dd-tile" href="construction"><span class="dd-art grain" aria-hidden="true"><svg viewBox="0 0 200 90"><rect width="200" height="90" fill="#BCD1CA"/><g fill="none" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"><path d="M56 74V18M56 22H150M56 22L72 16M138 22V38"/><path d="M56 34L66 22M56 48L66 34M56 62L66 48" stroke-opacity=".5"/><rect x="130" y="38" width="16" height="12" fill="#E3DACC"/><path d="M84 74V48H128V74" fill="#FAF9F5"/><path d="M84 58H128M84 66H128M99 48V74M113 48V74" stroke-opacity=".45"/><path d="M24 74H176"/></g></svg></span><strong>Byggeri</strong><span>Udbud, tilbud og underentreprenører</span></a>
+              <a class="dd-tile" href="wholesale"><span class="dd-art grain" aria-hidden="true"><svg viewBox="0 0 200 90"><rect width="200" height="90" fill="#F0D6CB"/><g fill="none" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"><path d="M44 74V26H156V74" fill="#FAF9F5"/><path d="M44 42H156M44 58H156" stroke-opacity=".45"/><rect x="52" y="30" width="16" height="12" fill="#E3DACC"/><rect x="74" y="30" width="16" height="12" fill="#BCD1CA"/><rect x="120" y="30" width="16" height="12" fill="#E3DACC"/><rect x="60" y="46" width="16" height="12" fill="#BCD1CA"/><rect x="98" y="46" width="16" height="12" fill="#E3DACC"/><rect x="84" y="62" width="16" height="12" fill="#E3DACC"/><rect x="130" y="62" width="16" height="12" fill="#BCD1CA"/><path d="M24 74H176"/></g></svg></span><strong>Grossister og distributører</strong><span>Ordrer fra mail, priser og varedata</span></a>
+              <a class="dd-tile" href="installers"><span class="dd-art grain" aria-hidden="true"><svg viewBox="0 0 200 90"><rect width="200" height="90" fill="#FAF9F5"/><g fill="none" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"><path d="M60 74V48H80V28H124" stroke="#BCD1CA" stroke-width="7" stroke-linecap="round"/><path d="M60 74V48H80V28H124" stroke-linecap="round"/><rect x="124" y="20" width="24" height="16" rx="3" fill="#E3DACC"/><circle cx="102" cy="28" r="6" fill="#FAF9F5"/><path d="M102 23V33"/><path d="M92 74V56H118V74" fill="#FAF9F5"/><path d="M24 74H176"/></g></svg></span><strong>Installatører</strong><span>Forespørgsler, standardtilbud og fakturering</span></a>
+            </div>
+            <div class="dd-list"><a class="dd-all" href="industries">Alle brancher <span aria-hidden="true">→</span></a></div>
+          </div>
+        </div>
+        <a class="pill" href="about">Om</a>
+      </nav>
+
+      <a class="brand" href="./" aria-label="lanes, forside">
+        <svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><rect class="mark-bar" x="0" y=".25" width="22" height="4.5" rx="2.25"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect class="mark-bar" x="0" y="15.25" width="15" height="4.5" rx="2.25"/></svg>
+        <span class="brand-text" aria-hidden="true">lanes</span>
+      </a>
+
+      <div class="nav-right">
+        <a class="pill pill-lang" href="../when-is-it-worth-fixing" lang="en" hreflang="en" aria-label="English version">EN</a>
+        <a class="pill" href="articles">Artikler &amp; cases</a>
+        <a class="pill pill-dark" href="#contact">Book et opkald</a>
+        <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Åbn menu">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="wrap">
+        <a href="services">Ydelser</a>
+        <a href="industries">Brancher</a>
+        <a href="about">Om</a>
+        <a href="articles">Artikler &amp; cases</a>
+        <a href="#contact">Book et opkald</a>
+        <a href="../when-is-it-worth-fixing" lang="en" hreflang="en">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="print-head" aria-hidden="true"><span class="print-brand"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="0" y=".25" width="22" height="4.5" rx="2.25" fill="#141413"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect x="0" y="15.25" width="15" height="4.5" rx="2.25" fill="#141413"/></svg>lanes</span><span>lanes.dk/da/when-is-it-worth-fixing</span></div>
+    
+
+    <!-- ============ ARTICLE HERO ============ -->
+    <section class="article-hero grain" data-header-dark>
+      <svg class="est-hero" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="wh-glow" cx="50%" cy="105%" r="70%"><stop offset="0" stop-color="#D97757" stop-opacity=".24" /><stop offset=".6" stop-color="#D97757" stop-opacity=".05" /><stop offset="1" stop-color="#D97757" stop-opacity="0" /></radialGradient>
+          <pattern id="wh-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#D97757" stroke-opacity=".5" stroke-width="2" /></pattern>
+        </defs>
+        <rect width="1440" height="900" fill="url(#wh-glow)" />
+        <g fill="none" stroke-linecap="round">
+          <path d="M1090 640H1410" stroke="#FAF9F5" stroke-opacity=".22" stroke-width="2" />
+          <path d="M1090 632V648M1130 632V648M1170 632V648M1210 632V648M1250 632V648M1290 632V648M1330 632V648M1370 632V648M1410 632V648" stroke="#FAF9F5" stroke-opacity=".22" stroke-width="2" />
+          <path d="M1290 440L1410 320V410Z" fill="url(#wh-hatch)" />
+          <path d="M1090 490L1410 410" stroke="#FAF9F5" stroke-opacity=".5" stroke-width="3" />
+          <path d="M1090 640L1410 320" stroke="#D97757" stroke-width="3" />
+          <path d="M1290 440V640" stroke="#FAF9F5" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 9" />
+        </g>
+        <circle cx="1290" cy="440" r="10" fill="#D97757" />
+      </svg>
+
+      <div class="article-hero-inner wrap">
+        <p class="kicker">Artikel · Danni Dahl</p>
+        <h1 class="stagger">
+          <span>Hvornår er noget</span>
+          <span>værd at rette?</span>
+        </h1>
+
+        <nav class="toc toc-hero" aria-label="Indhold">
+          <ol>
+            <li><a href="#introduction"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">Indledning</span></a></li>
+            <li><a href="#hours"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad timerne er værd</span></a></li>
+            <li><a href="#under-a-year"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Under et år</span></a></li>
+            <li><a href="#over-a-year"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Over et år</span></a></li>
+            <li><a href="#more-sales"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Sådan regner vi på mersalg</span></a></li>
+            <li><a href="#calculator"><span class="n">6</span><span class="leader" aria-hidden="true"></span><span class="t">Regn på jeres egen idé</span></a></li>
+            <li><a href="#not-worth-it"><span class="n">7</span><span class="leader" aria-hidden="true"></span><span class="t">Når det ikke kan betale sig</span></a></li>
+            <li><a href="#who-decides"><span class="n">8</span><span class="leader" aria-hidden="true"></span><span class="t">Hvem der bestemmer</span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ ARTICLE ============ -->
+    <div class="wrap article-grid">
+      <aside class="article-side">
+        <dl class="article-meta">
+          <div><dt>Skrevet af</dt><dd>Danni Dahl</dd></div>
+          <div><dt>Kategori</dt><dd>Artikel</dd></div>
+          <div><dt>Udgivet</dt><dd><time datetime="2026-12-22">22. december 2026</time></dd></div>
+          <div><dt>Læsetid</dt><dd>4 min.</dd></div>
+          <div class="pdf-row"><dt>PDF</dt><dd><a class="pdf-link" href="../pdf/da/lanes-when-is-it-worth-fixing.pdf" download>Hent</a></dd></div>
+        </dl>
+        <nav class="side-toc" aria-label="På denne side">
+          <a href="#introduction">Indledning</a>
+          <a href="#hours">Hvad timerne er værd</a>
+          <a href="#under-a-year">Under et år</a>
+          <a href="#over-a-year">Over et år</a>
+          <a href="#more-sales">Sådan regner vi på mersalg</a>
+          <a href="#calculator">Regn på jeres egen idé</a>
+          <a href="#not-worth-it">Når det ikke kan betale sig</a>
+          <a href="#who-decides">Hvem der bestemmer</a>
+        </nav>
+      </aside>
+
+      <article class="prose">
+        <section id="introduction">
+          <h2 class="sr-only">Hvornår er noget værd at rette?</h2>
+          <p class="prose-lede">Kan løsningen tjene sig hjem på et år, er problemet værd at rette. Tager det længere, kan det stadig være en god idé, men så er det jer, der vurderer det.</p>
+          <div class="callout"><p class="callout-title">Kort fortalt</p><p>Vi sammenligner værdien af den tid, I sparer, med det, løsningen koster det første år. Er tiden mest værd, anbefaler vi at gå i gang. Er den ikke det, viser vi, hvad I ellers får ud af løsningen, for eksempel flere ordrer eller færre fejl. Så afgør I, om det er det værd, og siger I nej, betaler I ikke for analysen.</p></div>
+          <p>Vi lover, at I ikke betaler for <a href="process-analysis">procesanalysen</a>, hvis vi ikke finder noget, der er værd at rette. Det løfte kan I kun bruge til noget, hvis I ved, hvad vi mener med det. Derfor har vi skrevet reglen ned.</p>
+        </section>
+
+        <section id="hours">
+          <h2><span class="h-num">2</span> Hvad er timerne værd?</h2>
+          <p>Vi begynder med timerne, fordi de er lettest at efterprøve. I løbet af analysen finder vi ud af, hvor lang tid opgaven tager i dag, og hvor lang tid den kommer til at tage. Forskellen ganger vi med jeres egen timepris. Du kan læse mere om, <a href="how-we-estimate-time">hvordan vi estimerer tiden</a>.</p>
+          <p>Her er den samme løsning i to virksomheder. Den koster 55.000&nbsp;kr. at bygge og 500&nbsp;kr. om måneden i hosting, altså 6.000&nbsp;kr. om året. En arbejdstime koster begge virksomheder 350&nbsp;kr. Eksemplet er opdigtet og skal kun vise, hvordan vi regner. Vælger I også <a href="services#operations">overvågning</a>, regner vi den med.</p>
+
+          <div class="split-table st-3 st-plain" role="table" aria-label="Samme løsning i to virksomheder">
+            <div class="st-row st-head" role="row"><span role="columnheader">Det første år</span><span role="columnheader">Virksomhed A</span><span role="columnheader">Virksomhed B</span></div>
+            <div class="st-row" role="row"><span role="cell">Sparet tid om ugen</span><span role="cell">5 timer</span><span role="cell">3 timer</span></div>
+            <div class="st-row" role="row"><span role="cell">Værdien af tiden over 46 arbejdsuger</span><span role="cell">80.500&nbsp;kr.</span><span role="cell">48.300&nbsp;kr.</span></div>
+            <div class="st-row" role="row"><span role="cell">Prisen for at bygge løsningen og et års hosting</span><span role="cell">61.000&nbsp;kr.</span><span role="cell">61.000&nbsp;kr.</span></div>
+            <div class="st-row st-total" role="row"><span role="cell">Forskel</span><span role="cell">19.500&nbsp;kr. i plus</span><span role="cell">12.700&nbsp;kr. i minus</span></div>
+          </div>
+
+          <p>Hos virksomhed A har løsningen tjent sig hjem efter knap 9 måneder. Hos virksomhed B tager det knap 16.</p>
+
+          <figure class="prose-figure">
+            <div class="figure-art pay-art"><svg class="pay-l" viewBox="0 0 720 400" role="img" aria-label="Graf over 24 måneder. Virksomhed A har tjent løsningen hjem efter 9 måneder, altså inden for et år. Virksomhed B har tjent den hjem efter 16 måneder."><g font-family="Figtree, sans-serif" font-size="13" fill="#3D3D3A"><rect x="72" y="44" width="309.0" height="296" fill="#BCD1CA" fill-opacity=".55"/><text x="82" y="65" font-weight="600" fill="#141413">Inden for et år</text><path d="M72 221.6H690" stroke="#141413" stroke-opacity=".1"/><text x="62" y="225.6" text-anchor="end" fill="#5E5D59">50.000</text><path d="M72 103.2H690" stroke="#141413" stroke-opacity=".1"/><text x="62" y="107.2" text-anchor="end" fill="#5E5D59">100.000</text><path d="M72 340H690" stroke="#141413" stroke-width="1.5"/><path d="M72.0 340v6" stroke="#141413" stroke-width="1.5"/><text x="72.0" y="363" text-anchor="middle" fill="#5E5D59">0</text><path d="M226.5 340v6" stroke="#141413" stroke-width="1.5"/><text x="226.5" y="363" text-anchor="middle" fill="#5E5D59">6</text><path d="M381.0 340v6" stroke="#141413" stroke-width="1.5"/><text x="381.0" y="363" text-anchor="middle" fill="#5E5D59">12</text><path d="M535.5 340v6" stroke="#141413" stroke-width="1.5"/><text x="535.5" y="363" text-anchor="middle" fill="#5E5D59">18</text><path d="M690.0 340v6" stroke="#141413" stroke-width="1.5"/><text x="690.0" y="363" text-anchor="middle" fill="#5E5D59">24</text><text x="381.0" y="383" text-anchor="middle" fill="#5E5D59">Måneder efter start</text><path d="M300.1 199.3V340M473.8 191.3V340" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 5"/><path d="M72 209.8L690 181.3" stroke="#141413" stroke-width="2.4" fill="none"/><path d="M72 340L690.0 111.3" stroke="#5C57A8" stroke-width="3" fill="none"/><path d="M72 340L551.8 44" stroke="#C6613F" stroke-width="3" fill="none"/><circle cx="300.1" cy="199.3" r="7" fill="#C6613F" stroke="#F5F4ED" stroke-width="2.5"/><circle cx="473.8" cy="191.3" r="7" fill="#5C57A8" stroke="#F5F4ED" stroke-width="2.5"/><text x="561.8" y="56" font-weight="600" fill="#141413">Virksomhed A</text><text x="690" y="99.3" text-anchor="end" font-weight="600" fill="#141413">Virksomhed B</text><text x="82" y="179.8" font-weight="600" fill="#141413">Løsningens pris</text><rect x="269.5" y="302" width="61.2" height="24" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="1.2"/><text x="300.1" y="318.5" text-anchor="middle" font-weight="600" fill="#141413">9 mdr.</text><rect x="439.6" y="302" width="68.4" height="24" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="1.2"/><text x="473.8" y="318.5" text-anchor="middle" font-weight="600" fill="#141413">16 mdr.</text><text x="72" y="26" font-weight="600" font-size="15" fill="#141413">Hvornår har løsningen tjent sig hjem?</text></g></svg><svg class="pay-s" viewBox="0 0 360 430" role="img" aria-label="Graf over 24 måneder. Virksomhed A har tjent løsningen hjem efter 9 måneder, altså inden for et år. Virksomhed B har tjent den hjem efter 16 måneder."><g font-family="Figtree, sans-serif" font-size="13" fill="#3D3D3A"><rect x="14" y="64" width="166.0" height="308" fill="#BCD1CA" fill-opacity=".55"/><text x="24" y="85" font-weight="600" fill="#141413">Inden for et år</text><path d="M14 248.8H346" stroke="#141413" stroke-opacity=".1"/><path d="M14 125.6H346" stroke="#141413" stroke-opacity=".1"/><path d="M14 372H346" stroke="#141413" stroke-width="1.5"/><path d="M14.0 372v6" stroke="#141413" stroke-width="1.5"/><text x="14.0" y="395" text-anchor="start" fill="#5E5D59">0</text><path d="M97.0 372v6" stroke="#141413" stroke-width="1.5"/><text x="97.0" y="395" text-anchor="middle" fill="#5E5D59">6</text><path d="M180.0 372v6" stroke="#141413" stroke-width="1.5"/><text x="180.0" y="395" text-anchor="middle" fill="#5E5D59">12</text><path d="M263.0 372v6" stroke="#141413" stroke-width="1.5"/><text x="263.0" y="395" text-anchor="middle" fill="#5E5D59">18</text><path d="M346.0 372v6" stroke="#141413" stroke-width="1.5"/><text x="346.0" y="395" text-anchor="end" fill="#5E5D59">24</text><text x="180.0" y="415" text-anchor="middle" fill="#5E5D59">Måneder efter start</text><path d="M136.6 225.6V372M229.8 217.3V372" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 5"/><path d="M14 236.5L346 206.9" stroke="#141413" stroke-width="2.4" fill="none"/><path d="M14 372L346.0 134.0" stroke="#5C57A8" stroke-width="3" fill="none"/><path d="M14 372L271.8 64" stroke="#C6613F" stroke-width="3" fill="none"/><circle cx="136.6" cy="225.6" r="7" fill="#C6613F" stroke="#F5F4ED" stroke-width="2.5"/><circle cx="229.8" cy="217.3" r="7" fill="#5C57A8" stroke="#F5F4ED" stroke-width="2.5"/><text x="346" y="55" text-anchor="end" font-weight="600" fill="#141413">Virksomhed A</text><text x="346" y="122.0" text-anchor="end" font-weight="600" fill="#141413">Virksomhed B</text><text x="24" y="192.5" font-weight="600" fill="#141413">Løsningens pris</text><rect x="106.0" y="334" width="61.2" height="24" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="1.2"/><text x="136.6" y="350.5" text-anchor="middle" font-weight="600" fill="#141413">9 mdr.</text><rect x="195.6" y="334" width="68.4" height="24" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="1.2"/><text x="229.8" y="350.5" text-anchor="middle" font-weight="600" fill="#141413">16 mdr.</text><text x="242.2" y="265.8" fill="#5E5D59">50.000 kr.</text><text x="14" y="30" font-weight="600" font-size="14.5" fill="#141413">Hvornår har løsningen tjent sig hjem?</text></g></svg></div>
+            <figcaption>De farvede linjer viser værdien af den sparede tid, og den sorte viser, hvad løsningen har kostet indtil da. Der, hvor de mødes, har den tjent sig hjem. Beløb i kr.</figcaption>
+          </figure>
+        </section>
+
+        <section id="under-a-year">
+          <h2><span class="h-num">3</span> Hvad gør I, når det tager under et år?</h2>
+          <p>Så går I i gang. Hos virksomhed A kan timerne betale for hele løsningen, så ingen behøver at tro på en prognose om mere salg. Vi regner desuden med den lave ende af estimatet, så der er lidt at give af, hvis noget driller.</p>
+          <p>Timerne er dog kun noget værd, hvis de bliver brugt på noget andet. Beslut derfor på forhånd, hvad de skal gå til.</p>
+        </section>
+
+        <section id="over-a-year">
+          <h2><span class="h-num">4</span> Hvad hvis det tager længere?</h2>
+          <p>Virksomhed B mangler 12.700&nbsp;kr. det første år. Idéen kan stadig være god, men timerne kan ikke betale for den alene. Derfor ser vi på, hvad der ellers følger med:</p>
+          <ul class="checks">
+            <li><strong>Flere ordrer.</strong> Kunden får sit tilbud hurtigere, og ingen glemmer at følge op.</li>
+            <li><strong>Færre fejl.</strong> En forkert pris eller et forkert varenummer kan ende med en kreditnota, ekstra fragt og en utilfreds kunde.</li>
+            <li><strong>Mindre sårbarhed.</strong> Arbejdet går ikke i stå, når den eneste, der kender opgaven, er syg eller siger op.</li>
+            <li><strong>Plads til at vokse.</strong> I kan tage imod flere ordrer uden at ansætte en mere til at taste dem ind.</li>
+          </ul>
+        </section>
+
+        <section id="more-sales">
+          <h2><span class="h-num">5</span> Hvordan regner vi på mersalg?</h2>
+          <p>Vi lover ikke, at I kommer til at sælge mere. Ingen ved på forhånd, hvor mange ordrer et hurtigere tilbud giver, og derfor tæller vi dem ikke med i estimatet. I stedet vender vi spørgsmålet om:</p>
+
+          <blockquote class="pull">
+            <p>Hvor mange ekstra ordrer skal der til, før løsningen har tjent sig hjem på et år?</p>
+          </blockquote>
+
+          <p>Lad os sige, at virksomhed B tjener 8.000&nbsp;kr. på en gennemsnitlig ordre, når varer og fragt er betalt. Så skal der to ekstra ordrer til for at dække de 12.700&nbsp;kr.</p>
+          <p>Om det er realistisk, ved I bedre end os. Sender I 1.000 tilbud om året, er to ekstra ordrer ikke meget. Sender I 20, er det en hel del.</p>
+        </section>
+
+        <section id="calculator">
+          <h2><span class="h-num">6</span> Hvad siger jeres egne tal?</h2>
+          <p class="no-print">Skriv jeres bedste bud, og vær hellere forsigtig med timerne. Lommeregneren starter med tallene fra virksomhed A.</p>
+          <p class="print-only">Regn på jeres egen idé med lommeregneren på lanes.dk/da/when-is-it-worth-fixing.</p>
+
+          <form class="calc" onsubmit="return false" aria-label="Lommeregner: hvornår har løsningen tjent sig hjem?">
+            <div class="calc-top">
+            <div class="calc-in">
+            <div class="field">
+              <label for="w-hours">Sparet tid om ugen: <output id="w-hours-out" for="w-hours"></output></label>
+              <input id="w-hours" type="range" min="0.5" max="20" step="0.5" value="5" />
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="w-rate">Jeres timepris</label><div class="money money-da"><input id="w-rate" type="text" inputmode="numeric" autocomplete="off" maxlength="13" value="350" /><span aria-hidden="true">kr.</span></div></div>
+              <div class="field"><label for="w-build">Pris for at bygge</label><div class="money money-da"><input id="w-build" type="text" inputmode="numeric" autocomplete="off" maxlength="13" value="55.000" /><span aria-hidden="true">kr.</span></div></div>
+            </div>
+            <div class="field">
+              <label for="w-run">Drift om måneden</label>
+              <select id="w-run" autocomplete="off"><option value="6000">Hosting, fra 500 kr.</option><option value="18000">Overvågning, fra 1.500 kr.</option><option value="36000">Døgnet rundt, fra 3.000 kr.</option></select>
+            </div>
+            </div>
+            <div class="verdict" id="w-verdict" data-state="yes">
+              <div aria-live="polite">
+                <p class="verdict-kicker" id="w-kicker">Løsningen har tjent sig hjem efter</p>
+                <p class="verdict-main" id="w-main"></p>
+                <p class="verdict-text" id="w-text"></p>
+              </div>
+              <div class="verdict-order" id="w-order-field" hidden><div class="field"><label for="w-order">Fortjeneste på en gennemsnitlig ordre</label><div class="money money-da"><input id="w-order" type="text" inputmode="numeric" autocomplete="off" maxlength="13" value="8.000" /><span aria-hidden="true">kr.</span></div></div></div>
+            </div>
+            </div>
+            <div class="live" id="w-live">
+              <p class="live-key" aria-hidden="true"><span><i class="k-value"></i>Værdien af jeres sparede tid</span><span><i></i>Løsningens pris</span><span><i class="k-year"></i>Inden for et år</span></p>
+              <svg class="live-plot" id="w-plot" role="img"></svg>
+            </div>
+            <dl class="calc-out">
+              <div><dt>Værdi af tiden om året</dt><dd id="w-value"></dd></div>
+              <div><dt>Pris det første år</dt><dd id="w-cost"></dd></div>
+              <div><dt>Forskel det første år</dt><dd id="w-diff"></dd></div>
+            </dl>
+            <p class="calc-note">Vi regner med 46 arbejdsuger om året og vores <a href="services#operations">fra-priser på drift</a>.</p>
+          </form>
+        </section>
+
+        <section id="not-worth-it">
+          <h2><span class="h-num">7</span> Hvornår skal I lade være?</h2>
+          <p>Nogle problemer er irriterende uden at være værd at bygge en løsning til. Vi fraråder det som regel, når:</p>
+          <ul class="checks">
+            <li><strong>Opgaven er sjælden.</strong> Tager den en time om måneden, kan I roligt blive ved med at klare den i hånden.</li>
+            <li><strong>Processen snart skal laves om.</strong> Får I nyt ERP-system til sommer, er det bedre at vente, til det er på plads.</li>
+            <li><strong>Alt skal lykkes, før det går op.</strong> Holder regnestykket kun, hvis I både sparer mest muligt tid og får flere ordrer, er det for usikkert.</li>
+          </ul>
+          <h3>Nogle gange er svaret næsten gratis</h3>
+          <p>En tjekliste, en fast skabelon eller én godkendelse mindre kan være nok. Den slags er altid værd at rette, for det har tjent sig hjem med det samme, og I kan som regel klare det selv.</p>
+        </section>
+
+        <section id="who-decides">
+          <h2><span class="h-num">8</span> Hvem bestemmer til sidst?</h2>
+          <p>Når analysen er færdig, gennemgår vi tallene sammen. Så ender vi et af tre steder:</p>
+
+          <div class="callout">
+            <p class="callout-title">Sådan fungerer garantien</p>
+            <ol class="deliverables">
+              <li><span class="n">1</span><div><strong>Det tjener sig hjem på et år</strong><span>Så har vi fundet noget, der er værd at rette, og I betaler for analysen.</span></div></li>
+              <li><span class="n">2</span><div><strong>Det tager længere</strong><span>Vi viser, hvad I ellers får ud af det, og I vurderer, om det er det værd. Er det ikke det, betaler I ikke for analysen.</span></div></li>
+              <li><span class="n">3</span><div><strong>Vi finder ikke noget</strong><span>Så betaler I ikke for analysen.</span></div></li>
+            </ol>
+          </div>
+
+          <p>Uanset hvad bestemmer I også, hvad der skal ske bagefter. I kan bygge løsningen sammen med os, <a href="not-the-intern">gøre det selv</a> eller lade det ligge.</p>
+        </section>
+      </article>
+    </div>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="wrap section contact" id="contact">
+      <div class="contact-head">
+        <h2 class="contact-title">Er der noget hos jer, der er værd at rette?</h2>
+        <p class="contact-lede">Fortæl os, hvad der tager for lang tid.</p>
+      </div>
+      <!-- contact-form:start -->
+      <div class="contact-box">
+        <aside class="contact-who">
+          <p class="contact-who-kicker">Book et opkald med</p>
+          <img src="/founder-thumb.webp" alt="Danni Dahl" width="104" height="104" loading="lazy" />
+          <p class="contact-who-name">Danni Dahl</p>
+          <p class="contact-who-role">Stifter af lanes</p>
+          <ul class="contact-who-facts">
+            <li><strong>30 minutter</strong> på Teams</li>
+            <li><strong>Svar</strong> inden for én arbejdsdag</li>
+            <li><strong>Ingen</strong> forpligtelser</li>
+          </ul>
+        </aside>
+        <div class="contact-card">
+          <form id="contact-form" class="contact-form" novalidate data-endpoint="https://api.web3forms.com/submit" data-access-key="1a8a4785-065c-4768-b7f1-a5bab40e44b1" data-fallback-email="hello@lanes.dk">
+            <fieldset class="form-step" data-step="1" aria-labelledby="cf-step1-q">
+              <p class="step-bars"><span class="sr-only">1 af 3</span><span aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
+              <h3 class="step-q" id="cf-step1-q">Hvad tager for lang tid hos jer?</h3>
+              <div class="field">
+                <textarea id="cf-message" name="message" rows="4" aria-labelledby="cf-step1-q" aria-describedby="cf-message-note cf-message-error" placeholder="Et tilbud tager to dage, fordi priserne ligger i ét regneark."></textarea>
+                <p class="step-note" id="cf-message-note">Helt kort. Vi tager resten på opkaldet.</p>
+                <p class="field-error" id="cf-message-error"></p>
+              </div>
+              <div class="form-foot step-foot">
+                <button class="btn btn-dark btn-lg step-next" type="button">Næste <span aria-hidden="true">→</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="2" aria-labelledby="cf-step2-q">
+              <p class="step-bars"><span class="sr-only">2 af 3</span><span aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></p>
+              <h3 class="step-q" id="cf-step2-q">Passer en af de her tider?</h3>
+              <p class="step-note">30 minutter på Teams. Tiderne er dansk tid.</p>
+              <div class="slots" id="cf-slots" aria-busy="true">
+                <p class="slots-msg" id="cf-slots-msg">Henter ledige tider …</p>
+                <div class="slot-picks" role="group" aria-label="Forslag til tider" hidden></div>
+                <button class="slot-more" type="button" aria-expanded="false" hidden>Vis flere tider</button>
+                <div class="slot-days" role="group" aria-label="Vælg en dag" hidden></div>
+                <div class="slot-times" role="group" aria-label="Vælg et tidspunkt" hidden></div>
+              </div>
+              <p class="field-error" id="cf-slot-error" role="alert"></p>
+              <div class="form-foot step-foot step-foot--split">
+                <button class="step-back" type="button"><span aria-hidden="true">←</span> Tilbage</button>
+                <div class="step-foot-end">
+                  <button class="slot-skip" type="button">Ingen af tiderne passer</button>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="3" aria-labelledby="cf-step3-q">
+              <p class="step-bars"><span class="sr-only">3 af 3</span><span aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></p>
+              <h3 class="step-q" id="cf-step3-q">Hvem skal vi ringe til?</h3>
+              <p class="slot-summary" id="cf-slot-summary" hidden><span class="slot-summary-text"></span> <button class="slot-change" type="button">Skift</button></p>
+              <div class="field-row">
+                <div class="field">
+                  <label for="cf-name">Navn</label>
+                  <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error" />
+                  <p class="field-error" id="cf-name-error"></p>
+                </div>
+                <div class="field">
+                  <label for="cf-email">Arbejdsmail</label>
+                  <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error" />
+                  <p class="field-error" id="cf-email-error"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cf-company">Virksomhed <span class="optional">valgfrit</span></label>
+                <input id="cf-company" name="company" type="text" autocomplete="organization" />
+              </div>
+              <div class="form-foot submit-foot step-foot step-foot--split">
+                <button class="step-back" type="button"><span aria-hidden="true">←</span> Tilbage</button>
+                <div class="step-foot-end">
+                  <p class="form-note">Vi bruger kun jeres oplysninger til at svare jer.</p>
+                  <button class="btn btn-dark btn-lg" type="submit">Book opkaldet <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- spam trap: hidden from people, bots fill it in -->
+            <div class="hp" aria-hidden="true">
+              <label for="cf-website">Website</label>
+              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="form-done" id="cf-done" hidden tabindex="-1">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#D97757" stroke-width="2"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="#D97757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3 id="cf-done-title">Tak, vi har fået jeres besked.</h3>
+            <p id="cf-done-text">Vi vender tilbage inden for én arbejdsdag.</p>
+          </div>
+        </div>
+      </div>
+      <!-- contact-form:end -->
+      <p class="contact-line">
+        <a href="mailto:hello@lanes.dk">hello@lanes.dk</a>
+        <span aria-hidden="true">·</span>
+        <a href="tel:+4591740580">+45 91 74 05 80</a>
+      </p>
+    </section>
+  </main>
+
+
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="sf-row">
+        <a class="sf-brand" href="./" aria-label="lanes, forside"><svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><rect class="mark-bar" x="0" y=".25" width="22" height="4.5" rx="2.25"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect class="mark-bar" x="0" y="15.25" width="15" height="4.5" rx="2.25"/></svg><span>lanes</span></a>
+        <nav class="sf-nav" aria-label="Sidefod">
+          <a href="services">Ydelser</a>
+          <a href="method">Metode</a>
+          <a href="articles">Artikler &amp; cases</a>
+          <a href="videoer">Videoer</a>
+          <a href="#contact">Kontakt</a>
+        </nav>
+      </div>
+      <div class="sf-legal">
+        <span>© <span id="year">2026</span> lanes · <a href="ai-konsulent-aalborg">AI-konsulent i Aalborg</a> · <a href="maskinlaering">Maskinlæring</a> · CVR 42945722</span>
+        <span class="sf-links"><a href="../when-is-it-worth-fixing" lang="en" hreflang="en">English</a><a href="../terms">Generelle vilkår</a><a href="privacy">Privatliv</a><a href="https://secret.lanes.dk/">Sikker overførsel</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js?v=39"></script>
+  <script>
+  (() => {
+    const WEEKS = 46;
+    const T = {
+      loc: "da-DK", mio: " mio.", axis: "Måneder efter start", tag: (m) => `${m} mdr.`, kr: (s) => `${s} kr.`, hour: (h, s) => `${s} ${h === 1 ? "time" : "timer"}`,
+      months: (m) => `ca. ${m} ${m === 1 ? "måned" : "måneder"}`, now: "med det samme", long: "mere end 5 år", never: "Den tjener sig ikke hjem",
+      kicker: "Løsningen har tjent sig hjem efter", kickerNow: "Løsningen har tjent sig hjem", kickerNever: "Med de her tal",
+      yes: "Det er inden for et år, så timerne kan betale for løsningen alene. Den er værd at gå i gang med.",
+      maybe: (n, d) => `Der mangler ${d} det første år. ${n ? `Det svarer til ${n} ${n === "1" ? "ekstra ordre" : "ekstra ordrer"}. Er det realistisk hos jer?` : "Er det andet, I får ud af løsningen, det værd?"}`,
+      no: (n, d) => `Timerne kan ikke engang dække driften. ${n ? `Der skal ${n} ${n === "1" ? "ekstra ordre" : "ekstra ordrer"} til for at dække det første år.` : `Der mangler ${d} det første år.`}`,
+    };
+    const $ = (id) => document.getElementById(id);
+    const num = (n, d = 0) => n.toLocaleString(T.loc, { maximumFractionDigits: d });
+    const money = (n) => T.kr(num(Math.round(n)));
+    const read = (id) => Math.min(1e9, +$(id).value.replace(/\D/g, "") || 0);
+    const hours = $("w-hours");
+    const fields = ["w-rate", "w-build", "w-run", "w-order"];
+    let last;
+    // Same drawing as the figure in section 2, with the visitor's own numbers.
+    const draw = () => {
+      const svg = $("w-plot"), { value, build, run, never, months, tag, color } = last;
+      const W = Math.round(svg.clientWidth), H = 210;
+      if (!W) return;
+      const l = 62, r = W - 10, t = 10, b = H - 48;
+      const span = never || months > 55 ? 60 : months > 33 ? 60 : months > 22 ? 36 : 24;
+      const cost = (m) => build + run / 12 * m, saved = (m) => value / 12 * m;
+      const goal = cost(span) * 1.5 || saved(span) || 1;
+      const mag = 10 ** Math.floor(Math.log10(goal / 3));
+      const step = [1, 2, 5, 10].find((n) => n * mag >= goal / 3) * mag;
+      const top = Math.max(goal, step * 1.1);
+      const X = (m) => +(l + (r - l) * m / span).toFixed(1), Y = (v) => +(b - (b - t) * v / top).toFixed(1);
+      const end = Math.min(span, value ? top / (value / 12) : span);
+      let out = `<rect x="${l}" y="${t}" width="${X(12) - l}" height="${b - t}" fill="#BCD1CA" fill-opacity=".55"/>`;
+      for (let v = step; v <= top; v += step) out += `<path d="M${l} ${Y(v)}H${r}" stroke="#141413" stroke-opacity=".1"/><text x="${l - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#5E5D59">${v >= 1e6 ? num(v / 1e6, 1) + T.mio : num(v)}</text>`;
+      out += `<path d="M${l} ${b}H${r}" stroke="#141413" stroke-width="1.5"/>`;
+      for (let i = 0; i <= 4; i++) { const m = span / 4 * i; out += `<path d="M${X(m)} ${b}v6" stroke="#141413" stroke-width="1.5"/><text x="${X(m)}" y="${b + 22}" text-anchor="${i === 4 ? "end" : "middle"}" fill="#5E5D59">${m}</text>`; }
+      out += `<text x="${(l + r) / 2}" y="${b + 42}" text-anchor="middle" fill="#5E5D59">${T.axis}</text>`;
+      const hit = !never && months <= span && build > 0;
+      if (hit) out += `<path d="M${X(months)} ${Y(cost(months))}V${b}" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 5"/>`;
+      out += `<path d="M${l} ${Y(cost(0))}L${r} ${Y(cost(span))}" stroke="#141413" stroke-width="2.4"/><path d="M${l} ${b}L${X(end)} ${Y(saved(end))}" stroke="${color}" stroke-width="3"/>`;
+      if (hit) {
+        const w = tag.length * 7.2 + 18, x = Math.min(r - w / 2, Math.max(l + w / 2 + 4, X(months)));
+        out += `<circle cx="${X(months)}" cy="${Y(cost(months))}" r="7" fill="${color}" stroke="#FAF9F5" stroke-width="2.5"/><rect x="${x - w / 2}" y="${b - 36}" width="${w}" height="24" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="1.2"/><text x="${x}" y="${b - 19.5}" text-anchor="middle" font-weight="600" fill="#141413">${tag}</text>`;
+      }
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.setAttribute("aria-label", `${$("w-kicker").textContent} ${$("w-main").textContent}`);
+      svg.innerHTML = out;
+      $("w-live").style.setProperty("--line", color);
+    };
+    const render = () => {
+      const h = +hours.value, build = read("w-build"), run = read("w-run"), order = read("w-order");
+      const value = h * WEEKS * read("w-rate"), cost = build + run, diff = value - cost;
+      const months = value > run ? build / ((value - run) / 12) : build ? Infinity : 0;
+      const never = value < run || months === Infinity;
+      const orders = diff < 0 && order ? num(Math.ceil(-diff / order)) : "";
+      const state = never ? "no" : diff >= 0 ? "yes" : "maybe";
+      const shown = diff >= 0 ? Math.max(1, Math.round(months)) : Math.max(13, Math.round(months));
+      hours.setAttribute("aria-valuetext", $("w-hours-out").textContent = T.hour(h, num(h, 1)));
+      $("w-verdict").dataset.state = state;
+      $("w-order-field").hidden = state === "yes";
+      $("w-kicker").textContent = never ? T.kickerNever : build ? T.kicker : T.kickerNow;
+      $("w-main").textContent = never ? T.never : !build ? T.now : months > 60 ? T.long : T.months(shown);
+      $("w-text").textContent = state === "yes" ? T.yes : T[state](orders, money(-diff));
+      last = { value, build, run, never, months, tag: T.tag(shown), color: state === "yes" ? "#C6613F" : "#5C57A8" };
+      draw();
+      $("w-value").textContent = money(value);
+      $("w-cost").textContent = money(cost);
+      $("w-diff").textContent = `${diff > 0 ? "+" : diff < 0 ? "−" : ""}${money(Math.abs(diff))}`;
+    };
+    hours.addEventListener("input", render);
+    fields.forEach((id) => {
+      $(id).addEventListener("input", render);
+      if (id !== "w-run") $(id).addEventListener("change", () => { $(id).value = num(read(id)); });
+    });
+    render();
+    new ResizeObserver(draw).observe($("w-plot"));
+  })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
