@@ -74,6 +74,48 @@
     setMenu(false);
   });
 
+  /* ---------- Services menu: the card follows the service you point at ---------- */
+  const feature = document.querySelector("#dd-services .dd-feature");
+  if (feature) {
+    const CARDS = {
+      "process-analysis": ["draw-your-own-swimlane", tr("Draw your own swimlane", "Tegn jeres egen swimlane"), tr("Guide · In one afternoon", "Guide · På en eftermiddag"),
+        '<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#BCD1CA"/><path d="M0 40H200M0 80H200" stroke="#141413" stroke-opacity=".3"/><path d="M44 20H60V60H78M108 60H124V100H138" fill="none" stroke="#141413" stroke-width="1.6"/><g stroke="#141413" stroke-width="1.4"><rect x="14" y="12" width="30" height="16" rx="3" fill="#FAF9F5"/><rect x="78" y="52" width="30" height="16" rx="3" fill="#FAF9F5"/><rect x="138" y="92" width="30" height="16" rx="3" fill="#D97757"/></g></svg>'],
+      "sales-and-quotes": ["tender-documents", tr("Tenders of 200 pages", "Udbud på 200 sider"), tr("Case · The requirements, found and marked", "Case · Kravene fundet og markeret"),
+        '<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#EBCECE"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.4"><rect x="62" y="16" width="60" height="80" rx="3"/><rect x="70" y="22" width="60" height="80" rx="3"/><rect x="78" y="28" width="60" height="80" rx="3"/></g><path d="M88 42H128M88 54H122M88 82H126M88 94H116" stroke="#141413" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/><rect x="84" y="62" width="48" height="11" rx="2" fill="#D97757" fill-opacity=".7"/></svg>'],
+      "data-and-systems": ["duplicate-customers", tr("150,000 duplicates found", "150.000 dubletter fundet"), tr("Case · Among 2.8 million customers", "Case · Blandt 2,8 millioner kunder"),
+        '<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#E3DACC"/><g fill="#FAF9F5" stroke="#141413" stroke-width="1.4"><rect x="30" y="34" width="56" height="52" rx="4"/><rect x="114" y="34" width="56" height="52" rx="4"/></g><g stroke="#141413" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"><path d="M40 48H76M40 58H70M40 68H62M124 48H160M124 58H154M124 68H146"/></g><path d="M86 60H114" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="100" cy="60" r="7" fill="#D97757"/></svg>'],
+      "machine-learning": ["when-ai-is-the-wrong-tool", tr("When AI is the wrong tool", "Når AI er det forkerte værktøj"), tr("Article · 5 min read", "Artikel · 5 min. læsning"),
+        '<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#CBCADB"/><path d="M24 40H176" stroke="#C6613F" stroke-width="2" stroke-linecap="round"/><path d="M24 80q9.5-13 19 0t19 0 19 0 19 0 19 0 19 0 19 0 19 0" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round"/></svg>'],
+    };
+    CARDS.maskinlaering = CARDS["machine-learning"];
+    const slugOf = (path) => path.split("/").pop().replace(/\.html$/, "");
+    const list = feature.parentElement.querySelector(".dd-list");
+    const items = Array.from(list.querySelectorAll("a")).filter((a) => CARDS[slugOf(a.getAttribute("href"))]);
+    const base = feature.getAttribute("href").replace(/[^/]*$/, "");
+    const [art, title, line] = [feature.querySelector(".dd-art"), feature.querySelector("strong"), feature.lastElementChild];
+    let current = null, wait = 0;
+    const show = (a) => {
+      clearTimeout(wait);
+      if (a === current) return;
+      current = a;
+      const [slug, name, text, svg] = CARDS[slugOf(a.getAttribute("href"))];
+      items.forEach((o) => o.classList.toggle("is-on", o === a));
+      feature.setAttribute("href", base + slug);
+      art.innerHTML = svg;
+      title.textContent = name;
+      line.firstChild.textContent = text + " ";
+    };
+    list.classList.add("has-on");
+    // start on the service whose page you are on, else the first one
+    if (items.length) show(items.find((a) => slugOf(a.getAttribute("href")) === slugOf(location.pathname)) || items[0]);
+    items.forEach((a) => {
+      // a short wait, so the card does not flicker when the pointer crosses other rows
+      a.addEventListener("pointerenter", () => { clearTimeout(wait); wait = setTimeout(() => show(a), 90); });
+      a.addEventListener("pointerleave", () => clearTimeout(wait));
+      a.addEventListener("focus", () => show(a));
+    });
+  }
+
   /* ---------- Hero collage: clock ticks ---------- */
   const ticks = $("#m-ticks");
   if (ticks && !ticks.childElementCount) {

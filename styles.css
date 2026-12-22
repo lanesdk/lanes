@@ -222,7 +222,9 @@ svg { display: block; }
 @keyframes dd-in { from { opacity: 0; transform: translateY(-6px); } }
 .dd-list a { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px; border-radius: 10px; }
 .dd-list a:first-child:not(.dd-all) { background: var(--gray-100); }
-.dd-list a:hover, .dd-list a:focus-visible { background: var(--gray-150); }
+.dd-list.has-on a:first-child:not(.is-on) { background: none; }
+.dd-list a.is-on { background: var(--gray-100); }
+.dd-list a:hover, .dd-list a:focus-visible, .dd-list.has-on a:first-child:hover { background: var(--gray-150); }
 .dd-list strong { font-size: 14.5px; font-weight: 600; }
 .dd-list span { font-size: 13px; color: var(--gray-600); }
 .dd-feature {
