@@ -1713,3 +1713,8 @@ svg { display: block; }
 @media (prefers-reduced-motion: reduce) { .case-card, .case-card:hover { transition: none; transform: none; } }
 .cases-section + .articles-section { padding-top: clamp(40px, 5vw, 72px); }
 .case-card-art { aspect-ratio: 16 / 9; }
+.prose .founder-body { position: relative; }
+.prose .founder-sig strong { font-weight: 600; font-size: 15.5px; color: var(--gray-950); }
+.prose .founder-li { position: absolute; right: 18px; bottom: 18px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--gray-700); text-decoration: none; transition: color .15s ease, background .15s ease; }
+.prose .founder-li svg { width: 18px; height: 18px; }
+.prose .founder-li:hover { color: var(--clay-ink); background: rgba(20, 20, 19, .06); }
