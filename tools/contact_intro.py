@@ -71,8 +71,23 @@ LEDE = {
 SKIP = {"malfast", "svarklar"}
 
 
+def split_statement(text):
+    """'<strong>Question?</strong> Rest.' -> ('Question?', 'Rest.')"""
+    m = re.match(r"\s*<strong>(.*?)</strong>\s*(.*)", text, re.S)
+    return (m.group(1).strip(), m.group(2).strip()) if m else (text, "")
+
+
+def head(title, lede):
+    return ('<div class="contact-head">\n        <h2 class="contact-title">' + title + '</h2>\n'
+            '        <p class="contact-lede">' + lede + '</p>\n      </div>')
+
+
 def apply(rel, s):
-    """Return the page text with the short intro set."""
+    """Return the page text with the short intro set.
+
+    Every page uses a heading with a lede. Pages listed in LEDE keep their
+    own heading and only get the lede; all others get heading and lede from
+    STATEMENT (split at the bold question)."""
     lang = "da" if rel.startswith("da/") else "en"
     slug = os.path.basename(rel)[:-5]
     if slug in SKIP:
@@ -82,14 +97,15 @@ def apply(rel, s):
         return s
     j = s.find("</section>", i)
     sec = s[i:j]
-    m = re.search(r'(<p class="statement">)(.*?)(</p>)', sec, re.S)
-    if m:
-        new = STATEMENT[lang].get(slug, STATEMENT[lang]["_default"])
-        sec = sec[:m.start(2)] + new + sec[m.end(2):]
-    else:
+    if slug in LEDE[lang]:
         m = re.search(r'(<p class="contact-lede">)(.*?)(</p>)', sec, re.S)
-        if m and slug in LEDE[lang]:
+        if m:
             sec = sec[:m.start(2)] + LEDE[lang][slug] + sec[m.end(2):]
+    else:
+        title, lede = split_statement(STATEMENT[lang].get(slug, STATEMENT[lang]["_default"]))
+        m = re.search(r'<p class="statement">.*?</p>', sec, re.S) or re.search(r'<div class="contact-head">.*?</div>', sec, re.S)
+        if m:
+            sec = sec[:m.start()] + head(title, lede) + sec[m.end():]
     return s[:i] + sec + s[j:]
 
 
