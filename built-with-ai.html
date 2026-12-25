@@ -179,6 +179,62 @@
       .svc-hero .article-hero-inner { min-height: 0; }
       .svc-hero-art { display: none; }
     }
+    .ba { display: grid; grid-template-columns: 1fr 44px 1fr; background: #CBCADB; border-radius: 12px; padding: 28px 28px 0; font-family: var(--sans); color: var(--gray-950); }
+    .ba-side { display: grid; grid-template-rows: auto 1fr 44px; }
+    .ba-title { font-size: 15px; font-weight: 600; line-height: 1.4; margin: 0 0 12px; }
+    .ba-win { border: 2px solid var(--gray-950); border-radius: 10px; background: #FAF9F5; }
+    .ba-proto .ba-win { border-style: dashed; background: transparent; }
+    .ba-win::before { content: ""; display: block; height: 20px; border-bottom: 2px solid var(--gray-950); }
+    .ba-proto .ba-win::before { border-bottom-style: dashed; }
+    .ba-win dl { margin: 0; padding: 4px 16px; }
+    .ba-win dl > div { min-height: 88px; box-sizing: border-box; padding: 12px 0; }
+    .ba-win dl > div + div { border-top: 1px solid rgba(20, 20, 19, .16); }
+    .ba-win dt { font-size: 13px; font-weight: 600; line-height: 1.4; }
+    .ba-prod dt { color: var(--clay-ink); }
+    .ba-win dd { margin: 2px 0 0; font-size: 15px; line-height: 1.4; color: var(--gray-950); }
+    .ba-foot { display: block; width: 100%; height: 44px; }
+    .ba-prod .ba-foot { box-sizing: border-box; width: calc(100% - 20px); margin: 0 10px; border: 2px solid var(--gray-950); border-width: 0 2px; }
+    .ba-arrow { align-self: center; justify-self: center; width: 28px; }
+    .ba-ground { height: 26px; margin: 0 -28px; grid-column: 1 / -1; border-top: 2px solid var(--gray-950); }
+    @media (max-width: 640px) {
+      .ba { grid-template-columns: 1fr; padding: 20px 16px 0; }
+      .ba-win dl > div { min-height: 0; }
+      .ba-arrow { transform: rotate(90deg); margin: 16px 0; }
+      .ba-ground { margin: 0 -16px; }
+      .ba-proto .ba-foot { border-bottom: 2px solid var(--gray-950); }
+    }
+    .quiz { margin-top: 24px; background: #E3DACC; border-radius: 12px; padding: 28px; font-family: var(--sans); color: var(--gray-950); min-height: 284px; box-sizing: border-box; display: flex; flex-direction: column; }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; min-height: 32px; font-size: 14px; line-height: 1.4; color: var(--gray-750); }
+    .quiz-bar { display: flex; gap: 5px; margin: 8px 0 24px; }
+    .quiz-bar i { flex: 1; height: 5px; border-radius: 3px; background: rgba(20, 20, 19, .16); }
+    .quiz-bar i.on { background: var(--gray-950); }
+    .quiz .quiz-q { font: 400 clamp(24px, 2.3vw, 30px)/1.22 var(--serif); letter-spacing: -.01em; margin: 0; outline: none; }
+    .quiz .quiz-why { font-size: 16px; line-height: 1.5; color: var(--gray-750); margin: 10px 0 0; max-width: 52ch; }
+    .quiz-a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 24px; }
+    .quiz button { font: 500 16px/1.2 var(--sans); color: var(--gray-950); cursor: pointer; }
+    .quiz-a button { min-height: 48px; padding: 0 26px; border: 1.5px solid var(--gray-950); border-radius: 999px; background: #FAF9F5; transition: background .15s, color .15s; }
+    @media (hover: hover) { .quiz-a button:hover { background: var(--gray-950); color: #FAF9F5; } }
+    .quiz .quiz-link { font-size: 14px; border: 0; background: none; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+    .quiz-score { display: flex; gap: 5px; margin: 20px 0 10px; }
+    .quiz-score i { flex: 1; height: 14px; border-radius: 4px; border: 1.5px solid var(--gray-950); box-sizing: border-box; }
+    .quiz-score .y { background: var(--gray-950); }
+    .quiz-score .n { background: #D97757; }
+    .quiz-score .u { background: #FAF9F5; }
+    .quiz-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; line-height: 1.5; }
+    .quiz-key span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 3px; border: 1.5px solid var(--gray-950); box-sizing: border-box; }
+    .quiz-key .y::before { background: var(--gray-950); }
+    .quiz-key .n::before { background: #D97757; }
+    .quiz-key .u::before { background: #FAF9F5; }
+    .quiz-r h3 { font: 600 15px/1.4 var(--sans); letter-spacing: 0; margin: 26px 0 8px; }
+    .quiz-r ul { list-style: none; margin: 0; padding: 0; }
+    .quiz-r li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 16px; line-height: 1.45; padding: 10px 0; border-top: 1px solid rgba(20, 20, 19, .16); }
+    .quiz-r li small { flex: none; font-size: 13px; color: var(--gray-750); }
+    .quiz-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+    .quiz .quiz-cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: var(--gray-950); color: #FAF9F5; font-size: 16px; font-weight: 500; text-decoration: none; }
+    .quiz-note { font: 400 13px/1.5 var(--sans); color: var(--gray-600); margin-top: 12px; }
+    @media (prefers-reduced-motion: no-preference) { .quiz-in { animation: quiz-in .28s ease-out; } @keyframes quiz-in { from { opacity: 0; transform: translateX(14px); } } }
+    @media (max-width: 640px) { .quiz { padding: 20px; min-height: 330px; } .quiz-a button { padding: 0 20px; } }
+    @media print { .quiz, .quiz-note { display: none; } }
   </style>
 </head>
 <body class="page-article">
@@ -263,14 +319,14 @@
           <span>Now it has to last.</span>
         </h1>
         <nav class="toc toc-hero" aria-label="Contents">
-          <ol><li><a href="#offer"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">What do you get for DKK&nbsp;5,000?</span></a></li><li><a href="#when"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">Does this sound familiar?</span></a></li><li><a href="#how"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">How do we spend the four hours?</span></a></li><li><a href="#after"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">What happens next?</span></a></li><li><a href="#faq"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Questions</span></a></li></ol>
+          <ol><li><a href="#offer"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">What do you get for DKK&nbsp;5,000?</span></a></li><li><a href="#when"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">Is it ready for production?</span></a></li><li><a href="#how"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">How do we spend the four hours?</span></a></li><li><a href="#after"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">What happens next?</span></a></li><li><a href="#faq"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Questions</span></a></li></ol>
         </nav>
       </div>
     </section>
 
     <div class="wrap article-grid">
       <aside class="article-side">
-        <nav class="side-toc" aria-label="On this page"><a href="#offer">What do you get for DKK&nbsp;5,000?</a><a href="#when">Does this sound familiar?</a><a href="#how">How do we spend the four hours?</a><a href="#after">What happens next?</a><a href="#faq">Questions</a></nav>
+        <nav class="side-toc" aria-label="On this page"><a href="#offer">What do you get for DKK&nbsp;5,000?</a><a href="#when">Is it ready for production?</a><a href="#how">How do we spend the four hours?</a><a href="#after">What happens next?</a><a href="#faq">Questions</a></nav>
       </aside>
 
       <article class="prose">
@@ -280,12 +336,24 @@
           <dl class="facts"><div><dt>Price</dt><dd>DKK&nbsp;5,000 excl. VAT.</dd></div><div><dt>Time</dt><dd>4 hours, one to one.</dd></div><div><dt>No strings</dt><dd>The walkthrough commits you to nothing more.</dd></div></dl>
         </section>
         <section id="when">
-          <h2><span class="h-num">2</span> Does this sound familiar?</h2>
-          <ul class="checks"><li>It works on one computer, but your colleagues can’t use it yet.</li><li>There’s customer data in it, and you’re not sure who can see it.</li><li>It suddenly stopped working, and nobody knows why.</li><li>The person who built it has left or moved on to other work.</li></ul>
+          <h2><span class="h-num">2</span> Is it ready for production?</h2>
+          <p>Answer eight questions and see what to fix first.</p>
+          <div class="quiz"><ol><li>Do people have to log in to use it?</li><li>Can each user only see what they’re allowed to?</li><li>Have you checked that there are no passwords in the code?</li><li>Is your data backed up?</li><li>Does it work when your own computers are off?</li><li>Do you get a message if it stops working?</li><li>Will anyone other than you use it?</li><li>Can someone other than the builder make changes?</li></ol></div>
+          <p class="quiz-note">We only see your answers if you send us the list. Eight questions can’t replace a proper walkthrough.</p>
+          <script type="application/json" id="quiz-data">{"step": "Question % of 8", "back": "Back", "again": "Start over", "send": "Send us the list", "show": "Write to us", "a": ["Yes", "No", "Don’t know"], "key": ["in place", "missing", "you don’t know"], "first": "Fix this first", "later": "Then do this", "msg": "We’ve built something with AI. This is what we need to sort out:", "q": [{"q": "Do people have to log in to use it?", "why": "Otherwise anyone who gets the link can get in.", "fix": "A login, so only the right people get in", "first": true, "ctx": false}, {"q": "Can each user only see what they’re allowed to?", "why": "A login isn’t enough if everyone can see everyone’s data.", "fix": "Access, so each user only sees their own", "first": true, "ctx": false}, {"q": "Have you checked that there are no passwords in the code?", "why": "AI may write them straight into it, where others can find them.", "fix": "Passwords kept somewhere safe", "first": true, "ctx": false}, {"q": "Is your data backed up?", "why": "So you can get it back if someone deletes something by mistake.", "fix": "A backup, so you can get your data back", "first": true, "ctx": false}, {"q": "Does it work when your own computers are off?", "why": "If it runs on a laptop, it stops when the lid closes.", "fix": "A server, so it’s always running", "first": false, "ctx": false}, {"q": "Do you get a message if it stops working?", "why": "Otherwise it’s the customer who finds out.", "fix": "A message when something fails", "first": false, "ctx": false}, {"q": "Will anyone other than you use it?", "why": "If so, more has to be in place than if you’re the only one.", "fix": "", "first": false, "ctx": true}, {"q": "Can someone other than the builder make changes?", "why": "Otherwise you’re stuck when that person is on holiday.", "fix": "A description, so others can take over", "first": false, "ctx": false}], "r": [["You’ve got the essentials covered.", "If you have other questions about what you’ve built, we’re happy to help."], ["You’re close.", "The most important things are in place. There’s a little left before it can look after itself."], ["Wait before letting more people in.", "That’s completely normal for a prototype, but this has to be in place before there’s real data in it."], ["It’ll do while it’s just you.", "If others are going to use it later, this has to be in place first."]], "more": "Several people will use it.", "solo": "Only one person uses it."}</script>
         </section>
         <section id="how">
           <h2><span class="h-num">3</span> How do we spend the four hours?</h2>
           <dl class="facts facts-days"><div><dt>First</dt><dd>You show us what it does and tell us who needs to use it.</dd></div><div><dt>Then</dt><dd>We look at how it’s built: who has access, where the data lives, what happens when something fails, and where it should run.</dd></div><div><dt>Finally</dt><dd>We tell you what to fix first and what can wait. If you have other questions, we take those too.</dd></div></dl>
+          <figure class="prose-figure ba-fig">
+            <div class="ba">
+              <div class="ba-side ba-proto"><p class="ba-title">The prototype</p><div class="ba-win"><dl><div><dt>Access</dt><dd>Anyone with the link can get in</dd></div><div><dt>Data</dt><dd>Nobody quite knows where the data is</dd></div><div><dt>Errors</dt><dd>The customer spots the error first</dd></div><div><dt>Server</dt><dd>It runs on a laptop</dd></div></dl></div><svg class="ba-foot" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path d="M34 0L18 44M266 0L282 44M26 22H274" fill="none" stroke="#141413" stroke-width="2" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/></svg></div>
+              <svg class="ba-arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10H25M17 2L25 10L17 18" fill="none" stroke="#141413" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="ba-side ba-prod"><p class="ba-title">Ready for production</p><div class="ba-win"><dl><div><dt>Access</dt><dd>Only the people who need it can log in</dd></div><div><dt>Data</dt><dd>You know where the data is, and it’s backed up</dd></div><div><dt>Errors</dt><dd>You get a message when something fails</dd></div><div><dt>Server</dt><dd>It runs on a server, even when you’re not there</dd></div></dl></div><svg class="ba-foot" aria-hidden="true"><defs><pattern id="ba-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#FAF9F5"/><path d="M4.5 0V9" stroke="#C6613F" stroke-width="1.6"/></pattern></defs><rect width="100%" height="100%" fill="url(#ba-hatch)"/></svg></div>
+              <div class="ba-ground" aria-hidden="true"></div>
+            </div>
+            <figcaption>The four things we look at. The left side shows examples of what we look for.</figcaption>
+          </figure>
         </section>
         <section id="after">
           <h2><span class="h-num">4</span> What happens next?</h2>
@@ -451,6 +519,47 @@
   </footer>
 
   <script src="main.js?v=39"></script>
+<script>
+(function () {
+  var box = document.querySelector(".quiz"); if (!box) return;
+  var T = JSON.parse(document.getElementById("quiz-data").textContent), n = T.q.length, ans = [], sent = "";
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function link(text, fn) { var b = el("button", "quiz-link", text); b.type = "button"; b.onclick = fn; return b; }
+  function back() { ans.pop(); draw(true); }
+  function bars(cls, name, m) { var d = el("div", cls); d.setAttribute("aria-hidden", "true"); for (var k = 0; k < (m || n); k++) d.appendChild(el("i", name(k))); return d; }
+  function ask(i) {
+    var top = el("div", "quiz-top"), body = el("div", "quiz-in"), row = el("div", "quiz-a"), h = el("p", "quiz-q", T.q[i].q);
+    top.appendChild(el("span", "", T.step.replace("%", i + 1))); if (i) top.appendChild(link(T.back, back));
+    body.append(h, el("p", "quiz-why", T.q[i].why));
+    ["y", "n", "u"].forEach(function (v, k) { var b = el("button", "", T.a[k]); b.type = "button"; b.onclick = function () { ans.push(v); draw(true); }; row.appendChild(b); });
+    box.append(top, bars("quiz-bar", function (k) { return k <= i ? "on" : ""; }), body, row);
+    return h;
+  }
+  function result() {
+    var use = ans[T.q.findIndex(function (q) { return q.ctx; })], own = ans.filter(function (a, k) { return !T.q[k].ctx; });
+    var miss = T.q.map(function (q, k) { return { q: q, v: ans[k] }; }).filter(function (m) { return !m.q.ctx && m.v !== "y"; });
+    var first = miss.filter(function (m) { return m.q.first; }), later = miss.filter(function (m) { return !m.q.first; });
+    var r = T.r[first.length ? (use === "n" ? 3 : 2) : later.length ? 1 : 0], out = el("div", "quiz-r quiz-in"), h = el("p", "quiz-q", r[0]), key = el("div", "quiz-key");
+    ["y", "n", "u"].forEach(function (v, k) { var c = own.filter(function (a) { return a === v; }).length; if (c) key.appendChild(el("span", v, c + " " + T.key[k])); });
+    out.append(h, el("p", "quiz-why", r[1]), bars("quiz-score", function (k) { return own[k]; }, own.length), key);
+    [[T.first, first], [T.later, later]].forEach(function (g) {
+      if (!g[1].length) return;
+      var ul = el("ul"); g[1].forEach(function (m) { var li = el("li"); li.appendChild(el("span", "", m.q.fix)); if (m.v === "u") li.appendChild(el("small", "", T.a[2])); ul.appendChild(li); });
+      out.append(el("h3", "", g[0]), ul);
+    });
+    var act = el("div", "quiz-act"), a = el("a", "quiz-cta", miss.length ? T.send : T.show); a.href = "#contact";
+    a.onclick = function () {
+      var m = document.getElementById("cf-message"); if (!m || !miss.length || (m.value && m.value !== sent)) return;
+      sent = T.msg + "\n" + miss.map(function (x) { return "- " + x.q.fix + (x.v === "u" ? " (" + T.a[2].toLowerCase() + ")" : ""); }).join("\n") + (use === "u" ? "" : "\n" + (use === "y" ? T.more : T.solo));
+      m.value = sent; m.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    act.append(a, link(T.back, back), link(T.again, function () { ans = []; draw(true); })); out.appendChild(act); box.appendChild(out);
+    return h;
+  }
+  function draw(move) { box.textContent = ""; var h = ans.length < n ? ask(ans.length) : result(); if (move) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  draw(false);
+})();
+</script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

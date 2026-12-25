@@ -179,6 +179,62 @@
       .svc-hero .article-hero-inner { min-height: 0; }
       .svc-hero-art { display: none; }
     }
+    .ba { display: grid; grid-template-columns: 1fr 44px 1fr; background: #CBCADB; border-radius: 12px; padding: 28px 28px 0; font-family: var(--sans); color: var(--gray-950); }
+    .ba-side { display: grid; grid-template-rows: auto 1fr 44px; }
+    .ba-title { font-size: 15px; font-weight: 600; line-height: 1.4; margin: 0 0 12px; }
+    .ba-win { border: 2px solid var(--gray-950); border-radius: 10px; background: #FAF9F5; }
+    .ba-proto .ba-win { border-style: dashed; background: transparent; }
+    .ba-win::before { content: ""; display: block; height: 20px; border-bottom: 2px solid var(--gray-950); }
+    .ba-proto .ba-win::before { border-bottom-style: dashed; }
+    .ba-win dl { margin: 0; padding: 4px 16px; }
+    .ba-win dl > div { min-height: 88px; box-sizing: border-box; padding: 12px 0; }
+    .ba-win dl > div + div { border-top: 1px solid rgba(20, 20, 19, .16); }
+    .ba-win dt { font-size: 13px; font-weight: 600; line-height: 1.4; }
+    .ba-prod dt { color: var(--clay-ink); }
+    .ba-win dd { margin: 2px 0 0; font-size: 15px; line-height: 1.4; color: var(--gray-950); }
+    .ba-foot { display: block; width: 100%; height: 44px; }
+    .ba-prod .ba-foot { box-sizing: border-box; width: calc(100% - 20px); margin: 0 10px; border: 2px solid var(--gray-950); border-width: 0 2px; }
+    .ba-arrow { align-self: center; justify-self: center; width: 28px; }
+    .ba-ground { height: 26px; margin: 0 -28px; grid-column: 1 / -1; border-top: 2px solid var(--gray-950); }
+    @media (max-width: 640px) {
+      .ba { grid-template-columns: 1fr; padding: 20px 16px 0; }
+      .ba-win dl > div { min-height: 0; }
+      .ba-arrow { transform: rotate(90deg); margin: 16px 0; }
+      .ba-ground { margin: 0 -16px; }
+      .ba-proto .ba-foot { border-bottom: 2px solid var(--gray-950); }
+    }
+    .quiz { margin-top: 24px; background: #E3DACC; border-radius: 12px; padding: 28px; font-family: var(--sans); color: var(--gray-950); min-height: 284px; box-sizing: border-box; display: flex; flex-direction: column; }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; min-height: 32px; font-size: 14px; line-height: 1.4; color: var(--gray-750); }
+    .quiz-bar { display: flex; gap: 5px; margin: 8px 0 24px; }
+    .quiz-bar i { flex: 1; height: 5px; border-radius: 3px; background: rgba(20, 20, 19, .16); }
+    .quiz-bar i.on { background: var(--gray-950); }
+    .quiz .quiz-q { font: 400 clamp(24px, 2.3vw, 30px)/1.22 var(--serif); letter-spacing: -.01em; margin: 0; outline: none; }
+    .quiz .quiz-why { font-size: 16px; line-height: 1.5; color: var(--gray-750); margin: 10px 0 0; max-width: 52ch; }
+    .quiz-a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 24px; }
+    .quiz button { font: 500 16px/1.2 var(--sans); color: var(--gray-950); cursor: pointer; }
+    .quiz-a button { min-height: 48px; padding: 0 26px; border: 1.5px solid var(--gray-950); border-radius: 999px; background: #FAF9F5; transition: background .15s, color .15s; }
+    @media (hover: hover) { .quiz-a button:hover { background: var(--gray-950); color: #FAF9F5; } }
+    .quiz .quiz-link { font-size: 14px; border: 0; background: none; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+    .quiz-score { display: flex; gap: 5px; margin: 20px 0 10px; }
+    .quiz-score i { flex: 1; height: 14px; border-radius: 4px; border: 1.5px solid var(--gray-950); box-sizing: border-box; }
+    .quiz-score .y { background: var(--gray-950); }
+    .quiz-score .n { background: #D97757; }
+    .quiz-score .u { background: #FAF9F5; }
+    .quiz-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; line-height: 1.5; }
+    .quiz-key span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 3px; border: 1.5px solid var(--gray-950); box-sizing: border-box; }
+    .quiz-key .y::before { background: var(--gray-950); }
+    .quiz-key .n::before { background: #D97757; }
+    .quiz-key .u::before { background: #FAF9F5; }
+    .quiz-r h3 { font: 600 15px/1.4 var(--sans); letter-spacing: 0; margin: 26px 0 8px; }
+    .quiz-r ul { list-style: none; margin: 0; padding: 0; }
+    .quiz-r li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 16px; line-height: 1.45; padding: 10px 0; border-top: 1px solid rgba(20, 20, 19, .16); }
+    .quiz-r li small { flex: none; font-size: 13px; color: var(--gray-750); }
+    .quiz-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+    .quiz .quiz-cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: var(--gray-950); color: #FAF9F5; font-size: 16px; font-weight: 500; text-decoration: none; }
+    .quiz-note { font: 400 13px/1.5 var(--sans); color: var(--gray-600); margin-top: 12px; }
+    @media (prefers-reduced-motion: no-preference) { .quiz-in { animation: quiz-in .28s ease-out; } @keyframes quiz-in { from { opacity: 0; transform: translateX(14px); } } }
+    @media (max-width: 640px) { .quiz { padding: 20px; min-height: 330px; } .quiz-a button { padding: 0 20px; } }
+    @media print { .quiz, .quiz-note { display: none; } }
   </style>
 </head>
 <body class="page-article">
@@ -263,14 +319,14 @@
           <span>Nu skal det holde.</span>
         </h1>
         <nav class="toc toc-hero" aria-label="Indhold">
-          <ol><li><a href="#offer"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad får I for 5.000&nbsp;kr.?</span></a></li><li><a href="#when"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">Kan I kende det her?</span></a></li><li><a href="#how"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Hvordan bruger vi de fire timer?</span></a></li><li><a href="#after"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad sker der bagefter?</span></a></li><li><a href="#faq"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Spørgsmål</span></a></li></ol>
+          <ol><li><a href="#offer"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad får I for 5.000&nbsp;kr.?</span></a></li><li><a href="#when"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">Er det klar til drift?</span></a></li><li><a href="#how"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Hvordan bruger vi de fire timer?</span></a></li><li><a href="#after"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad sker der bagefter?</span></a></li><li><a href="#faq"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Spørgsmål</span></a></li></ol>
         </nav>
       </div>
     </section>
 
     <div class="wrap article-grid">
       <aside class="article-side">
-        <nav class="side-toc" aria-label="På denne side"><a href="#offer">Hvad får I for 5.000&nbsp;kr.?</a><a href="#when">Kan I kende det her?</a><a href="#how">Hvordan bruger vi de fire timer?</a><a href="#after">Hvad sker der bagefter?</a><a href="#faq">Spørgsmål</a></nav>
+        <nav class="side-toc" aria-label="På denne side"><a href="#offer">Hvad får I for 5.000&nbsp;kr.?</a><a href="#when">Er det klar til drift?</a><a href="#how">Hvordan bruger vi de fire timer?</a><a href="#after">Hvad sker der bagefter?</a><a href="#faq">Spørgsmål</a></nav>
       </aside>
 
       <article class="prose">
@@ -280,12 +336,24 @@
           <dl class="facts"><div><dt>Pris</dt><dd>5.000&nbsp;kr. ekskl. moms.</dd></div><div><dt>Tid</dt><dd>4 timer, én til én.</dd></div><div><dt>Ingen binding</dt><dd>Gennemgangen forpligter jer ikke til mere.</dd></div></dl>
         </section>
         <section id="when">
-          <h2><span class="h-num">2</span> Kan I kende det her?</h2>
-          <ul class="checks"><li>Det virker på én computer, men kollegerne kan ikke bruge det endnu.</li><li>Der ligger kundedata i det, og I er ikke sikre på, hvem der kan se dem.</li><li>Det holdt pludselig op med at virke, og ingen ved hvorfor.</li><li>Den, der byggede det, er stoppet eller har fået andet at lave.</li></ul>
+          <h2><span class="h-num">2</span> Er det klar til drift?</h2>
+          <p>Svar på otte spørgsmål, og se, hvad I skal rette først.</p>
+          <div class="quiz"><ol><li>Skal man logge ind for at bruge det?</li><li>Kan hver bruger kun se det, de må se?</li><li>Har I tjekket, at der ikke ligger adgangskoder i koden?</li><li>Er der backup af jeres data?</li><li>Virker det, når jeres egne computere er slukket?</li><li>Får I besked, hvis det holder op med at virke?</li><li>Er der andre end dig, der skal bruge det?</li><li>Kan andre end den, der byggede det, rette i det?</li></ol></div>
+          <p class="quiz-note">Vi ser kun jeres svar, hvis I sender os listen. Otte spørgsmål kan ikke erstatte en rigtig gennemgang.</p>
+          <script type="application/json" id="quiz-data">{"step": "Spørgsmål % af 8", "back": "Tilbage", "again": "Start forfra", "send": "Send os listen", "show": "Skriv til os", "a": ["Ja", "Nej", "Ved ikke"], "key": ["på plads", "mangler", "ved I ikke"], "first": "Ret det her først", "later": "Tag det her bagefter", "msg": "Vi har bygget noget med AI. Det her skal vi have styr på:", "q": [{"q": "Skal man logge ind for at bruge det?", "why": "Ellers kan alle, der får linket, komme ind.", "fix": "Login, så kun de rigtige kan komme ind", "first": true, "ctx": false}, {"q": "Kan hver bruger kun se det, de må se?", "why": "Et login er ikke nok, hvis alle kan se alles data.", "fix": "Adgang, så hver bruger kun ser sit eget", "first": true, "ctx": false}, {"q": "Har I tjekket, at der ikke ligger adgangskoder i koden?", "why": "AI kan finde på at skrive dem direkte ind, og så kan andre finde dem.", "fix": "Adgangskoder, der ligger et sikkert sted", "first": true, "ctx": false}, {"q": "Er der backup af jeres data?", "why": "Så I kan få dem tilbage, hvis nogen kommer til at slette noget.", "fix": "Backup, så I kan få data tilbage", "first": true, "ctx": false}, {"q": "Virker det, når jeres egne computere er slukket?", "why": "Kører det på en bærbar, stopper det, når den bliver lukket.", "fix": "En server, så det altid kører", "first": false, "ctx": false}, {"q": "Får I besked, hvis det holder op med at virke?", "why": "Ellers er det kunden, der opdager det.", "fix": "Besked, når noget fejler", "first": false, "ctx": false}, {"q": "Er der andre end dig, der skal bruge det?", "why": "Er der det, skal der mere på plads, end hvis du er den eneste.", "fix": "", "first": false, "ctx": true}, {"q": "Kan andre end den, der byggede det, rette i det?", "why": "Ellers står I stille, når den person holder ferie.", "fix": "En beskrivelse, så andre kan tage over", "first": false, "ctx": false}], "r": [["I har styr på det vigtigste.", "Har I andre spørgsmål til det, I har bygget, hjælper vi gerne."], ["I er tæt på.", "Det vigtigste er på plads. Der er lidt tilbage, før det kan passe sig selv."], ["Vent med at lukke flere ind.", "Det er helt normalt for en prototype, men det her skal være på plads, før der ligger rigtige data i den."], ["Det kan gå, så længe det kun er dig.", "Skal andre bruge det senere, skal det her være på plads først."]], "more": "Der er flere, der skal bruge det.", "solo": "Der er kun én, der bruger det."}</script>
         </section>
         <section id="how">
           <h2><span class="h-num">3</span> Hvordan bruger vi de fire timer?</h2>
           <dl class="facts facts-days"><div><dt>Først</dt><dd>I viser os, hvad det kan, og fortæller, hvem der skal bruge det.</dd></div><div><dt>Så</dt><dd>Vi ser på, hvordan det er bygget: hvem der har adgang, hvor data ligger, hvad der sker ved fejl, og hvor det skal køre.</dd></div><div><dt>Til sidst</dt><dd>Vi siger, hvad der skal rettes først, og hvad der godt kan vente. Har I andre spørgsmål, tager vi dem også.</dd></div></dl>
+          <figure class="prose-figure ba-fig">
+            <div class="ba">
+              <div class="ba-side ba-proto"><p class="ba-title">Prototypen</p><div class="ba-win"><dl><div><dt>Adgang</dt><dd>Alle med linket kan komme ind</dd></div><div><dt>Data</dt><dd>Ingen ved helt, hvor data ligger</dd></div><div><dt>Fejl</dt><dd>Kunden opdager fejlen først</dd></div><div><dt>Server</dt><dd>Det kører på en bærbar</dd></div></dl></div><svg class="ba-foot" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path d="M34 0L18 44M266 0L282 44M26 22H274" fill="none" stroke="#141413" stroke-width="2" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/></svg></div>
+              <svg class="ba-arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10H25M17 2L25 10L17 18" fill="none" stroke="#141413" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="ba-side ba-prod"><p class="ba-title">Klar til drift</p><div class="ba-win"><dl><div><dt>Adgang</dt><dd>Kun dem, der skal bruge det, kan logge ind</dd></div><div><dt>Data</dt><dd>I ved, hvor data ligger, og der er backup</dd></div><div><dt>Fejl</dt><dd>I får besked, når noget fejler</dd></div><div><dt>Server</dt><dd>Det kører på en server, også når du ikke er der</dd></div></dl></div><svg class="ba-foot" aria-hidden="true"><defs><pattern id="ba-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#FAF9F5"/><path d="M4.5 0V9" stroke="#C6613F" stroke-width="1.6"/></pattern></defs><rect width="100%" height="100%" fill="url(#ba-hatch)"/></svg></div>
+              <div class="ba-ground" aria-hidden="true"></div>
+            </div>
+            <figcaption>De fire ting, vi ser på. Venstre side er eksempler på det, vi kigger efter.</figcaption>
+          </figure>
         </section>
         <section id="after">
           <h2><span class="h-num">4</span> Hvad sker der bagefter?</h2>
@@ -452,6 +520,47 @@
   </footer>
 
   <script src="../main.js?v=39"></script>
+<script>
+(function () {
+  var box = document.querySelector(".quiz"); if (!box) return;
+  var T = JSON.parse(document.getElementById("quiz-data").textContent), n = T.q.length, ans = [], sent = "";
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function link(text, fn) { var b = el("button", "quiz-link", text); b.type = "button"; b.onclick = fn; return b; }
+  function back() { ans.pop(); draw(true); }
+  function bars(cls, name, m) { var d = el("div", cls); d.setAttribute("aria-hidden", "true"); for (var k = 0; k < (m || n); k++) d.appendChild(el("i", name(k))); return d; }
+  function ask(i) {
+    var top = el("div", "quiz-top"), body = el("div", "quiz-in"), row = el("div", "quiz-a"), h = el("p", "quiz-q", T.q[i].q);
+    top.appendChild(el("span", "", T.step.replace("%", i + 1))); if (i) top.appendChild(link(T.back, back));
+    body.append(h, el("p", "quiz-why", T.q[i].why));
+    ["y", "n", "u"].forEach(function (v, k) { var b = el("button", "", T.a[k]); b.type = "button"; b.onclick = function () { ans.push(v); draw(true); }; row.appendChild(b); });
+    box.append(top, bars("quiz-bar", function (k) { return k <= i ? "on" : ""; }), body, row);
+    return h;
+  }
+  function result() {
+    var use = ans[T.q.findIndex(function (q) { return q.ctx; })], own = ans.filter(function (a, k) { return !T.q[k].ctx; });
+    var miss = T.q.map(function (q, k) { return { q: q, v: ans[k] }; }).filter(function (m) { return !m.q.ctx && m.v !== "y"; });
+    var first = miss.filter(function (m) { return m.q.first; }), later = miss.filter(function (m) { return !m.q.first; });
+    var r = T.r[first.length ? (use === "n" ? 3 : 2) : later.length ? 1 : 0], out = el("div", "quiz-r quiz-in"), h = el("p", "quiz-q", r[0]), key = el("div", "quiz-key");
+    ["y", "n", "u"].forEach(function (v, k) { var c = own.filter(function (a) { return a === v; }).length; if (c) key.appendChild(el("span", v, c + " " + T.key[k])); });
+    out.append(h, el("p", "quiz-why", r[1]), bars("quiz-score", function (k) { return own[k]; }, own.length), key);
+    [[T.first, first], [T.later, later]].forEach(function (g) {
+      if (!g[1].length) return;
+      var ul = el("ul"); g[1].forEach(function (m) { var li = el("li"); li.appendChild(el("span", "", m.q.fix)); if (m.v === "u") li.appendChild(el("small", "", T.a[2])); ul.appendChild(li); });
+      out.append(el("h3", "", g[0]), ul);
+    });
+    var act = el("div", "quiz-act"), a = el("a", "quiz-cta", miss.length ? T.send : T.show); a.href = "#contact";
+    a.onclick = function () {
+      var m = document.getElementById("cf-message"); if (!m || !miss.length || (m.value && m.value !== sent)) return;
+      sent = T.msg + "\n" + miss.map(function (x) { return "- " + x.q.fix + (x.v === "u" ? " (" + T.a[2].toLowerCase() + ")" : ""); }).join("\n") + (use === "u" ? "" : "\n" + (use === "y" ? T.more : T.solo));
+      m.value = sent; m.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    act.append(a, link(T.back, back), link(T.again, function () { ans = []; draw(true); })); out.appendChild(act); box.appendChild(out);
+    return h;
+  }
+  function draw(move) { box.textContent = ""; var h = ans.length < n ? ask(ans.length) : result(); if (move) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  draw(false);
+})();
+</script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22aedf89e5884f38b38809a8b193ae9e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
